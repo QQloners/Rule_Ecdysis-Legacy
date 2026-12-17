@@ -14,6 +14,7 @@
 :root {
     --card-w: min(90vw, 430px);
     --card-h: min(88vh, 630px);
+    --card-h: min(88dvh, 630px);
     --font-inscryption: 'Pixelify Sans', 'Cubic 11', "PingFang TC", "Microsoft JhengHei", monospace;
     --font-en-pixel: 'Pixelify Sans', 'Cubic 11', monospace;
     --ink-bold: #160c06;
@@ -38,7 +39,8 @@ html, body {
     margin: 0;
     padding: 0;
     width: 100%;
-    min-height: 100vh;
+    height: 100%;
+    height: 100dvh;
     background-color: #0b0e0c;
     color: #e6e4d8;
     font-family: var(--font-inscryption);
@@ -48,7 +50,8 @@ html, body {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    overflow-x: hidden;
+    overflow: hidden;
+    overscroll-behavior: none;
     position: relative;
 }
 
@@ -223,7 +226,6 @@ html, body {
     justify-content: center;
     align-items: center;
     overflow: visible;
-    perspective: 1200px;
 }
 
 .shuffle-dummy-card {
@@ -278,12 +280,20 @@ html, body {
     width: var(--card-w);
     height: var(--card-h);
     z-index: 5;
+    transform-style: flat;
+    transform: none;
+}
+
+/* 僅在翻牌動畫期間啟用 3D 圖層，靜止時維持平面 2D，徹底修正手機端內部捲軸無法滑動的問題 */
+.card-flipper.start-back,
+.card-flipper.is-intro-flip,
+.card-flipper.is-full-flip {
     transform-style: preserve-3d;
     will-change: transform;
 }
 
 .card-flipper.start-back {
-    transform: rotateY(180deg);
+    transform: perspective(1200px) rotateY(180deg);
 }
 
 .card-flipper.is-intro-flip {
@@ -291,9 +301,9 @@ html, body {
 }
 
 @keyframes introFlipReveal {
-    0%   { transform: rotateY(180deg) scale(0.96); }
-    50%  { transform: rotateY(90deg) scale(1.04); }
-    100% { transform: rotateY(0deg) scale(1); }
+    0%   { transform: perspective(1200px) rotateY(180deg) scale(0.96); }
+    50%  { transform: perspective(1200px) rotateY(90deg) scale(1.04); }
+    100% { transform: perspective(1200px) rotateY(0deg) scale(1); }
 }
 
 .card-flipper.is-full-flip {
@@ -301,11 +311,11 @@ html, body {
 }
 
 @keyframes fullCardSpin {
-    0%   { transform: rotateY(0deg) scale(1); }
-    25%  { transform: rotateY(90deg) scale(1.04); }
-    50%  { transform: rotateY(180deg) scale(1.055); }
-    75%  { transform: rotateY(270deg) scale(1.04); }
-    100% { transform: rotateY(360deg) scale(1); }
+    0%   { transform: perspective(1200px) rotateY(0deg) scale(1); }
+    25%  { transform: perspective(1200px) rotateY(90deg) scale(1.04); }
+    50%  { transform: perspective(1200px) rotateY(180deg) scale(1.055); }
+    75%  { transform: perspective(1200px) rotateY(270deg) scale(1.04); }
+    100% { transform: perspective(1200px) rotateY(360deg) scale(1); }
 }
 
 .card-face {
@@ -322,8 +332,6 @@ html, body {
         0 0 0 5px #070605,
         0 18px 38px rgba(0, 0, 0, 0.95);
     overflow: hidden;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
 }
 
 .card-face::after {
@@ -341,18 +349,37 @@ html, body {
 }
 
 .card-face-front {
-    transform: rotateY(0deg);
     background-color: #15130f;
 }
 
 .card-face-back {
-    transform: rotateY(180deg);
+    display: none;
     background-color: #141013;
     background-image: url("images/card_back.png");
     background-size: 100% 100%;
     background-position: center;
     background-repeat: no-repeat;
     image-rendering: pixelated;
+}
+
+.card-flipper.start-back .card-face,
+.card-flipper.is-intro-flip .card-face,
+.card-flipper.is-full-flip .card-face {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.card-flipper.start-back .card-face-front,
+.card-flipper.is-intro-flip .card-face-front,
+.card-flipper.is-full-flip .card-face-front {
+    transform: rotateY(0deg);
+}
+
+.card-flipper.start-back .card-face-back,
+.card-flipper.is-intro-flip .card-face-back,
+.card-flipper.is-full-flip .card-face-back {
+    display: block;
+    transform: rotateY(180deg);
 }
 
 /* =================================
@@ -518,7 +545,7 @@ html, body {
 
 .page-body.is-visible {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
 }
 
 /* 內頁頂部標題列 */
@@ -630,9 +657,14 @@ html, body {
 .page-scroll {
     flex: 1;
     min-height: 0;
+    position: relative;
+    z-index: 2;
     overflow-y: auto;
     overflow-x: hidden;
-    padding-right: 4px;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+    padding-right: 6px;
+    padding-bottom: 10px;
     touch-action: pan-y;
     user-select: text;
     -webkit-user-select: text;
@@ -1636,6 +1668,7 @@ html, body {
     :root {
         --card-w: 86vw;
         --card-h: min(86vh, 575px);
+        --card-h: min(86dvh, 575px);
     }
 
     .title-menu-face {
