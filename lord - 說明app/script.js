@@ -23,7 +23,7 @@ let currentRuleTab = "core"; // "core" | "setup" | "master" | "arena"
 let currentStatTier = "poor"; // "poor" | "average" | "good"
 let currentScriptIndex = 0;
 let isScriptLargeFont = false;
-let currentCodexCat = "all"; // "all" | "character" | "trap" | "tile" | "ending"
+let currentCodexCat = "all"; // "all" | "tile" | "trap" | "ending"
 let currentCodexQuery = "";
 let selectedCardId = null;
 
@@ -90,9 +90,8 @@ const UI_TEXT = {
         codexSearchPlaceholder: "搜尋中文或英文卡片名稱、效果...",
         codexCats: {
             all: "全部",
-            character: "角色",
-            trap: "記憶陷阱",
             tile: "板塊標記",
+            trap: "記憶陷阱",
             ending: "結局契約"
         },
         codexEmpty: "找不到符合條件的卡片",
@@ -158,9 +157,8 @@ const UI_TEXT = {
         codexSearchPlaceholder: "Search Chinese or English card name...",
         codexCats: {
             all: "All",
-            character: "Characters",
-            trap: "Traps",
             tile: "Tiles & Icons",
+            trap: "Traps",
             ending: "Endings"
         },
         codexEmpty: "No matching cards found.",
@@ -3198,70 +3196,6 @@ const PRIVATE_SCRIPTS_DATA = {
 ================================= */
 const CARD_CODEX = [
     {
-        id: "char-cockroach",
-        category: "character",
-        zhName: "蟑螂",
-        enName: "Cockroach",
-        zhDesc: "最強適應性角色。\n【初始數值】\n• 差狀態：速2 / 力4 / 血2 / 精2（總計10）\n• 中狀態：速2 / 力4 / 血3 / 精2（總計11）\n• 好狀態：速3 / 力5 / 血3 / 精3（總計14）\n\n專屬陷阱技能：分靈伏擊（2次拜師解鎖）。詳細蛻變技能與血量請參閱《昆蟲說明書》。",
-        enDesc: "First-turn starting character.\n[Starting Stats]\n• Poor: SPD 2 / STR 4 / HP 2 / SPI 2 (Total 10)\n• Average: SPD 2 / STR 4 / HP 3 / SPI 2 (Total 11)\n• Good: SPD 3 / STR 5 / HP 3 / SPI 3 (Total 14)\n\nExclusive Trap: Spirit Clone (unlocked at 2 Apprenticeships). Refer to the Insect Manual for Metamorphosis skills and HP."
-    },
-    {
-        id: "char-mosquito",
-        category: "character",
-        zhName: "蚊子",
-        enName: "Mosquito",
-        zhDesc: "高機動代表角色。\n【初始數值】\n• 差狀態：速4 / 力2 / 血2 / 精2（總計10）\n• 中狀態：速3 / 力3 / 血2 / 精3（總計11）\n• 好狀態：速4 / 力3 / 血3 / 精4（總計14）\n\n專屬陷阱技能：蚊子陷阱（2次拜師解鎖）。詳細蛻變技能與血量請參閱《昆蟲說明書》。",
-        enDesc: "High-mobility clan representative.\n[Starting Stats]\n• Poor: SPD 4 / STR 2 / HP 2 / SPI 2 (Total 10)\n• Average: SPD 3 / STR 3 / HP 2 / SPI 3 (Total 11)\n• Good: SPD 4 / STR 3 / HP 3 / SPI 4 (Total 14)\n\nExclusive Trap: Mosquito Trap (unlocked at 2 Apprenticeships). Refer to the Insect Manual for Metamorphosis skills and HP."
-    },
-    {
-        id: "char-centipede",
-        category: "character",
-        zhName: "蜈蚣",
-        enName: "Centipede",
-        zhDesc: "高血量強韌代表角色。\n【初始數值】\n• 差狀態：速2 / 力2 / 血3 / 精2（總計9）\n• 中狀態：速2 / 力3 / 血4 / 精2（總計11）\n• 好狀態：速3 / 力4 / 血4 / 精3（總計14）\n\n專屬陷阱技能：八足條款（2次拜師解鎖）。詳細蛻變技能與血量請參閱《昆蟲說明書》。",
-        enDesc: "High-HP durable clan representative.\n[Starting Stats]\n• Poor: SPD 2 / STR 2 / HP 3 / SPI 2 (Total 9)\n• Average: SPD 2 / STR 3 / HP 4 / SPI 2 (Total 11)\n• Good: SPD 3 / STR 4 / HP 4 / SPI 3 (Total 14)\n\nExclusive Trap: Eight-Leg Clause (unlocked at 2 Apprenticeships). Refer to the Insect Manual for Metamorphosis skills and HP."
-    },
-    {
-        id: "char-spider",
-        category: "character",
-        zhName: "蜘蛛",
-        enName: "Spider",
-        zhDesc: "高精神智謀代表角色。\n【初始數值】\n• 差狀態：速2 / 力2 / 血2 / 精3（總計9）\n• 中狀態：速2 / 力2 / 血3 / 精4（總計11）\n• 好狀態：速3 / 力3 / 血3 / 精5（總計14）\n\n專屬陷阱技能：蛛絲（2次拜師解鎖）。詳細蛻變技能與血量請參閱《昆蟲說明書》。",
-        enDesc: "High-Spirit tactical clan representative.\n[Starting Stats]\n• Poor: SPD 2 / STR 2 / HP 2 / SPI 3 (Total 9)\n• Average: SPD 2 / STR 2 / HP 3 / SPI 4 (Total 11)\n• Good: SPD 3 / STR 3 / HP 3 / SPI 5 (Total 14)\n\nExclusive Trap: Silk Web (unlocked at 2 Apprenticeships). Refer to the Insect Manual for Metamorphosis skills and HP."
-    },
-    {
-        id: "trap-cockroach",
-        category: "trap",
-        zhName: "蟑螂｜分靈伏擊",
-        enName: "Cockroach | Spirit Clone",
-        zhDesc: "【條件】完成2次拜師；任選自身一項≥3的屬性扣除2點（不可主動收回，遭解除才歸還）。\n【效果】在敵人未走過的記憶點設下2點血量的分靈。對方讀取記憶時以猜拳對決，僅分靈扣血、挑戰者不扣血：目標猜贏分靈扣1血並可繼續猜拳（歸0即解除）；平手立即重猜；目標猜輸則回合結束，下回合可繼承剩餘血量繼續挑戰或撤離。",
-        enDesc: "[Requirement] 2 Apprenticeships; deduct 2 points from any stat ≥ 3 (non-recallable; returned only when cleared).\n[Effect] Places a 2-HP Spirit Clone on an enemy's unvisited Memory Point. Resolve via Rock-Paper-Scissors—only the clone takes damage. Target wins: clone loses 1 HP and target may continue (0 HP = cleared). Tie: replay immediately. Target loses: turn ends; next turn, continue against remaining HP or retreat."
-    },
-    {
-        id: "trap-centipede",
-        category: "trap",
-        zhName: "蜈蚣｜八足條款",
-        enName: "Centipede | Eight-Leg Clause",
-        zhDesc: "【條件】完成2次拜師；任選自身一項≥3的屬性扣除2點。\n【效果】放置在敵人的記憶點進行阻攔。目標若要通過並讀取記憶，必須投擲2顆骰子，每回合限骰1次，以跨回合累計方式湊齊總點數8點，即可解除記憶點封印。",
-        enDesc: "[Requirement] 2 Apprenticeships; deduct 2 points from any stat ≥ 3.\n[Effect] Placed on an enemy's Memory Point to block access. To clear the seal, the target must roll 2 dice once per turn and cumulatively reach a total of 8 points across turns."
-    },
-    {
-        id: "trap-spider",
-        category: "trap",
-        zhName: "蜘蛛｜蛛絲",
-        enName: "Spider | Silk Web",
-        zhDesc: "【條件】完成2次拜師；任選自身一項≥3的屬性扣除2點。\n【效果】放置在敵人的記憶點進行阻攔。目標若要通過並讀取記憶，必須投擲出2顆數字相同的骰子（對子），每回合可挑戰2次，跨回合累計成功2次即可解除阻攔。",
-        enDesc: "[Requirement] 2 Apprenticeships; deduct 2 points from any stat ≥ 3.\n[Effect] Placed on an enemy's Memory Point to block access. To clear the web, the target must roll 2 dice showing the same number (doubles), with up to 2 attempts per turn, accumulating 2 total successes across turns."
-    },
-    {
-        id: "trap-mosquito",
-        category: "trap",
-        zhName: "蚊子｜蚊子陷阱",
-        enName: "Mosquito | Mosquito Trap",
-        zhDesc: "【條件】完成2次拜師；任選自身一項≥3的屬性扣除2點。\n【效果】放置在敵人的記憶點進行阻攔。目標若要通過並讀取記憶，必須投擲2顆骰子，每回合挑戰1次，必須剛好骰到 0、1、2 三個點數（可跨回合累計收集），湊齊後即可解除阻攔。",
-        enDesc: "[Requirement] 2 Apprenticeships; deduct 2 points from any stat ≥ 3.\n[Effect] Placed on an enemy's Memory Point to block access. To clear the trap, the target must roll 2 dice once per turn and cumulatively collect all three exact numbers: 0, 1, and 2 across turns."
-    },
-    {
         id: "tile-start",
         category: "tile",
         zhName: "出生點板塊（綠／白／紅）",
@@ -3308,6 +3242,38 @@ const CARD_CODEX = [
         enName: "Blue Marker: Exclusive Memory Point",
         zhDesc: "全地圖共 12 個記憶點（每隻昆蟲各 3 個）。僅對應角色踏入時可觸發並私下閱讀個人記憶劇本（若敵方設下陷阱需先解除）；其他角色踏入不觸發記憶，但可於對方未走過且無其他玩家時設置陷阱。",
         enDesc: "12 Memory Points across the map (3 per insect). Only the matching character triggers and privately reads the memory script (must clear any enemy trap first). Other characters do not trigger it, but may deploy a trap there if unvisited and unoccupied."
+    },
+    {
+        id: "trap-cockroach",
+        category: "trap",
+        zhName: "蟑螂｜分靈伏擊",
+        enName: "Cockroach | Spirit Clone",
+        zhDesc: "【條件】完成2次拜師；任選自身一項≥3的屬性扣除2點（不可主動收回，遭解除才歸還）。\n【效果】在敵人未走過的記憶點設下2點血量的分靈。對方讀取記憶時以猜拳對決，僅分靈扣血、挑戰者不扣血：目標猜贏分靈扣1血並可繼續猜拳（歸0即解除）；平手立即重猜；目標猜輸則回合結束，下回合可繼承剩餘血量繼續挑戰或撤離。",
+        enDesc: "[Requirement] 2 Apprenticeships; deduct 2 points from any stat ≥ 3 (non-recallable; returned only when cleared).\n[Effect] Places a 2-HP Spirit Clone on an enemy's unvisited Memory Point. Resolve via Rock-Paper-Scissors—only the clone takes damage. Target wins: clone loses 1 HP and target may continue (0 HP = cleared). Tie: replay immediately. Target loses: turn ends; next turn, continue against remaining HP or retreat."
+    },
+    {
+        id: "trap-centipede",
+        category: "trap",
+        zhName: "蜈蚣｜八足條款",
+        enName: "Centipede | Eight-Leg Clause",
+        zhDesc: "【條件】完成2次拜師；任選自身一項≥3的屬性扣除2點。\n【效果】放置在敵人的記憶點進行阻攔。目標若要通過並讀取記憶，必須投擲2顆骰子，每回合限骰1次，以跨回合累計方式湊齊總點數8點，即可解除記憶點封印。",
+        enDesc: "[Requirement] 2 Apprenticeships; deduct 2 points from any stat ≥ 3.\n[Effect] Placed on an enemy's Memory Point to block access. To clear the seal, the target must roll 2 dice once per turn and cumulatively reach a total of 8 points across turns."
+    },
+    {
+        id: "trap-spider",
+        category: "trap",
+        zhName: "蜘蛛｜蛛絲",
+        enName: "Spider | Silk Web",
+        zhDesc: "【條件】完成2次拜師；任選自身一項≥3的屬性扣除2點。\n【效果】放置在敵人的記憶點進行阻攔。目標若要通過並讀取記憶，必須投擲出2顆數字相同的骰子（對子），每回合可挑戰2次，跨回合累計成功2次即可解除阻攔。",
+        enDesc: "[Requirement] 2 Apprenticeships; deduct 2 points from any stat ≥ 3.\n[Effect] Placed on an enemy's Memory Point to block access. To clear the web, the target must roll 2 dice showing the same number (doubles), with up to 2 attempts per turn, accumulating 2 total successes across turns."
+    },
+    {
+        id: "trap-mosquito",
+        category: "trap",
+        zhName: "蚊子｜蚊子陷阱",
+        enName: "Mosquito | Mosquito Trap",
+        zhDesc: "【條件】完成2次拜師；任選自身一項≥3的屬性扣除2點。\n【效果】放置在敵人的記憶點進行阻攔。目標若要通過並讀取記憶，必須投擲2顆骰子，每回合挑戰1次，必須剛好骰到 0、1、2 三個點數（可跨回合累計收集），湊齊後即可解除阻攔。",
+        enDesc: "[Requirement] 2 Apprenticeships; deduct 2 points from any stat ≥ 3.\n[Effect] Placed on an enemy's Memory Point to block access. To clear the trap, the target must roll 2 dice once per turn and cumulatively collect all three exact numbers: 0, 1, and 2 across turns."
     },
     {
         id: "end-king",
@@ -5601,9 +5567,34 @@ function ensureAudioContext() {
     window.addEventListener("keydown", unlock, true);
 })();
 
-/* 6 種截然不同的 Inscryption 風格對話合成音色（音高、波形、濾波、滑音皆明顯區分，僅供事件卡最後一段使用） */
+/* 卡片上半段一般主體文字的輕柔打字聲（保留原版溫暖三角波節奏，與最後一段 6 種角色音色形成對比） */
+function playInscryptionBlip(isEnglish = false) {
+    const ctx = ensureAudioContext();
+    if (!ctx) return;
+    try {
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const baseFreq = isEnglish ? 175 : 210;
+        const freq = baseFreq + (Math.random() * 42 - 21);
+
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.exponentialRampToValueAtTime(Math.max(80, freq * 0.84), now + 0.038);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.08, now + 0.005);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.042);
+    } catch (e) {}
+}
+
+/* 6 種截然不同的 Inscryption 風格對話合成音色（僅供事件卡最後一段使用） */
 const FOOTER_VOICE_PROFILES = {
-    // 1. 神明／深淵壓迫：極低沉鋸齒＋超低頻三角下潛（Leshy 壓迫感）
     ominous: {
         filter: { type: "lowpass", freq: 380, Q: 3.8 },
         voices: [
@@ -5611,7 +5602,6 @@ const FOOTER_VOICE_PROFILES = {
             { freq: 56,  endFreq: 44,  type: "triangle", duration: 0.105, gain: 0.24, delay: 0.004 }
         ]
     },
-    // 2. 看戲吐槽／怪笑：高挑欠揍上揚方波（復古嘲諷感）
     tease: {
         filter: { type: "bandpass", freq: 1450, Q: 1.8 },
         voices: [
@@ -5619,7 +5609,6 @@ const FOOTER_VOICE_PROFILES = {
             { freq: 840, endFreq: 980, type: "triangle", duration: 0.045, gain: 0.11, delay: 0.012 }
         ]
     },
-    // 3. 危機咆哮／急促警告：尖銳雙重失諧鋸齒波急墜
     urgent: {
         filter: { type: "bandpass", freq: 1100, Q: 1.4 },
         voices: [
@@ -5627,7 +5616,6 @@ const FOOTER_VOICE_PROFILES = {
             { freq: 538, endFreq: 328, type: "square",   duration: 0.052, gain: 0.14, delay: 0.005 }
         ]
     },
-    // 4. 神秘面具旁白『我』：中低頻中空木質共振
     observer: {
         filter: { type: "bandpass", freq: 540, Q: 3.2 },
         voices: [
@@ -5635,7 +5623,6 @@ const FOOTER_VOICE_PROFILES = {
             { freq: 390, endFreq: 332, type: "square",   duration: 0.055, gain: 0.11, delay: 0.006 }
         ]
     },
-    // 5. 主角內心獨白：溫吞悶實中低音
     inner: {
         filter: { type: "lowpass", freq: 780, Q: 1.0 },
         voices: [
@@ -5643,7 +5630,6 @@ const FOOTER_VOICE_PROFILES = {
             { freq: 148, endFreq: 132, type: "sine",     duration: 0.068, gain: 0.14, delay: 0 }
         ]
     },
-    // 6. 溫柔治癒／空靈：清亮風鈴正弦泛音
     gentle: {
         filter: { type: "lowpass", freq: 2600, Q: 0.7 },
         voices: [
@@ -5732,7 +5718,6 @@ function playCardImpactSound(intensity = "shake") {
         const isSlam = intensity === "slam";
         const isNudge = intensity === "nudge";
 
-        // 1. 低頻桌板重擊（Bass Thump）
         const osc = ctx.createOscillator();
         const g = ctx.createGain();
         osc.type = "sine";
@@ -5752,7 +5737,6 @@ function playCardImpactSound(intensity = "shake") {
         osc.start(now);
         osc.stop(now + dur + 0.01);
 
-        // 2. 重擊／劇震附加木桌脆響雜訊
         if (!isNudge) {
             const nDur = isSlam ? 0.09 : 0.06;
             const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * nDur), ctx.sampleRate);
@@ -5848,15 +5832,73 @@ function playCardSound(type = "pick") {
 }
 
 /* =================================
-5-2. 兩階段演出引擎：
-     - 階段一（主體文字）：乾淨無特效逐字呈現，點擊牌面可「立即顯示主體全文」
-     - 階段二（事件卡最後一段）：完全獨立運作的 Inscryption 對話實體！
-       點擊牌面【不會】讓最後一段馬上出現、也【無法】跳過或加速，
-       只會在玩家跳過主體文字後稍微提早開始自己慢慢開口說話（伴隨卡片震動、停頓、多音色與文字特效）
+5-2. 兩階段演出＋活體卡片晃動引擎：
+     - 階段一（主體文字）：乾淨無特效逐字呈現；點擊牌面可「立即顯示主體全文」
+     - 階段二（事件卡最後一段）：完全獨立運作的 Inscryption 活體卡片對話！
+       * 無法被任何點擊快進、跳過或加速（就算多點好幾次也不會讓最後一段馬上出現）
+       * 開口吐字時，整張卡片 (.card-flipper) 依 6 種語氣呈現不同節奏的 Q 彈說話晃動（致敬舊作 roachTalk）
+       * 遇到戲劇停頓 [p:ms] 或標點停頓時立即停住，下一字再繼續晃動，呈現強烈「講話感」
+       * 說完最後一句後，保留極微弱的待機呼吸感（致敬舊作 roachIdle）
 ================================= */
+const TALK_VOICE_CLASSES = [
+    "talk-voice-ominous",
+    "talk-voice-tease",
+    "talk-voice-urgent",
+    "talk-voice-observer",
+    "talk-voice-inner",
+    "talk-voice-gentle"
+];
+
+const IMPACT_CLASSES = [
+    "is-card-slam",
+    "is-card-shake",
+    "is-card-nudge",
+    "is-card-sway"
+];
+
 let footerEntityTimer = null;
 let cardShakeTimer = null;
 let cardFlashTimer = null;
+let footerTalkPauseTimer = null;
+let isFooterImpactActive = false;
+
+function clearAllCardMotionClasses() {
+    if (cardFlipper) {
+        cardFlipper.classList.remove(
+            "is-card-talking",
+            "is-card-idle",
+            ...TALK_VOICE_CLASSES,
+            ...IMPACT_CLASSES
+        );
+    }
+    if (frontFace) {
+        frontFace.classList.remove("is-impact-flash");
+    }
+}
+
+function setCardTalkingMotion(active, voiceKey = "observer") {
+    if (!cardFlipper || !cardFlipper.isConnected) return;
+    if (active) {
+        cardFlipper.classList.remove("is-card-idle", ...TALK_VOICE_CLASSES);
+        if (!isFooterImpactActive) {
+            cardFlipper.classList.add("is-card-talking", `talk-voice-${voiceKey}`);
+        }
+    } else {
+        cardFlipper.classList.remove("is-card-talking", ...TALK_VOICE_CLASSES);
+    }
+}
+
+function setCardIdleBreathing(active) {
+    if (!cardFlipper || !cardFlipper.isConnected) return;
+    if (active) {
+        cardFlipper.classList.remove("is-card-talking", ...TALK_VOICE_CLASSES);
+        if (!isFooterImpactActive) {
+            cardFlipper.classList.add("is-card-idle");
+        }
+    } else {
+        cardFlipper.classList.remove("is-card-idle");
+    }
+}
 
 function stopCardTypewriter() {
     if (cardTypingTimer) {
@@ -5872,6 +5914,10 @@ function stopFooterEntity() {
         clearTimeout(footerEntityTimer);
         footerEntityTimer = null;
     }
+    if (footerTalkPauseTimer) {
+        clearTimeout(footerTalkPauseTimer);
+        footerTalkPauseTimer = null;
+    }
     if (cardShakeTimer) {
         clearTimeout(cardShakeTimer);
         cardShakeTimer = null;
@@ -5880,15 +5926,11 @@ function stopFooterEntity() {
         clearTimeout(cardFlashTimer);
         cardFlashTimer = null;
     }
-    if (cardFlipper) {
-        cardFlipper.classList.remove("is-card-slam", "is-card-shake", "is-card-nudge", "is-card-sway");
-    }
-    if (frontFace) {
-        frontFace.classList.remove("is-impact-flash");
-    }
+    isFooterImpactActive = false;
+    clearAllCardMotionClasses();
 }
 
-function triggerCardShake(intensity = "shake") {
+function triggerCardShake(intensity = "shake", onImpactDone = null) {
     if (!cardFlipper || !cardFlipper.isConnected) return;
     if (cardShakeTimer) {
         clearTimeout(cardShakeTimer);
@@ -5903,16 +5945,17 @@ function triggerCardShake(intensity = "shake") {
     };
     const cfg = classMap[intensity] || classMap.shake;
 
+    isFooterImpactActive = true;
     playCardImpactSound(intensity);
 
-    // Android 裝置（如 Samsung S25 Ultra）同步微震動觸覺回饋
     try {
         if (cfg.vib && typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
             navigator.vibrate(cfg.vib);
         }
     } catch (e) {}
 
-    cardFlipper.classList.remove("is-card-slam", "is-card-shake", "is-card-nudge", "is-card-sway");
+    // 暫時讓位給高強度單次衝擊動畫，避免 animation 屬性互相覆寫
+    cardFlipper.classList.remove("is-card-talking", "is-card-idle", ...TALK_VOICE_CLASSES, ...IMPACT_CLASSES);
     void cardFlipper.offsetWidth;
     cardFlipper.classList.add(cfg.cls);
 
@@ -5928,15 +5971,17 @@ function triggerCardShake(intensity = "shake") {
     }
 
     cardShakeTimer = setTimeout(() => {
+        isFooterImpactActive = false;
         if (cardFlipper) {
-            cardFlipper.classList.remove("is-card-slam", "is-card-shake", "is-card-nudge", "is-card-sway");
+            cardFlipper.classList.remove(...IMPACT_CLASSES);
         }
         cardShakeTimer = null;
+        if (typeof onImpactDone === "function") onImpactDone();
     }, cfg.dur);
 }
 
-/* 階段一：卡片主體乾淨無特效逐字呈現（點擊牌面立即顯示主體全文，完全不影響階段二） */
-function runPlainBodyTypewriter(tasks, onBodyFinished) {
+/* 階段一：卡片主體乾淨無視覺特效逐字呈現＋保留原版一般文字聲音（點擊牌面立即顯示主體全文，完全不影響階段二） */
+function runPlainBodyTypewriter(tasks, onBodyFinished, isEnglish = false) {
     if (cardTypingTimer) {
         clearTimeout(cardTypingTimer);
         cardTypingTimer = null;
@@ -5964,6 +6009,8 @@ function runPlainBodyTypewriter(tasks, onBodyFinished) {
     cursor.textContent = "▌";
 
     let taskIdx = 0;
+    let blipCounter = 0;
+    const blipStride = isEnglish ? 4 : 3;
 
     function appendChar(el, ch, withCursor) {
         if (!el || !el.isConnected) return;
@@ -6010,6 +6057,14 @@ function runPlainBodyTypewriter(tasks, onBodyFinished) {
             if (cur.idx < cur.chars.length) {
                 const ch = cur.chars[cur.idx++];
                 appendChar(cur.el, ch, true);
+
+                if (ch && !/[，。！？、…；：「」『』()\[\]（）\s.,!?;:\-╔═✦╗╚╝]/.test(ch)) {
+                    blipCounter++;
+                    if (blipCounter % blipStride === 1) {
+                        playInscryptionBlip(isEnglish);
+                    }
+                }
+
                 const pause = ch === "\n" ? cur.speed * 2 : 0;
                 cardTypingTimer = setTimeout(tick, cur.speed + pause);
                 return;
@@ -6027,7 +6082,7 @@ function runPlainBodyTypewriter(tasks, onBodyFinished) {
     tick();
 }
 
-/* 階段二：獨立自主的 Inscryption 結語對話實體（完全不受玩家點擊干擾） */
+/* 階段二：獨立自主的 Inscryption 活體卡片結語實體（完全無法快進或跳過） */
 function parseFooterFxMarkup(markup) {
     const str = String(markup || "");
     const items = [];
@@ -6132,6 +6187,8 @@ function startAutonomousFooterEntity({ el, markup, voice = "observer", baseSpeed
     let idx = 0;
     let charIndex = 0;
     let currentWordEl = null;
+    let entityFinished = false;
+    let entityPaused = false;
 
     function appendItem(step) {
         if (!el || !el.isConnected) return;
@@ -6163,6 +6220,15 @@ function startAutonomousFooterEntity({ el, markup, voice = "observer", baseSpeed
         }
     }
 
+    function resumeCardMotionAfterImpact() {
+        if (!el || !el.isConnected) return;
+        if (entityFinished) {
+            setCardIdleBreathing(true);
+        } else if (!entityPaused) {
+            setCardTalkingMotion(true, voice);
+        }
+    }
+
     function tick() {
         if (!el || !el.isConnected) {
             stopFooterEntity();
@@ -6178,11 +6244,14 @@ function startAutonomousFooterEntity({ el, markup, voice = "observer", baseSpeed
             const st = steps[idx++];
 
             if (st.kind === "shake") {
-                triggerCardShake(st.intensity);
+                triggerCardShake(st.intensity, resumeCardMotionAfterImpact);
                 continue;
             }
 
             if (st.kind === "pause") {
+                // 停頓時立刻靜止卡片晃動，營造「講話停一下再繼續開口」的真實節奏
+                entityPaused = true;
+                setCardTalkingMotion(false, voice);
                 footerEntityTimer = setTimeout(tick, st.ms);
                 return;
             }
@@ -6194,8 +6263,22 @@ function startAutonomousFooterEntity({ el, markup, voice = "observer", baseSpeed
             if (flags.slow) stepSpeed = Math.round(baseSpeed * 1.9);
             else if (flags.fast) stepSpeed = Math.max(18, Math.round(baseSpeed * 0.6));
 
-            if (st.ch && !/[，。！？、…；：「」『』()\[\]（）\s.,!?;:\-╔═✦╗╚╝~]/.test(st.ch)) {
+            const isSpokenChar = Boolean(
+                st.ch && !/[，。！？、…；：「」『』()\[\]（）\s.,!?;:\-╔═✦╗╚╝~]/.test(st.ch)
+            );
+
+            if (isSpokenChar) {
+                entityPaused = false;
+                if (footerTalkPauseTimer) {
+                    clearTimeout(footerTalkPauseTimer);
+                    footerTalkPauseTimer = null;
+                }
+                setCardTalkingMotion(true, voice);
                 playFooterVoiceBlip(voice);
+            } else if (st.kind === "br" || /[，。！？、…；：,.!?;:—]/.test(st.ch || "")) {
+                // 標點停頓處短暫閉嘴靜止，凸顯說話頓點
+                entityPaused = true;
+                setCardTalkingMotion(false, voice);
             }
 
             const scrollBox = el.closest(".page-scroll");
@@ -6212,12 +6295,16 @@ function startAutonomousFooterEntity({ el, markup, voice = "observer", baseSpeed
             return;
         }
 
+        // 說完最後一句：移除游標，從「說話晃動」切換至極微弱的「待機呼吸感（roachIdle 風格）」
+        entityFinished = true;
+        entityPaused = false;
         if (cursor.parentNode) cursor.remove();
         footerEntityTimer = null;
         el.classList.add("is-fx-done");
+        setCardIdleBreathing(true);
     }
 
-    // 獨立倒數後自主現身開始說話，不受玩家點擊牌面影響
+    // 獨立倒數後自主現身開始說話，完全不受玩家點擊快進影響
     footerEntityTimer = setTimeout(tick, initialDelayMs);
 }
 
@@ -6675,6 +6762,37 @@ function buildRuleTabHTML(tabKey) {
                 <li><strong>Explored Tiles:</strong> Moving solely across already-revealed tiles lets you move up to your current <strong>Speed</strong> stat in spaces.</li>
                 <li><strong>Tile Corner Icons:</strong> Green Dot = draw 1 Event card; Orange Dot = draw 1 Apprenticeship card (keep in hand); Blue Emblem = Character-exclusive Memory Point (triggers only for that insect).</li>
             </ul>
+            <h3 class="rule-section-title">How to Identify Tile Terrain</h3>
+            <p class="rule-p">Some Event cards trigger checks based on terrain type. Identify the 3 terrains by <strong>tile art</strong> and <strong>border color</strong>:</p>
+            <table class="parchment-table">
+                <thead>
+                    <tr>
+                        <th>Terrain</th>
+                        <th>Visual Feature</th>
+                        <th>Border Color</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>City</strong></td>
+                        <td class="text-left">Any road (even in a corner)</td>
+                        <td>Gray tones</td>
+                    </tr>
+                    <tr>
+                        <td><strong>River</strong></td>
+                        <td class="text-left">Any water</td>
+                        <td>Blue / Green / Cyan</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Forest</strong></td>
+                        <td class="text-left">No roads or water (trees, soil, ruins)</td>
+                        <td>Tan / Earth / Brown</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="parchment-note">
+                <strong>Tip:</strong> A few tiles have border-color exceptions—check both visual features and border colors to be sure.
+            </div>
         ` : `
             <h3 class="rule-section-title">楔子：開場準備（7×7 地圖）</h3>
             ${buildMapDiagramHTML()}
@@ -6695,6 +6813,37 @@ function buildRuleTabHTML(tabKey) {
                 <li><strong>已探索區域移動：</strong>若路徑皆為已翻開板塊，可依當前<strong>速度</strong>數值移動對應格數。</li>
                 <li><strong>板塊角落標記：</strong>綠色點＝抽 1 張事件卡並結算；橘色點＝抽 1 張拜師卡保留於手中；藍色角色圖案＝該角色專屬記憶點（其他角色踏入不觸發）。</li>
             </ul>
+            <h3 class="rule-section-title">如何分辨板塊地形</h3>
+            <p class="rule-p">部分事件卡會依腳下地形觸發檢定。地圖分三種地形，可透過<strong>圖案</strong>與<strong>外圍色系</strong>判定：</p>
+            <table class="parchment-table">
+                <thead>
+                    <tr>
+                        <th>地形</th>
+                        <th>圖案特徵</th>
+                        <th>外圍邊緣色</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>城市</strong></td>
+                        <td class="text-left">出現道路（含角落）</td>
+                        <td>灰色系</td>
+                    </tr>
+                    <tr>
+                        <td><strong>河流</strong></td>
+                        <td class="text-left">出現水域</td>
+                        <td>藍／綠／青色</td>
+                    </tr>
+                    <tr>
+                        <td><strong>森林</strong></td>
+                        <td class="text-left">無道路與水域（僅樹、土、遺跡）</td>
+                        <td>土／褐／咖啡色</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="parchment-note">
+                <strong>判定提醒：</strong>少數板塊的外圍顏色可能有例外，建議同時核對「圖案特徵」與「外圍色系」最準確。
+            </div>
         `;
     }
 
@@ -7383,7 +7532,7 @@ function renderTranslatorFace(immediateVisible, deferTyping = false) {
         if (stageEl) {
             stageEl.addEventListener("click", () => {
                 ensureAudioContext();
-                // 僅能跳過主體文字；最後一段話獨立運作，完全不受玩家點擊影響
+                // 嚴格僅快進階段一主體文字；一旦主體顯示完成，再怎麼多點牌面都完全不影響階段二最後一段話
                 if (typeof cardTypingSkipFn === "function") {
                     cardTypingSkipFn();
                 }
@@ -7514,8 +7663,8 @@ function renderTranslatorFace(immediateVisible, deferTyping = false) {
     }
 }
 
-/* 階段一：主體文字無特效快顯（點擊牌面立即顯示全文）；
-   階段二：完成主體後（或玩家點擊跳過主體後稍早一點），最後一段獨立開始說話（不受玩家點擊影響） */
+/* 階段一：主體文字無特效逐字呈現（點擊牌面立即顯示主體全文）；
+   階段二：完成主體後（或玩家快進主體後稍早啟動），最後一段話配合整卡說話晃動逐字獨立說出，無法快進 */
 function startDrawnCardTypewriter() {
     if (currentView !== "translator" || drawnCardNumber === null) return;
 
@@ -7559,8 +7708,7 @@ function startDrawnCardTypewriter() {
             skipHintEl.style.display = "none";
         }
 
-        // 階段二：事件卡最後一段話獨立啟動！
-        // 玩家若點擊跳過了主體，它只會稍微提早開始（420ms 後），絕不會瞬間顯示，且播放期間不受任何點擊干擾
+        // 階段二：最後一段獨立啟動！即使玩家連續點擊快進，也絕對無法跳過或瞬間顯示它
         if (hasFooterFx) {
             const footerEl = frontFace.querySelector("#tw-ev-footer");
             if (footerEl && footerEl.isConnected) {
@@ -7569,11 +7717,11 @@ function startDrawnCardTypewriter() {
                     markup: card.footerFx,
                     voice: card.footerVoice || "observer",
                     baseSpeed: card.footerSpeed || 44,
-                    initialDelayMs: wasSkippedByPlayer ? 420 : 520
+                    initialDelayMs: wasSkippedByPlayer ? 380 : 500
                 });
             }
         }
-    });
+    }, isEn);
 }
 
 /* =================================

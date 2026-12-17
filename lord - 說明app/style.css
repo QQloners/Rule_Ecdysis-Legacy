@@ -289,6 +289,7 @@ html, body {
     z-index: 5;
     transform-style: flat;
     transform: none;
+    transform-origin: 50% 92%;
 }
 
 /* 僅在翻牌動畫期間啟用 3D 圖層，靜止時維持平面 2D，徹底修正手機端內部捲軸無法滑動的問題 */
@@ -325,7 +326,101 @@ html, body {
     100% { transform: perspective(1200px) rotateY(360deg) scale(1); }
 }
 
-/* 明顯有感的整張卡片實體震動（Slam 重擊 / Shake 劇震 / Nudge 頓挫 / Sway 輕晃） */
+/* =================================
+   3-2. 活體卡片說話晃動（致敬舊作 roachTalk，依 6 種語氣區分）
+        ＋ 說完後的極微弱待機呼吸感（致敬舊作 roachIdle）
+        ＋ 單次重擊／劇震／頓挫／微風衝擊動畫
+   ※ 全程維持 transform-style: flat (2D)，完全不影響手機端內部捲軸滑動
+================================= */
+
+/* 極微弱待機呼吸感（事件卡最後一段念完後啟動） */
+.card-flipper.is-card-idle {
+    animation: cardEntityIdle 2.9s ease-in-out infinite;
+}
+
+@keyframes cardEntityIdle {
+    0%, 100% {
+        transform: translate3d(0, 0px, 0) rotate(-0.28deg) scale(1);
+    }
+    50% {
+        transform: translate3d(0, -2px, 0) rotate(0.28deg) scale(1.0035);
+    }
+}
+
+/* 語氣 1：看戲吐槽（tease）— 活潑欠揍、Q 彈輕快跳動 */
+.card-flipper.is-card-talking.talk-voice-tease {
+    animation: cardTalkTease 0.25s ease-in-out infinite;
+}
+
+@keyframes cardTalkTease {
+    0%   { transform: scale(1.012, 0.992) translate3d(-1.5px,  1px, 0) rotate(-1.15deg); }
+    25%  { transform: scale(0.993, 1.014) translate3d( 0px,   -4px, 0) rotate( 0.45deg); }
+    50%  { transform: scale(1.012, 0.992) translate3d( 1.5px,  1px, 0) rotate( 1.15deg); }
+    75%  { transform: scale(0.993, 1.012) translate3d( 0px,   -3px, 0) rotate(-0.45deg); }
+    100% { transform: scale(1.012, 0.992) translate3d(-1.5px,  1px, 0) rotate(-1.15deg); }
+}
+
+/* 語氣 2：深淵壓迫（ominous）— 沉重緩慢逼近＋不安定微顫 */
+.card-flipper.is-card-talking.talk-voice-ominous {
+    animation: cardTalkOminous 0.46s steps(4, end) infinite;
+}
+
+@keyframes cardTalkOminous {
+    0%   { transform: scale(1.008, 1.002) translate3d(-1.8px,  1.2px, 0) rotate(-0.75deg); }
+    25%  { transform: scale(1.004, 1.008) translate3d( 1.2px, -1.6px, 0) rotate( 0.55deg); }
+    50%  { transform: scale(1.010, 0.998) translate3d(-1.0px,  1.6px, 0) rotate(-0.65deg); }
+    75%  { transform: scale(1.002, 1.009) translate3d( 1.6px, -1.0px, 0) rotate( 0.70deg); }
+    100% { transform: scale(1.008, 1.002) translate3d(-1.8px,  1.2px, 0) rotate(-0.75deg); }
+}
+
+/* 語氣 3：危機警告（urgent）— 急促高頻劇烈搖晃 */
+.card-flipper.is-card-talking.talk-voice-urgent {
+    animation: cardTalkUrgent 0.16s ease-in-out infinite;
+}
+
+@keyframes cardTalkUrgent {
+    0%   { transform: scale(1.014, 0.990) translate3d(-3px,  1.5px, 0) rotate(-1.5deg); }
+    33%  { transform: scale(0.992, 1.015) translate3d( 3px, -3.5px, 0) rotate( 1.5deg); }
+    66%  { transform: scale(1.012, 0.992) translate3d(-2px, -1.5px, 0) rotate(-1.1deg); }
+    100% { transform: scale(1.014, 0.990) translate3d(-3px,  1.5px, 0) rotate(-1.5deg); }
+}
+
+/* 語氣 4：神秘面具旁白（observer）— 沉穩有節奏的頓挫點頭晃動 */
+.card-flipper.is-card-talking.talk-voice-observer {
+    animation: cardTalkObserver 0.31s ease-in-out infinite;
+}
+
+@keyframes cardTalkObserver {
+    0%   { transform: scale(1.009, 0.995) translate3d(-1px,  1.0px, 0) rotate(-0.85deg); }
+    25%  { transform: scale(0.996, 1.010) translate3d( 0px, -2.8px, 0) rotate( 0.30deg); }
+    50%  { transform: scale(1.009, 0.995) translate3d( 1px,  1.0px, 0) rotate( 0.85deg); }
+    75%  { transform: scale(0.996, 1.009) translate3d( 0px, -2.2px, 0) rotate(-0.30deg); }
+    100% { transform: scale(1.009, 0.995) translate3d(-1px,  1.0px, 0) rotate(-0.85deg); }
+}
+
+/* 語氣 5：主角內心獨白（inner）— 輕微猶豫低語微晃 */
+.card-flipper.is-card-talking.talk-voice-inner {
+    animation: cardTalkInner 0.38s ease-in-out infinite;
+}
+
+@keyframes cardTalkInner {
+    0%   { transform: scale(1.005, 0.997) translate3d(-0.8px,  0.6px, 0) rotate(-0.55deg); }
+    50%  { transform: scale(0.997, 1.006) translate3d( 0.8px, -1.8px, 0) rotate( 0.55deg); }
+    100% { transform: scale(1.005, 0.997) translate3d(-0.8px,  0.6px, 0) rotate(-0.55deg); }
+}
+
+/* 語氣 6：溫柔治癒／微風（gentle）— 輕柔漂浮搖曳 */
+.card-flipper.is-card-talking.talk-voice-gentle {
+    animation: cardTalkGentle 0.44s ease-in-out infinite;
+}
+
+@keyframes cardTalkGentle {
+    0%   { transform: scale(1.004, 1.000) translate3d(-1.0px,  0px,   0) rotate(-0.65deg); }
+    50%  { transform: scale(1.000, 1.006) translate3d( 1.0px, -3.0px, 0) rotate( 0.65deg); }
+    100% { transform: scale(1.004, 1.000) translate3d(-1.0px,  0px,   0) rotate(-0.65deg); }
+}
+
+/* 單次高強度實體衝擊（Slam 重擊 / Shake 劇震 / Nudge 頓挫 / Sway 輕晃） */
 .card-flipper.is-card-slam {
     animation: cardHeavySlam 0.52s cubic-bezier(0.25, 0.08, 0.2, 1) both;
 }
@@ -1605,7 +1700,7 @@ html, body {
     line-height: 1.42;
 }
 
-/* 4. 結語（僅事件卡這一段為獨立運作的 Inscryption 對話實體） */
+/* 4. 結語（僅事件卡這一段為獨立運作的 Inscryption 活體卡片對話） */
 .ev-footer {
     margin-top: auto;
     padding-top: clamp(16px, calc(var(--card-h) * 0.026), 26px);
@@ -1698,7 +1793,7 @@ html, body {
     -webkit-text-stroke: 0;
 }
 
-/* ===== Inscryption 結語專屬文字特效（僅作用於 .ev-footer 內字元，手機大螢幕一眼有感） ===== */
+/* ===== Inscryption 結語專屬文字特效（僅作用於 .ev-footer 內字元） ===== */
 .j-word {
     display: inline-block;
     white-space: nowrap;
@@ -1719,28 +1814,28 @@ html, body {
     100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 
-/* 詭異／心寒抖動（{s}）：清晰可見的煩躁微顫 */
+/* 詭異／心寒抖動（{s}） */
 .fx-ch.fx-shake {
     animation:
         fxStampPop 0.13s cubic-bezier(0.2, 0.9, 0.3, 1.15) both,
         fxEerieShake 0.17s steps(2, end) var(--fx-delay, 0s) infinite;
 }
 
-/* 猛烈狂抖／嘶吼（{v}）：大幅度狂顫＋微旋 */
+/* 猛烈狂抖／嘶吼（{v}） */
 .fx-ch.fx-violent {
     animation:
         fxStampPop 0.13s cubic-bezier(0.2, 0.9, 0.3, 1.15) both,
         fxViolentJitter 0.10s steps(2, end) var(--fx-delay, 0s) infinite;
 }
 
-/* 俏皮／吐槽／微風大波浪（{w}）：明顯上下波浪起伏 */
+/* 俏皮／吐槽／微風大波浪（{w}） */
 .fx-ch.fx-wave {
     animation:
         fxStampPop 0.13s cubic-bezier(0.2, 0.9, 0.3, 1.15) both,
         fxWaveBob 0.92s ease-in-out var(--fx-delay, 0s) infinite;
 }
 
-/* 幽靈閃爍（{ghost}）：詭異忽明忽暗 */
+/* 幽靈閃爍（{ghost}） */
 .fx-ch.fx-ghost {
     animation:
         fxStampPop 0.13s cubic-bezier(0.2, 0.9, 0.3, 1.15) both,
