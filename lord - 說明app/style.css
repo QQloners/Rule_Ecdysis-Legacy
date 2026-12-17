@@ -12,9 +12,9 @@
 1. 全域變數與暗綠潮濕密室背景
 ================================= */
 :root {
-    --card-w: min(90vw, 430px);
-    --card-h: min(88vh, 630px);
-    --card-h: min(88dvh, 630px);
+    --card-h: min(94vh, 860px);
+    --card-h: min(94dvh, 860px);
+    --card-w: min(94vw, calc(var(--card-h) * 0.68));
     --font-inscryption: 'Pixelify Sans', 'Cubic 11', "PingFang TC", "Microsoft JhengHei", monospace;
     --font-en-pixel: 'Pixelify Sans', 'Cubic 11', monospace;
     --ink-bold: #160c06;
@@ -178,7 +178,7 @@ html, body {
 #game-viewport {
     position: relative;
     width: 100%;
-    height: calc(var(--card-h) + 28px);
+    height: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -302,7 +302,7 @@ html, body {
 
 @keyframes introFlipReveal {
     0%   { transform: perspective(1200px) rotateY(180deg) scale(0.96); }
-    50%  { transform: perspective(1200px) rotateY(90deg) scale(1.04); }
+    50%  { transform: perspective(1200px) rotateY(90deg) scale(1.015); }
     100% { transform: perspective(1200px) rotateY(0deg) scale(1); }
 }
 
@@ -312,9 +312,9 @@ html, body {
 
 @keyframes fullCardSpin {
     0%   { transform: perspective(1200px) rotateY(0deg) scale(1); }
-    25%  { transform: perspective(1200px) rotateY(90deg) scale(1.04); }
-    50%  { transform: perspective(1200px) rotateY(180deg) scale(1.055); }
-    75%  { transform: perspective(1200px) rotateY(270deg) scale(1.04); }
+    25%  { transform: perspective(1200px) rotateY(90deg) scale(1.015); }
+    50%  { transform: perspective(1200px) rotateY(180deg) scale(1.02); }
+    75%  { transform: perspective(1200px) rotateY(270deg) scale(1.015); }
     100% { transform: perspective(1200px) rotateY(360deg) scale(1); }
 }
 
@@ -397,7 +397,7 @@ html, body {
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    padding: 14px 24px 16px;
+    padding: 16px calc(var(--card-w) * 0.065) calc(var(--card-h) * 0.036);
 }
 
 .title-menu-face.lang-en {
@@ -407,15 +407,15 @@ html, body {
 .title-menu-list {
     display: flex;
     flex-direction: column;
-    gap: 5.5px;
+    gap: clamp(5.5px, calc(var(--card-h) * 0.01), 10px);
     width: 100%;
 }
 
 .menu-btn {
     position: relative;
     width: 100%;
-    height: 34px;
-    padding: 0 13px;
+    height: clamp(34px, calc(var(--card-h) * 0.056), 46px);
+    padding: 0 14px;
     background: rgba(38, 30, 37, 0.94);
     border: 2px solid #e2b153;
     border-radius: 8px;
@@ -425,13 +425,13 @@ html, body {
         0 4px 10px rgba(0, 0, 0, 0.78);
     color: #f3dfb9;
     font-family: var(--font-inscryption);
-    font-size: 0.86rem;
+    font-size: clamp(0.86rem, calc(var(--card-w) * 0.042), 1.06rem);
     font-weight: 700;
     letter-spacing: 2px;
     text-shadow: 2px 2px 0 #0c070a;
     cursor: pointer;
     display: grid;
-    grid-template-columns: 20px 1fr 20px;
+    grid-template-columns: 22px 1fr 22px;
     align-items: center;
     text-align: center;
     white-space: nowrap;
@@ -445,7 +445,7 @@ html, body {
 
 .title-menu-face.lang-en .menu-btn {
     letter-spacing: 0.8px;
-    font-size: 0.88rem;
+    font-size: clamp(0.86rem, calc(var(--card-w) * 0.04), 1.04rem);
 }
 
 .menu-btn::before,
@@ -1662,27 +1662,54 @@ html, body {
 }
 
 /* =================================
-9. 手機版響應式微調（維持比例安全邊距）
+9. 手機版響應式微調（滿版大卡片＋安全邊距）
 ================================= */
-@media (max-width: 480px) {
+@media (max-width: 600px) {
     :root {
-        --card-w: 86vw;
-        --card-h: min(86vh, 575px);
-        --card-h: min(86dvh, 575px);
+        --card-w: 95vw;
+        --card-h: min(95vh, calc(95vw * 1.85));
+        --card-h: min(95dvh, calc(95vw * 1.85));
     }
 
-    .title-menu-face {
-        padding: 12px 18px 14px;
+    #game-viewport::before {
+        transform: translate3d(-4px, 4px, 0) rotate(-1.1deg);
     }
 
-    .menu-btn {
-        height: 31px;
-        font-size: 0.78rem;
-        padding: 0 10px;
+    #game-viewport::after {
+        transform: translate3d(4px, 3px, 0) rotate(0.9deg);
+    }
+
+    .card-face {
+        border-width: 3px;
+        border-radius: 15px;
+    }
+
+    .page-title {
+        font-size: 0.98rem;
+    }
+
+    .page-back-btn,
+    .page-lang-pill {
+        font-size: 0.76rem;
+        padding: 4px 8px;
+    }
+
+    .rule-p,
+    .rule-list,
+    .script-reader,
+    .translator-num-input,
+    .translator-type-btn,
+    .translator-draw-btn,
+    .private-chapter-btn {
+        font-size: 0.82rem;
+    }
+
+    .script-reader.font-lg {
+        font-size: 0.98rem;
     }
 
     .map-diagram {
-        grid-template-columns: repeat(7, 19px);
-        grid-template-rows: repeat(7, 19px);
+        grid-template-columns: repeat(7, 22px);
+        grid-template-rows: repeat(7, 22px);
     }
 }
