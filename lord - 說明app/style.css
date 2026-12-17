@@ -325,6 +325,72 @@ html, body {
     100% { transform: perspective(1200px) rotateY(360deg) scale(1); }
 }
 
+/* 明顯有感的整張卡片實體震動（Slam 重擊 / Shake 劇震 / Nudge 頓挫 / Sway 輕晃） */
+.card-flipper.is-card-slam {
+    animation: cardHeavySlam 0.52s cubic-bezier(0.25, 0.08, 0.2, 1) both;
+}
+
+.card-flipper.is-card-shake {
+    animation: cardViolentShake 0.44s cubic-bezier(0.32, 0.07, 0.19, 0.97) both;
+}
+
+.card-flipper.is-card-nudge {
+    animation: cardSoftNudge 0.30s cubic-bezier(0.32, 0.07, 0.19, 0.97) both;
+}
+
+.card-flipper.is-card-sway {
+    animation: cardGentleSway 0.66s ease-in-out both;
+}
+
+@keyframes cardHeavySlam {
+    0%   { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+    12%  { transform: translate3d(-15px, 9px, 0) rotate(-3.2deg) scale(1.03); }
+    25%  { transform: translate3d(15px, -8px, 0) rotate(3.2deg) scale(1.025); }
+    38%  { transform: translate3d(-12px, -6px, 0) rotate(-2.4deg) scale(1.015); }
+    52%  { transform: translate3d(11px, 7px, 0) rotate(2.1deg) scale(1.01); }
+    66%  { transform: translate3d(-7px, 4px, 0) rotate(-1.3deg) scale(1.005); }
+    80%  { transform: translate3d(6px, -3px, 0) rotate(0.9deg) scale(1); }
+    92%  { transform: translate3d(-2px, 1px, 0) rotate(-0.3deg) scale(1); }
+    100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+}
+
+@keyframes cardViolentShake {
+    0%   { transform: translate3d(0, 0, 0) rotate(0deg); }
+    15%  { transform: translate3d(-11px, 6px, 0) rotate(-2.2deg); }
+    30%  { transform: translate3d(11px, -6px, 0) rotate(2.2deg); }
+    46%  { transform: translate3d(-8px, -4px, 0) rotate(-1.5deg); }
+    62%  { transform: translate3d(8px, 5px, 0) rotate(1.4deg); }
+    78%  { transform: translate3d(-4px, 2px, 0) rotate(-0.7deg); }
+    90%  { transform: translate3d(3px, -2px, 0) rotate(0.4deg); }
+    100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+
+@keyframes cardSoftNudge {
+    0%   { transform: translate3d(0, 0, 0) rotate(0deg); }
+    22%  { transform: translate3d(-7px, 4px, 0) rotate(-1.3deg); }
+    52%  { transform: translate3d(6px, -3px, 0) rotate(1.1deg); }
+    78%  { transform: translate3d(-3px, 1.5px, 0) rotate(-0.5deg); }
+    100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+
+@keyframes cardGentleSway {
+    0%   { transform: translate3d(0, 0, 0) rotate(0deg); }
+    28%  { transform: translate3d(-4px, -5px, 0) rotate(-1.4deg); }
+    65%  { transform: translate3d(4px, -3px, 0) rotate(1.2deg); }
+    100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+
+/* 卡片震動時的瞬間紅暗衝擊閃光 */
+.card-face-front.is-impact-flash {
+    animation: cardImpactBorderFlash 0.36s ease-out both;
+}
+
+@keyframes cardImpactBorderFlash {
+    0%   { border-color: #c72836; filter: contrast(1.14) brightness(0.94); }
+    40%  { border-color: #d94a55; filter: contrast(1.06) brightness(0.98); }
+    100% { border-color: #9c845c; filter: none; }
+}
+
 .card-face {
     position: absolute;
     inset: 0;
@@ -660,7 +726,7 @@ html, body {
     box-shadow: inset 0 0 0 1px #e2b153;
 }
 
-/* 內頁捲動閱讀區（完全靜止清晰，比照 Inscryption 規則書） */
+/* 內頁捲動閱讀區（完全靜止清晰） */
 .page-scroll {
     flex: 1;
     min-height: 0;
@@ -1352,15 +1418,13 @@ html, body {
     margin-bottom: 8px;
 }
 
-/* ===== 原作實體卡牌排版（隨螢幕／卡片大小等比縮放＋自然斷行） ===== */
+/* ===== 原作實體卡牌排版（主體完全靜態清晰，僅事件卡結語啟用 Inscryption 對話特效） ===== */
 .card-sheet-stage {
-    cursor: pointer;
     display: flex;
     flex-direction: column;
     padding: 2px 4px 6px;
 }
 
-/* flex: 1 0 auto 確保內容超出高度時自然撐開捲動，絕不壓縮標題或其他區塊 */
 .ev-sheet {
     flex: 1 0 auto;
     display: flex;
@@ -1373,7 +1437,7 @@ html, body {
     flex-shrink: 0;
 }
 
-/* 1. 標題（置中放大濃墨粗體；分隔線直接綁在底緣，雙行／多行標題絕不壓線） */
+/* 1. 標題（靜態） */
 .ev-title {
     margin: 2px 0 clamp(12px, calc(var(--card-h) * 0.02), 18px);
     padding-bottom: clamp(7px, calc(var(--card-h) * 0.013), 12px);
@@ -1401,7 +1465,7 @@ html, body {
     min-height: calc(1.22em + 10px);
 }
 
-/* 選填副標警語（如第 36 號驟夜） */
+/* 選填副標警語（靜態） */
 .ev-subtitle {
     margin: -4px 0 10px;
     text-align: center;
@@ -1418,7 +1482,7 @@ html, body {
     line-height: 1.4;
 }
 
-/* 2. 情節段落（銳利濃黑粗體，依卡片寬度自然滿行換行） */
+/* 2. 情節段落（靜態） */
 .ev-story {
     margin: 0;
     font-size: var(--fs-md);
@@ -1439,7 +1503,7 @@ html, body {
     -webkit-text-stroke: 0;
 }
 
-/* 選填鏡面／置中引文（如第 31、32 號鏡子） */
+/* 選填鏡面／置中引文（靜態） */
 .ev-quote {
     margin: 12px 0 4px;
     text-align: center;
@@ -1458,7 +1522,7 @@ html, body {
     -webkit-text-stroke: 0;
 }
 
-/* 3. 數值情境區（一般細體＋溫潤深褐，與粗體情節自然拉開層次） */
+/* 3. 數值情境區（靜態） */
 .ev-mechanics {
     margin-top: clamp(14px, calc(var(--card-h) * 0.025), 24px);
     font-weight: 400;
@@ -1483,7 +1547,6 @@ html, body {
     line-height: 1.45;
 }
 
-/* 雙欄結果對齊網格（左欄條件／右欄效果，無框線） */
 .ev-rows {
     display: grid;
     grid-template-columns: max-content minmax(0, 1fr);
@@ -1542,18 +1605,35 @@ html, body {
     line-height: 1.42;
 }
 
-/* 4. 結語（銳利濃黑粗體＋彈性推至牌面下方） */
+/* 4. 結語（僅事件卡這一段為獨立運作的 Inscryption 對話實體） */
 .ev-footer {
     margin-top: auto;
     padding-top: clamp(16px, calc(var(--card-h) * 0.026), 26px);
     padding-bottom: 6px;
+    min-height: 2.8em;
     font-size: var(--fs-md);
     font-weight: 700;
-    line-height: 1.56;
+    line-height: 1.58;
     color: var(--ink-bold);
     -webkit-text-stroke: 0.3px var(--ink-bold);
     overflow-wrap: break-word;
     text-wrap: pretty;
+}
+
+.ev-footer.has-fx {
+    margin-top: auto;
+    padding: 10px 8px 8px;
+    min-height: 3.1em;
+    font-size: calc(var(--fs-md) * 1.07);
+    border-top: 1.5px dashed transparent;
+    border-radius: 6px;
+    background: transparent;
+    transition: border-color 0.25s ease, background 0.3s ease;
+}
+
+.ev-footer.has-fx.is-entity-awake {
+    border-top-color: rgba(124, 24, 34, 0.48);
+    background: rgba(48, 22, 14, 0.075);
 }
 
 .ev-footer.is-centered {
@@ -1564,11 +1644,23 @@ html, body {
     font-family: var(--font-en-pixel);
     font-size: var(--fs-md);
     font-weight: 700;
-    line-height: 1.44;
+    line-height: 1.46;
     -webkit-text-stroke: 0;
 }
 
-/* ===== 拜師卡專屬版面微調（對話段落清晰細體＋底部拜師條件粗體分隔） ===== */
+.ev-sheet.is-en .ev-footer.has-fx {
+    font-size: calc(var(--fs-md) * 1.06);
+}
+
+/* 階段一主體逐字游標（極簡低調，無特效） */
+.body-cursor {
+    display: inline-block;
+    color: #6b4c30;
+    margin-left: 1px;
+    opacity: 0.65;
+}
+
+/* ===== 拜師卡專屬版面微調（全靜態） ===== */
 .ev-sheet.is-mentor .ev-story {
     font-weight: 400;
     font-size: var(--fs-base);
@@ -1588,6 +1680,7 @@ html, body {
 .ev-sheet.is-mentor .ev-footer {
     margin-top: auto;
     padding-top: 12px;
+    min-height: auto;
     border-top: 1px dashed var(--parchment-line);
     font-size: var(--fs-base);
     font-weight: 700;
@@ -1605,39 +1698,113 @@ html, body {
     -webkit-text-stroke: 0;
 }
 
-/* ===== Inscryption 逐字蓋印與低頻率偶發微顫 ===== */
+/* ===== Inscryption 結語專屬文字特效（僅作用於 .ev-footer 內字元，手機大螢幕一眼有感） ===== */
 .j-word {
     display: inline-block;
     white-space: nowrap;
 }
 
-/* 一般文字：逐字蓋印落地後即 100% 靜止清晰 */
-.tw-ch {
+.fx-ch {
     display: inline-block;
-    animation: inscryptionStampIn 0.11s cubic-bezier(0.2, 0.85, 0.3, 1) both;
+    will-change: transform, opacity;
 }
 
-.tw-ch.is-settled {
-    animation: none;
+.fx-ch.fx-pop-in {
+    animation: fxStampPop 0.13s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
 }
 
-/* 標題／引文／結語專用：落地後 92% 時間完全靜止，僅每隔數秒偶爾輕顫 0.6px 一瞬間 */
-.tw-ch.is-eerie {
+@keyframes fxStampPop {
+    0%   { opacity: 0; transform: translate3d(0, -4px, 0) scale(1.22); }
+    70%  { opacity: 1; transform: translate3d(0, 1px, 0) scale(0.97); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+/* 詭異／心寒抖動（{s}）：清晰可見的煩躁微顫 */
+.fx-ch.fx-shake {
     animation:
-        inscryptionStampIn 0.11s cubic-bezier(0.2, 0.85, 0.3, 1) both,
-        inscryptionEerieTwitch var(--t-dur, 4.6s) steps(1, end) var(--t-delay, 0.6s) infinite;
+        fxStampPop 0.13s cubic-bezier(0.2, 0.9, 0.3, 1.15) both,
+        fxEerieShake 0.17s steps(2, end) var(--fx-delay, 0s) infinite;
 }
 
-.tw-ch.is-eerie.is-settled {
-    animation: inscryptionEerieTwitch var(--t-dur, 4.6s) steps(1, end) var(--t-delay, 0.6s) infinite;
+/* 猛烈狂抖／嘶吼（{v}）：大幅度狂顫＋微旋 */
+.fx-ch.fx-violent {
+    animation:
+        fxStampPop 0.13s cubic-bezier(0.2, 0.9, 0.3, 1.15) both,
+        fxViolentJitter 0.10s steps(2, end) var(--fx-delay, 0s) infinite;
+}
+
+/* 俏皮／吐槽／微風大波浪（{w}）：明顯上下波浪起伏 */
+.fx-ch.fx-wave {
+    animation:
+        fxStampPop 0.13s cubic-bezier(0.2, 0.9, 0.3, 1.15) both,
+        fxWaveBob 0.92s ease-in-out var(--fx-delay, 0s) infinite;
+}
+
+/* 幽靈閃爍（{ghost}）：詭異忽明忽暗 */
+.fx-ch.fx-ghost {
+    animation:
+        fxStampPop 0.13s cubic-bezier(0.2, 0.9, 0.3, 1.15) both,
+        fxGhostFlicker 1.6s steps(3, end) var(--fx-delay, 0s) infinite;
+}
+
+.fx-ch.fx-shake.fx-ghost {
+    animation:
+        fxStampPop 0.13s cubic-bezier(0.2, 0.9, 0.3, 1.15) both,
+        fxEerieShake 0.17s steps(2, end) var(--fx-delay, 0s) infinite,
+        fxGhostFlicker 1.6s steps(3, end) var(--fx-delay, 0s) infinite;
+}
+
+/* 壓迫放大字（{big}） */
+.fx-ch.fx-big {
+    font-size: 1.24em;
+    line-height: 1.25;
+}
+
+/* 血紅濃墨強調（{b}） */
+.fx-ch.fx-accent {
+    color: #9b111e;
+    -webkit-text-stroke: 0.5px #9b111e;
+    text-shadow: 0 1px 0 rgba(255, 232, 196, 0.55), 0 0 6px rgba(155, 17, 30, 0.24);
+}
+
+.ev-sheet.is-en .fx-ch.fx-accent {
+    color: #9b111e;
+    -webkit-text-stroke: 0;
+}
+
+@keyframes fxEerieShake {
+    0%   { transform: translate3d(-1.8px,  1.2px, 0); }
+    25%  { transform: translate3d( 1.8px, -1.4px, 0); }
+    50%  { transform: translate3d(-1.4px, -1.6px, 0); }
+    75%  { transform: translate3d( 1.6px,  1.4px, 0); }
+    100% { transform: translate3d(-1.2px,  0.8px, 0); }
+}
+
+@keyframes fxViolentJitter {
+    0%   { transform: translate3d(-3.2px,  2.4px, 0) rotate(-3.5deg) scale(1.06); }
+    33%  { transform: translate3d( 3.4px, -2.6px, 0) rotate( 3.5deg) scale(1.08); }
+    66%  { transform: translate3d(-2.6px, -2.2px, 0) rotate(-2.8deg) scale(1.05); }
+    100% { transform: translate3d( 2.8px,  2.2px, 0) rotate( 2.6deg) scale(1.07); }
+}
+
+@keyframes fxWaveBob {
+    0%, 100% { transform: translate3d(0,  2.5px, 0); }
+    50%      { transform: translate3d(0, -5.5px, 0); }
+}
+
+@keyframes fxGhostFlicker {
+    0%, 100% { opacity: 1; }
+    30%      { opacity: 0.58; }
+    55%      { opacity: 0.96; }
+    78%      { opacity: 0.48; }
 }
 
 .tw-cursor {
     display: inline-block;
-    color: #7c2129;
-    margin-left: 2px;
+    color: #9b111e;
+    margin-left: 3px;
     font-weight: 700;
-    animation: twBlink 0.55s steps(1, end) infinite;
+    animation: twBlink 0.48s steps(1, end) infinite;
 }
 
 @keyframes twBlink {

@@ -3367,7 +3367,10 @@ const EVENT_CARDS_DATA = {
                     "自選一項 -1"
                 ]
             ],
-            "footer": "你也可以選擇離開，不接受雨露恩惠"
+            "footer": "你也可以選擇離開，不接受雨露恩惠",
+            "footerFx": "你也可以選擇離開......[p:380][nudge]不接受這份{b}{s}雨露恩惠{/s}{/b}",
+            "footerVoice": "observer",
+            "footerSpeed": 48
         },
         "en": {
             "title": "Rain of Metamorphosis",
@@ -3387,7 +3390,10 @@ const EVENT_CARDS_DATA = {
                     "-1 to any one stat of your choice"
                 ]
             ],
-            "footer": "You may also choose to leave and refuse the rain's blessing."
+            "footer": "You may also choose to leave and refuse the rain's blessing.",
+            "footerFx": "You may also choose to leave...[p:360] [nudge]and refuse the {b}{s}rain's blessing.{/s}{/b}",
+            "footerVoice": "observer",
+            "footerSpeed": 35
         }
     },
     "2": {
@@ -3405,7 +3411,10 @@ const EVENT_CARDS_DATA = {
                     "不小心拉傷自己! -2 力量"
                 ]
             ],
-            "footer": "你無法拒絕誘惑"
+            "footer": "你無法拒絕誘惑",
+            "footerFx": "{slow}你無法拒絕......[p:440][shake]{big}{s}{b}誘惑{/b}{/s}{/big}{/slow}",
+            "footerVoice": "ominous",
+            "footerSpeed": 58
         },
         "en": {
             "title": "Empty Shell",
@@ -3421,7 +3430,10 @@ const EVENT_CARDS_DATA = {
                     "You accidentally strain yourself!\nStrength -2"
                 ]
             ],
-            "footer": "You cannot resist the temptation."
+            "footer": "You cannot resist the temptation.",
+            "footerFx": "{slow}You cannot resist...[p:420] [shake]the {big}{s}{b}temptation.{/b}{/s}{/big}{/slow}",
+            "footerVoice": "ominous",
+            "footerSpeed": 42
         }
     },
     "3": {
@@ -3443,7 +3455,8 @@ const EVENT_CARDS_DATA = {
                     "你選擇斷尾求生，力量 -2"
                 ]
             ],
-            "footer": "檢定失敗者，在第三次檢定失敗後下回合開始自動逃脫"
+            "footer": "檢定失敗者，在第三次檢定失敗後下回合開始自動逃脫",
+            "footerPlain": true
         },
         "en": {
             "title": "Spider Web",
@@ -3463,7 +3476,8 @@ const EVENT_CARDS_DATA = {
                     "You sever your tail to survive.\nStrength -2"
                 ]
             ],
-            "footer": "If you fail, you automatically escape at the start of your turn after your 3rd failed check."
+            "footer": "If you fail, you automatically escape at the start of your turn after your 3rd failed check.",
+            "footerPlain": true
         }
     },
     "4": {
@@ -3485,7 +3499,10 @@ const EVENT_CARDS_DATA = {
                     "被巨型水滴正面砸傷身體\n速度 -1"
                 ]
             ],
-            "footer": "你無法避開這場突發意外"
+            "footer": "你無法避開這場突發意外",
+            "footerFx": "[shake]你無法避開這場{v}{b}突發意外!{/b}{/v}",
+            "footerVoice": "urgent",
+            "footerSpeed": 34
         },
         "en": {
             "title": "Raindrop",
@@ -3505,7 +3522,10 @@ const EVENT_CARDS_DATA = {
                     "The giant droplet slams directly into you.\nSpeed -1"
                 ]
             ],
-            "footer": "You cannot avoid this sudden accident."
+            "footer": "You cannot avoid this sudden accident.",
+            "footerFx": "[shake]You cannot avoid this {v}{b}sudden accident!{/b}{/v}",
+            "footerVoice": "urgent",
+            "footerSpeed": 24
         }
     },
     "5": {
@@ -3523,7 +3543,10 @@ const EVENT_CARDS_DATA = {
                     "被啄傷了身體，速度 -2"
                 ]
             ],
-            "footer": "快跑吧!"
+            "footer": "快跑吧!",
+            "footerFx": "[slam]{fast}{big}{v}{b}快跑吧!!{/b}{/v}{/big}{/fast}",
+            "footerVoice": "urgent",
+            "footerSpeed": 26
         },
         "en": {
             "title": "Look Up!",
@@ -3539,7 +3562,10 @@ const EVENT_CARDS_DATA = {
                     "Its beak wounds you.\nSpeed -2"
                 ]
             ],
-            "footer": "Run!"
+            "footer": "Run!",
+            "footerFx": "[slam]{fast}{big}{v}{b}RUN!!{/b}{/v}{/big}{/fast}",
+            "footerVoice": "urgent",
+            "footerSpeed": 20
         }
     },
     "6": {
@@ -3557,7 +3583,10 @@ const EVENT_CARDS_DATA = {
                     "你被菌絲迷昏頭了\n精神 -2 點"
                 ]
             ],
-            "footer": "你必須穿過這片樹洞"
+            "footer": "你必須穿過這片樹洞",
+            "footerFx": "你必須穿過......[p:360][nudge]這片{s}{ghost}樹洞{/ghost}{/s}",
+            "footerVoice": "observer",
+            "footerSpeed": 52
         },
         "en": {
             "title": "Luminous Mycelium",
@@ -3573,7 +3602,10 @@ const EVENT_CARDS_DATA = {
                     "The mycelium leaves you dazed and disoriented.\nSpirit -2"
                 ]
             ],
-            "footer": "You must pass through this tree hollow."
+            "footer": "You must pass through this tree hollow.",
+            "footerFx": "You must pass through...[p:340] [nudge]this {s}{ghost}tree hollow.{/ghost}{/s}",
+            "footerVoice": "observer",
+            "footerSpeed": 37
         }
     },
     "7": {
@@ -3595,7 +3627,10 @@ const EVENT_CARDS_DATA = {
                     "驚恐之下撲進泥沼嗆水！\n血量 -1"
                 ]
             ],
-            "footer": "那抹微笑令人心寒"
+            "footer": "那抹微笑令人心寒",
+            "footerFx": "{slow}那抹微笑......[p:500][shake]{big}{s}{b}令人心寒{/b}{/s}{/big}{/slow}",
+            "footerVoice": "ominous",
+            "footerSpeed": 56
         },
         "en": {
             "title": "Puddle Reflection",
@@ -3615,7 +3650,10 @@ const EVENT_CARDS_DATA = {
                     "In panic, you plunge into the mud and choke on water!\nHealth -1"
                 ]
             ],
-            "footer": "That smile sends a chill down your spine."
+            "footer": "That smile sends a chill down your spine.",
+            "footerFx": "{slow}That smile...[p:480] [shake]{big}{s}{b}sends a chill down your spine.{/b}{/s}{/big}{/slow}",
+            "footerVoice": "ominous",
+            "footerSpeed": 40
         }
     },
     "8": {
@@ -3637,7 +3675,10 @@ const EVENT_CARDS_DATA = {
                     "體質無法承受劇烈發酵！\n血量 -1"
                 ]
             ],
-            "footer": "你抗拒不了這股甜香"
+            "footer": "你抗拒不了這股甜香",
+            "footerFx": "你抗拒不了[p:320][nudge]這股{w}{b}甜香~{/b}{/w}",
+            "footerVoice": "observer",
+            "footerSpeed": 48
         },
         "en": {
             "title": "Amber Sap",
@@ -3657,7 +3698,10 @@ const EVENT_CARDS_DATA = {
                     "Your body can't handle the violent fermentation!\nHealth -1"
                 ]
             ],
-            "footer": "You cannot resist this sweet aroma."
+            "footer": "You cannot resist this sweet aroma.",
+            "footerFx": "You cannot resist[p:300] [nudge]this {w}{b}sweet aroma~{/b}{/w}",
+            "footerVoice": "observer",
+            "footerSpeed": 35
         }
     },
     "9": {
@@ -3679,7 +3723,10 @@ const EVENT_CARDS_DATA = {
                     "尖刺貫穿了甲殼縫隙\n血量 -1"
                 ]
             ],
-            "footer": "前後都有荊棘只能硬闖"
+            "footer": "前後都有荊棘只能硬闖",
+            "footerFx": "前後都有荊棘，[p:340][shake]{v}{b}只能硬闖!{/b}{/v}",
+            "footerVoice": "urgent",
+            "footerSpeed": 36
         },
         "en": {
             "title": "Venomous Briar",
@@ -3699,7 +3746,10 @@ const EVENT_CARDS_DATA = {
                     "The thorns pierce the gaps in your carapace.\nHealth -1"
                 ]
             ],
-            "footer": "Thorns block every way—you can only push through."
+            "footer": "Thorns block every way—you can only push through.",
+            "footerFx": "Thorns block every way—[p:320][shake]{v}{b}you can only push through!{/b}{/v}",
+            "footerVoice": "urgent",
+            "footerSpeed": 26
         }
     },
     "10": {
@@ -3707,13 +3757,19 @@ const EVENT_CARDS_DATA = {
             "title": "皇家花蜜",
             "story": "幾隻友善的蜜蜂經過你的上空，並自豪的炫耀自家蜂蜜，甚至贈送你剛採收完的蜂蜜",
             "check": "直接獲得力量 +1 點",
-            "footer": "這是一份來自森林的饋贈"
+            "footer": "這是一份來自森林的饋贈",
+            "footerFx": "[sway]這是一份來自森林的{w}饋贈{/w}",
+            "footerVoice": "gentle",
+            "footerSpeed": 44
         },
         "en": {
             "title": "Royal Nectar",
             "story": "A few friendly bees pass overhead, proudly showing off their honey—and even gifting you some freshly harvested nectar.",
             "check": "Immediately gain Strength +1.",
-            "footer": "A gift from the forest."
+            "footer": "A gift from the forest.",
+            "footerFx": "[sway]A {w}gift{/w} from the forest.",
+            "footerVoice": "gentle",
+            "footerSpeed": 32
         }
     },
     "11": {
@@ -3721,13 +3777,19 @@ const EVENT_CARDS_DATA = {
             "title": "月光露珠",
             "story": "一束月光穿透層層樹葉，精準照在葉尖一滴晶瑩剔透的露珠上。\n\n凝視著微光，你紛亂的思緒頓時變得無比澄澈。",
             "check": "直接獲得精神 +1 點",
-            "footer": "內心恢復了平靜"
+            "footer": "內心恢復了平靜",
+            "footerFx": "[sway]{slow}內心恢復了平靜......{/slow}",
+            "footerVoice": "gentle",
+            "footerSpeed": 52
         },
         "en": {
             "title": "Moonlight Dewdrop",
             "story": "A beam of moonlight pierces the canopy, illuminating a single crystal-clear dewdrop on the tip of a leaf.\n\nGazing into the soft glow, your tangled thoughts suddenly turn clear.",
             "check": "Immediately gain Spirit +1.",
-            "footer": "Peace returns to your mind."
+            "footer": "Peace returns to your mind.",
+            "footerFx": "[sway]{slow}Peace returns to your mind...{/slow}",
+            "footerVoice": "gentle",
+            "footerSpeed": 37
         }
     },
     "12": {
@@ -3735,13 +3797,19 @@ const EVENT_CARDS_DATA = {
             "title": "微風",
             "story": "一道溫暖的上升氣流沿著樹幹盤旋而上，輕輕托起你的身軀。\n\n順著風勢，你學會了更省力的滑行節奏。",
             "check": "直接獲得速度 +1 點",
-            "footer": "乘風而行，步履如飛"
+            "footer": "乘風而行，步履如飛",
+            "footerFx": "[sway]{w}乘風而行，步履如飛~{/w}",
+            "footerVoice": "gentle",
+            "footerSpeed": 40
         },
         "en": {
             "title": "Gentle Breeze",
             "story": "A warm updraft spirals up the tree trunk, lifting your body gently into the air.\n\nRiding the wind, you master a more effortless gliding rhythm.",
             "check": "Immediately gain Speed +1.",
-            "footer": "Ride the wind, swift as flight."
+            "footer": "Ride the wind, swift as flight.",
+            "footerFx": "[sway]{w}Ride the wind, swift as flight~{/w}",
+            "footerVoice": "gentle",
+            "footerSpeed": 29
         }
     },
     "13": {
@@ -3763,7 +3831,10 @@ const EVENT_CARDS_DATA = {
                     "誤食了微毒野果\n血量 -1"
                 ]
             ],
-            "footer": "姑且帶著吧"
+            "footer": "姑且帶著吧",
+            "footerFx": "姑且......[p:360][nudge]帶著吧",
+            "footerVoice": "inner",
+            "footerSpeed": 48
         },
         "en": {
             "title": "Berry?",
@@ -3783,7 +3854,10 @@ const EVENT_CARDS_DATA = {
                     "You ate a mildly toxic wild berry.\nHealth -1"
                 ]
             ],
-            "footer": "Might as well carry it for now."
+            "footer": "Might as well carry it for now.",
+            "footerFx": "Might as well...[p:340] [nudge]carry it for now.",
+            "footerVoice": "inner",
+            "footerSpeed": 35
         }
     },
     "14": {
@@ -3805,7 +3879,10 @@ const EVENT_CARDS_DATA = {
                     "你咬了一口，卻立即感到反胃\n精神 -2 點"
                 ]
             ],
-            "footer": "真香阿"
+            "footer": "真香阿",
+            "footerFx": "[nudge]{w}{big}{b}真香阿~{/b}{/big}{/w}",
+            "footerVoice": "tease",
+            "footerSpeed": 52
         },
         "en": {
             "title": "Road Pizza",
@@ -3825,7 +3902,10 @@ const EVENT_CARDS_DATA = {
                     "You take a bite and immediately feel sick.\nSpirit -2"
                 ]
             ],
-            "footer": "Mmm, smells so good."
+            "footer": "Mmm, smells so good.",
+            "footerFx": "[nudge]{w}{big}{b}Mmm... smells so good~{/b}{/big}{/w}",
+            "footerVoice": "tease",
+            "footerSpeed": 37
         }
     },
     "15": {
@@ -3847,7 +3927,10 @@ const EVENT_CARDS_DATA = {
                     "體力變好了?\n血量 +1 點"
                 ]
             ],
-            "footer": "原來還有這種廠商阿"
+            "footer": "原來還有這種廠商阿",
+            "footerFx": "原來[p:280][nudge]還有這種{w}廠商{/w}阿?",
+            "footerVoice": "tease",
+            "footerSpeed": 38
         },
         "en": {
             "title": "Shady Bug Spray",
@@ -3867,7 +3950,10 @@ const EVENT_CARDS_DATA = {
                     "Did your stamina just improve?\nHealth +1"
                 ]
             ],
-            "footer": "Wait, there are actually manufacturers like this?"
+            "footer": "Wait, there are actually manufacturers like this?",
+            "footerFx": "Wait,[p:280] [nudge]there are actually {w}manufacturers{/w} like this?",
+            "footerVoice": "tease",
+            "footerSpeed": 27
         }
     },
     "16": {
@@ -3875,13 +3961,19 @@ const EVENT_CARDS_DATA = {
             "title": "蠶絲醫生",
             "story": "你遇上一個被額外呵護在籠子裡的蠶寶寶，你上前跟他開始聊天，他似乎很樂意幫你治療傷口",
             "check": "如果血量低於初始值則 +1 點",
-            "footer": "但願你找回自己的記憶"
+            "footer": "但願你找回自己的記憶",
+            "footerFx": "[sway]{slow}但願你找回......[p:320]{w}自己的記憶{/w}{/slow}",
+            "footerVoice": "gentle",
+            "footerSpeed": 52
         },
         "en": {
             "title": "Doctor Silkworm",
             "story": "You come across a pampered silkworm kept inside a cage. You strike up a chat, and it seems more than happy to tend to your wounds.",
             "check": "If your Health is below its starting value, gain Health +1.",
-            "footer": "May you recover your memories."
+            "footer": "May you recover your memories.",
+            "footerFx": "[sway]{slow}May you recover...[p:300] {w}your memories.{/w}{/slow}",
+            "footerVoice": "gentle",
+            "footerSpeed": 37
         }
     },
     "17": {
@@ -3899,7 +3991,10 @@ const EVENT_CARDS_DATA = {
                     "媽呀! 有雞!\n進行兩顆骰子的精神傷害\n(擲到少於 2 精神 -1 點)"
                 ]
             ],
-            "footer": "你是抖M嗎?"
+            "footer": "你是抖M嗎?",
+            "footerFx": "你是......[p:440][shake]{w}{big}{b}抖M{/b}{/big}{/w}嗎?",
+            "footerVoice": "tease",
+            "footerSpeed": 44
         },
         "en": {
             "title": "Cluck Cluck Cluck",
@@ -3915,7 +4010,10 @@ const EVENT_CARDS_DATA = {
                     "Oh no, it's a chicken!\nTake 2 dice of Spirit damage (if you roll less than 2, Spirit -1)"
                 ]
             ],
-            "footer": "Are you a masochist?"
+            "footer": "Are you a masochist?",
+            "footerFx": "Are you a...[p:420] [shake]{w}{big}{b}masochist{/b}{/big}{/w}?",
+            "footerVoice": "tease",
+            "footerSpeed": 32
         }
     },
     "18": {
@@ -3937,7 +4035,10 @@ const EVENT_CARDS_DATA = {
                     "你太嗨了\n進行一顆骰子的精神傷害\n(擲到 0 精神 -1 點)"
                 ]
             ],
-            "footer": "嗨起來"
+            "footer": "嗨起來",
+            "footerFx": "[slam]{fast}{big}{v}{b}嗨起來!!{/b}{/v}{/big}{/fast}",
+            "footerVoice": "tease",
+            "footerSpeed": 28
         },
         "en": {
             "title": "Caffeine Overdose",
@@ -3957,7 +4058,10 @@ const EVENT_CARDS_DATA = {
                     "You're way too wired!\nTake 1 die of Spirit damage (if you roll 0, Spirit -1)"
                 ]
             ],
-            "footer": "Time to get buzzed!"
+            "footer": "Time to get buzzed!",
+            "footerFx": "[slam]{fast}{big}{v}{b}TIME TO GET BUZZED!!{/b}{/v}{/big}{/fast}",
+            "footerVoice": "tease",
+            "footerSpeed": 20
         }
     },
     "19": {
@@ -3975,7 +4079,10 @@ const EVENT_CARDS_DATA = {
                     "你沒有把牠甩出去，對方趕緊解釋自己的來歷，所幸你有靜下心來聽\n血量 +1 點"
                 ]
             ],
-            "footer": "我對你有好處喔"
+            "footer": "我對你有好處喔",
+            "footerFx": "[sway]我對你有{w}{b}好處{/b}{/w}喔~",
+            "footerVoice": "gentle",
+            "footerSpeed": 40
         },
         "en": {
             "title": "Pseudoscorpion",
@@ -3991,7 +4098,10 @@ const EVENT_CARDS_DATA = {
                     "You don't throw it off. It hurries to explain who it is, and luckily you calm down enough to listen.\nHealth +1"
                 ]
             ],
-            "footer": "Hey, I'm good for you!"
+            "footer": "Hey, I'm good for you!",
+            "footerFx": "[sway]Hey,[p:200] I'm {w}{b}good for you!{/b}{/w}",
+            "footerVoice": "gentle",
+            "footerSpeed": 29
         }
     },
     "20": {
@@ -4013,7 +4123,10 @@ const EVENT_CARDS_DATA = {
                     "用力過猛拉傷了前肢！\n力量 -1 點"
                 ]
             ],
-            "footer": "你可以選擇撬開或直接離開"
+            "footer": "你可以選擇撬開或直接離開",
+            "footerFx": "你可以選擇撬開，[p:340][nudge]或直接離開",
+            "footerVoice": "observer",
+            "footerSpeed": 46
         },
         "en": {
             "title": "Ancient Behemoth Remains",
@@ -4033,7 +4146,10 @@ const EVENT_CARDS_DATA = {
                     "You push too hard and pull a forelimb!\nStrength -1"
                 ]
             ],
-            "footer": "You may choose to pry it open or walk away."
+            "footer": "You may choose to pry it open or walk away.",
+            "footerFx": "You may choose to pry it open[p:320] [nudge]or walk away.",
+            "footerVoice": "observer",
+            "footerSpeed": 33
         }
     },
     "21": {
@@ -4055,7 +4171,10 @@ const EVENT_CARDS_DATA = {
                     "你重重撞上電燈泡\n精神 -1 點"
                 ]
             ],
-            "footer": "LED燈不容小覷"
+            "footer": "LED燈不容小覷",
+            "footerFx": "{big}{b}LED燈{/b}{/big}[p:320][shake]{s}不容小覷!{/s}",
+            "footerVoice": "tease",
+            "footerSpeed": 38
         },
         "en": {
             "title": "Phototaxis",
@@ -4075,7 +4194,10 @@ const EVENT_CARDS_DATA = {
                     "You crash headfirst into the lightbulb.\nSpirit -1"
                 ]
             ],
-            "footer": "Never underestimate an LED bulb."
+            "footer": "Never underestimate an LED bulb.",
+            "footerFx": "Never underestimate[p:280] [shake]an {big}{b}LED bulb!{/b}{/big}",
+            "footerVoice": "tease",
+            "footerSpeed": 27
         }
     },
     "22": {
@@ -4097,7 +4219,10 @@ const EVENT_CARDS_DATA = {
                     "牠在你眼前被人類踩過！\n精神 -1 點"
                 ]
             ],
-            "footer": "你可以選擇離開"
+            "footer": "你可以選擇離開",
+            "footerFx": "{slow}你可以......[p:380][nudge]{ghost}選擇離開{/ghost}{/slow}",
+            "footerVoice": "observer",
+            "footerSpeed": 50
         },
         "en": {
             "title": "Dying Wish",
@@ -4117,7 +4242,10 @@ const EVENT_CARDS_DATA = {
                     "A human stomps on it right before your eyes!\nSpirit -1"
                 ]
             ],
-            "footer": "You may choose to leave."
+            "footer": "You may choose to leave.",
+            "footerFx": "{slow}You may...[p:360] [nudge]{ghost}choose to leave.{/ghost}{/slow}",
+            "footerVoice": "observer",
+            "footerSpeed": 36
         }
     },
     "23": {
@@ -4139,7 +4267,10 @@ const EVENT_CARDS_DATA = {
                     "你的身體被燙傷了!\n速度 -1 點"
                 ]
             ],
-            "footer": "啵、啵、啵"
+            "footer": "啵、啵、啵",
+            "footerFx": "[nudge]{w}啵{/w}、[p:320][shake]{w}啵{/w}、[p:360][slam]{big}{v}{b}啵!!{/b}{/v}{/big}",
+            "footerVoice": "tease",
+            "footerSpeed": 34
         },
         "en": {
             "title": "Pop",
@@ -4159,7 +4290,10 @@ const EVENT_CARDS_DATA = {
                     "Your body gets scalded!\nSpeed -1"
                 ]
             ],
-            "footer": "Pop, pop, pop."
+            "footer": "Pop, pop, pop.",
+            "footerFx": "[nudge]{w}Pop,{/w}[p:300] [shake]{w}pop,{/w}[p:340] [slam]{big}{v}{b}POP!!{/b}{/v}{/big}",
+            "footerVoice": "tease",
+            "footerSpeed": 24
         }
     },
     "24": {
@@ -4167,13 +4301,19 @@ const EVENT_CARDS_DATA = {
             "title": "咦?",
             "story": "當你回頭轉向剛才經過的路時，卻什麼都沒有看到，只有一團迷霧",
             "check": "請右手邊的玩家將你的板塊移至任一空格的位置上，且周圍盡量不要有探索過的道路，如果都有路便接在其他空格即可",
-            "footer": "我在哪裡?"
+            "footer": "我在哪裡?",
+            "footerFx": "{slow}[nudge]{s}{ghost}我......[p:380]在哪裡?{/ghost}{/s}{/slow}",
+            "footerVoice": "inner",
+            "footerSpeed": 60
         },
         "en": {
             "title": "Huh?",
             "story": "When you turn back toward the path you just took, nothing is there—only a bank of mist.",
             "check": "The player to your right moves your tile to any empty space on the board, avoiding adjacent explored paths whenever possible.\n(If all spaces have paths, connect it to any other empty space.)",
-            "footer": "Where am I?"
+            "footer": "Where am I?",
+            "footerFx": "{slow}[nudge]{s}{ghost}Where...[p:360] am I?{/ghost}{/s}{/slow}",
+            "footerVoice": "inner",
+            "footerSpeed": 43
         }
     },
     "25": {
@@ -4191,7 +4331,10 @@ const EVENT_CARDS_DATA = {
                     "你沒有穩定降落，並跌在中間，此時你聽見一個聲音"
                 ]
             ],
-            "footer": "選錯了?"
+            "footer": "選錯了?",
+            "footerFx": "[p:200]{slow}[shake]{big}{s}{ghost}{b}選錯了?{/b}{/ghost}{/s}{/big}{/slow}",
+            "footerVoice": "ominous",
+            "footerSpeed": 66
         },
         "en": {
             "title": "The Chosen One",
@@ -4207,7 +4350,10 @@ const EVENT_CARDS_DATA = {
                     "You fail to stick the landing and sprawl in the middle—just as a voice echoes out."
                 ]
             ],
-            "footer": "Wrong choice?"
+            "footer": "Wrong choice?",
+            "footerFx": "[p:200]{slow}[shake]{big}{s}{ghost}{b}Wrong choice?{/b}{/ghost}{/s}{/big}{/slow}",
+            "footerVoice": "ominous",
+            "footerSpeed": 48
         }
     },
     "26": {
@@ -4225,7 +4371,10 @@ const EVENT_CARDS_DATA = {
                     "投擲四顆骰子，並記錄結果。未來任何投擲機會，都能用此結果，但不得超過該投擲結果的最大值"
                 ]
             ],
-            "footer": "這就是克里姆王的力量嗎?"
+            "footer": "這就是克里姆王的力量嗎?",
+            "footerFx": "這就是[p:340][shake]{big}{s}{b}克里姆王{/b}{/s}{/big}的力量嗎?",
+            "footerVoice": "tease",
+            "footerSpeed": 40
         },
         "en": {
             "title": "Magnetic Sense",
@@ -4241,7 +4390,10 @@ const EVENT_CARDS_DATA = {
                     "Roll 4 dice and record the result. You may substitute this result for any future roll, provided it does not exceed that roll's maximum value."
                 ]
             ],
-            "footer": "Is this the power of King Crimson?"
+            "footer": "Is this the power of King Crimson?",
+            "footerFx": "Is this the power of[p:320] [shake]{big}{s}{b}King Crimson{/b}{/s}{/big}?",
+            "footerVoice": "tease",
+            "footerSpeed": 29
         }
     },
     "27": {
@@ -4255,7 +4407,10 @@ const EVENT_CARDS_DATA = {
                     "當你進入新的房間時，不得抽事件卡"
                 ]
             ],
-            "footer": "嘻嘻嘻......代罪羔羊"
+            "footer": "嘻嘻嘻......代罪羔羊",
+            "footerFx": "{w}嘻嘻嘻......{/w}[p:500][shake]{big}{s}{b}代罪羔羊{/b}{/s}{/big}",
+            "footerVoice": "tease",
+            "footerSpeed": 42
         },
         "en": {
             "title": "Street Rat",
@@ -4267,7 +4422,10 @@ const EVENT_CARDS_DATA = {
                     "When you enter a new room, do not draw an Event Card."
                 ]
             ],
-            "footer": "Hehehe... what a scapegoat."
+            "footer": "Hehehe... what a scapegoat.",
+            "footerFx": "{w}Hehehe...{/w}[p:460] [shake]{big}{s}{b}what a scapegoat.{/b}{/s}{/big}",
+            "footerVoice": "tease",
+            "footerSpeed": 30
         }
     },
     "28": {
@@ -4281,7 +4439,10 @@ const EVENT_CARDS_DATA = {
                     "若無板塊則直接放置新的一塊\n(第一位踏上該板塊的玩家觸發事件，傳送者本人除外)"
                 ]
             ],
-            "footer": "薩諾斯?"
+            "footer": "薩諾斯?",
+            "footerFx": "[p:180][shake]{big}{b}薩諾斯?{/b}{/big}",
+            "footerVoice": "tease",
+            "footerSpeed": 48
         },
         "en": {
             "title": "Space Stone",
@@ -4293,7 +4454,10 @@ const EVENT_CARDS_DATA = {
                     "If no tile exists there yet, place a new tile immediately. (The first player to step onto that tile triggers its event, except the teleporter.)"
                 ]
             ],
-            "footer": "Thanos?"
+            "footer": "Thanos?",
+            "footerFx": "[p:180][shake]{big}{b}Thanos?{/b}{/big}",
+            "footerVoice": "tease",
+            "footerSpeed": 35
         }
     },
     "29": {
@@ -4307,7 +4471,10 @@ const EVENT_CARDS_DATA = {
                     "若玩家因事件卡並以傳送方式站上此板塊，則必須進行一顆骰子的血量傷害\n(投擲到 0 扣一點)"
                 ]
             ],
-            "footer": "兵不厭詐，這是戰爭"
+            "footer": "兵不厭詐，這是戰爭",
+            "footerFx": "兵不厭詐，[p:400][shake]{big}{b}這是戰爭{/b}{/big}",
+            "footerVoice": "observer",
+            "footerSpeed": 44
         },
         "en": {
             "title": "Survival Instinct",
@@ -4319,7 +4486,10 @@ const EVENT_CARDS_DATA = {
                     "If a player lands on this tile via teleportation from an Event Card, they must take 1 die of Health damage (if you roll 0, Health -1)."
                 ]
             ],
-            "footer": "All's fair in war."
+            "footer": "All's fair in war.",
+            "footerFx": "All's fair[p:380] [shake]{big}{b}in war.{/b}{/big}",
+            "footerVoice": "observer",
+            "footerSpeed": 32
         }
     },
     "30": {
@@ -4333,7 +4503,10 @@ const EVENT_CARDS_DATA = {
                     "若全都是 0，該玩家當場死亡"
                 ]
             ],
-            "footer": "別看了! 還不快跑!"
+            "footer": "別看了! 還不快跑!",
+            "footerFx": "[shake]{fast}{v}別看了!{/v}[p:260] [slam]{big}{v}{b}還不快跑!!{/b}{/v}{/big}{/fast}",
+            "footerVoice": "urgent",
+            "footerSpeed": 26
         },
         "en": {
             "title": "Rumble",
@@ -4345,7 +4518,10 @@ const EVENT_CARDS_DATA = {
                     "If all dice show 0, that player dies on the spot."
                 ]
             ],
-            "footer": "Stop staring and run!"
+            "footer": "Stop staring and run!",
+            "footerFx": "[shake]{fast}{v}Stop staring{/v}[p:240] [slam]{big}{v}{b}AND RUN!!{/b}{/v}{/big}{/fast}",
+            "footerVoice": "urgent",
+            "footerSpeed": 20
         }
     },
     "31": {
@@ -4360,7 +4536,10 @@ const EVENT_CARDS_DATA = {
                     "若你已經沒有點數可以減去，則將此卡放回牌堆中"
                 ]
             ],
-            "footer": "留言之後\n你用力砸碎鏡子吸引對方注意力"
+            "footer": "留言之後\n你用力砸碎鏡子吸引對方注意力",
+            "footerFx": "留言之後\n[p:320]你用力[slam]{big}{v}{b}砸碎鏡子{/b}{/v}{/big}[p:220]吸引對方注意力",
+            "footerVoice": "observer",
+            "footerSpeed": 42
         },
         "en": {
             "title": "Intact Mirror",
@@ -4373,7 +4552,10 @@ const EVENT_CARDS_DATA = {
                     "If you have no points left to reduce, return this card to the deck."
                 ]
             ],
-            "footer": "After leaving the message, you smash the mirror to get their attention."
+            "footer": "After leaving the message, you smash the mirror to get their attention.",
+            "footerFx": "After leaving the message,[p:300] you [slam]{big}{v}{b}SMASH{/b}{/v}{/big}[p:200] the mirror to get their attention.",
+            "footerVoice": "observer",
+            "footerSpeed": 30
         }
     },
     "32": {
@@ -4388,7 +4570,10 @@ const EVENT_CARDS_DATA = {
                     "若你已經沒有點數可以加成，則將此卡放回牌堆中"
                 ]
             ],
-            "footer": "提升能力後\n你將鏡子慢慢拼回去以表感謝"
+            "footer": "提升能力後\n你將鏡子慢慢拼回去以表感謝",
+            "footerFx": "[sway]提升能力後\n[p:300]{slow}你將鏡子慢慢拼回去以表感謝{/slow}",
+            "footerVoice": "gentle",
+            "footerSpeed": 46
         },
         "en": {
             "title": "Shattered Mirror",
@@ -4401,7 +4586,10 @@ const EVENT_CARDS_DATA = {
                     "If you have no stats left to increase, return this card to the deck."
                 ]
             ],
-            "footer": "After gaining the boost, you slowly piece the mirror back together in gratitude."
+            "footer": "After gaining the boost, you slowly piece the mirror back together in gratitude.",
+            "footerFx": "[sway]After gaining the boost,[p:280] {slow}you slowly piece the mirror back together in gratitude.{/slow}",
+            "footerVoice": "gentle",
+            "footerSpeed": 33
         }
     },
     "33": {
@@ -4459,7 +4647,10 @@ const EVENT_CARDS_DATA = {
                     "你無法破壞，為了世間安全你通知師傅前來處理\n(原地停留兩回合)"
                 ]
             ],
-            "footer": "太危險......實在太危險了......"
+            "footer": "太危險......實在太危險了......",
+            "footerFx": "{slow}[nudge]{s}太危險......{/s}[p:500][shake]{big}{v}{b}實在太危險了......{/b}{/v}{/big}{/slow}",
+            "footerVoice": "ominous",
+            "footerSpeed": 56
         },
         "en": {
             "title": "Ominous Egg",
@@ -4475,7 +4666,10 @@ const EVENT_CARDS_DATA = {
                     "You cannot destroy it. You summon your Master to handle it (remain in place for 2 turns)."
                 ]
             ],
-            "footer": "Too dangerous... far too dangerous..."
+            "footer": "Too dangerous... far too dangerous...",
+            "footerFx": "{slow}[nudge]{s}Too dangerous...{/s}[p:480] [shake]{big}{v}{b}far too dangerous...{/b}{/v}{/big}{/slow}",
+            "footerVoice": "ominous",
+            "footerSpeed": 40
         }
     },
     "35": {
@@ -4498,7 +4692,10 @@ const EVENT_CARDS_DATA = {
                 ]
             ],
             "footer": "╔══✦══╗\n跪拜吧\n╚══✦══╝",
-            "footerCentered": true
+            "footerCentered": true,
+            "footerFx": "╔══✦══╗\n[p:440][slam]{slow}{big}{v}{b}跪拜吧{/b}{/v}{/big}{/slow}\n╚══✦══╝",
+            "footerVoice": "ominous",
+            "footerSpeed": 64
         },
         "en": {
             "title": "Ant King",
@@ -4519,7 +4716,10 @@ const EVENT_CARDS_DATA = {
                 ]
             ],
             "footer": "\"Kneel.\"",
-            "footerCentered": true
+            "footerCentered": true,
+            "footerFx": "[p:440][slam]{slow}{big}{v}{b}\"KNEEL.\"{/b}{/v}{/big}{/slow}",
+            "footerVoice": "ominous",
+            "footerSpeed": 46
         }
     },
     "36": {
@@ -4538,7 +4738,10 @@ const EVENT_CARDS_DATA = {
                     "你怕到無法行動，停滯一回"
                 ]
             ],
-            "footer": "夜空中，銀白色的螞蟻現身天際化作一抹銀光掠過長夜黎明隨牠而至重獲光明"
+            "footer": "夜空中，銀白色的螞蟻現身天際化作一抹銀光掠過長夜黎明隨牠而至重獲光明",
+            "footerFx": "夜空中，銀白色的螞蟻現身天際，[p:300][nudge]化作一抹{b}銀光{/b}掠過長夜，[p:340][sway]{slow}黎明隨牠而至重獲光明{/slow}",
+            "footerVoice": "observer",
+            "footerSpeed": 38
         },
         "en": {
             "title": "Sudden Night",
@@ -4555,7 +4758,10 @@ const EVENT_CARDS_DATA = {
                     "Paralyzed with fear, you skip 1 turn."
                 ]
             ],
-            "footer": "High above, a silver-white ant streaks across the darkness as a flash of silver light. Dawn returns in its wake."
+            "footer": "High above, a silver-white ant streaks across the darkness as a flash of silver light. Dawn returns in its wake.",
+            "footerFx": "High above, a silver-white ant streaks across the darkness as a flash of [nudge]{b}silver light.{/b}[p:320] [sway]{slow}Dawn returns in its wake.{/slow}",
+            "footerVoice": "observer",
+            "footerSpeed": 27
         }
     },
     "37": {
@@ -4586,7 +4792,8 @@ const EVENT_CARDS_DATA = {
                 ]
             ],
             "footer": "(投擲到 0 該項扣 1 點)",
-            "footerCentered": true
+            "footerCentered": true,
+            "footerPlain": true
         },
         "en": {
             "title": "Elemental Slime",
@@ -4615,7 +4822,8 @@ const EVENT_CARDS_DATA = {
                 ]
             ],
             "footer": "(If you roll 0, lose 1 point in that stat.)",
-            "footerCentered": true
+            "footerCentered": true,
+            "footerPlain": true
         }
     },
     "38": {
@@ -4637,7 +4845,10 @@ const EVENT_CARDS_DATA = {
                     "什麼都沒有......還被鐵絲鉤傷\n精神、血量各別 -1 點"
                 ]
             ],
-            "footer": "你不會想見死不救吧?"
+            "footer": "你不會想見死不救吧?",
+            "footerFx": "{slow}你不會想......[p:440][shake]{big}{s}{b}見死不救{/b}{/s}{/big}{/slow}吧?",
+            "footerVoice": "ominous",
+            "footerSpeed": 50
         },
         "en": {
             "title": "The Voice",
@@ -4657,7 +4868,10 @@ const EVENT_CARDS_DATA = {
                     "Nothing is there... and you snag on a wire.\nSpirit -1, Health -1"
                 ]
             ],
-            "footer": "You wouldn't leave someone to die, would you?"
+            "footer": "You wouldn't leave someone to die, would you?",
+            "footerFx": "{slow}You wouldn't...[p:420] [shake]{big}{s}{b}leave someone to die,{/b}{/s}{/big}{/slow} would you?",
+            "footerVoice": "ominous",
+            "footerSpeed": 36
         }
     },
     "39": {
@@ -4675,7 +4889,10 @@ const EVENT_CARDS_DATA = {
                     "孩子們高興地撲向你\n你精神受創，精神 -2 點"
                 ]
             ],
-            "footer": "太多孩子也不好照顧~"
+            "footer": "太多孩子也不好照顧~",
+            "footerFx": "[nudge]太多孩子[p:300]也不好照顧{w}~~~{/w}",
+            "footerVoice": "tease",
+            "footerSpeed": 42
         },
         "en": {
             "title": "Dear Children",
@@ -4691,7 +4908,10 @@ const EVENT_CARDS_DATA = {
                     "The children gleefully pounce on you.\nSpirit -2"
                 ]
             ],
-            "footer": "So many kids are hard to look after~"
+            "footer": "So many kids are hard to look after~",
+            "footerFx": "[nudge]So many kids[p:280] are hard to look after{w}~~~{/w}",
+            "footerVoice": "tease",
+            "footerSpeed": 30
         }
     },
     "40": {
@@ -4713,7 +4933,10 @@ const EVENT_CARDS_DATA = {
                     "你嚴重骨折，直到你大吼\n「我不是螳螂啊!」才脫困\n速度 -1 點、血量 -1 點"
                 ]
             ],
-            "footer": "瘋女人......"
+            "footer": "瘋女人......",
+            "footerFx": "[shake]{s}{b}瘋女人......{/b}{/s}",
+            "footerVoice": "inner",
+            "footerSpeed": 50
         },
         "en": {
             "title": "Shotgun Wedding",
@@ -4733,7 +4956,10 @@ const EVENT_CARDS_DATA = {
                     "Severely fractured, you scream \"I'm not a mantis!\" to break away.\nSpeed -1, Health -1"
                 ]
             ],
-            "footer": "Crazy woman..."
+            "footer": "Crazy woman...",
+            "footerFx": "[shake]{s}{b}Crazy woman...{/b}{/s}",
+            "footerVoice": "inner",
+            "footerSpeed": 36
         }
     },
     "41": {
@@ -4751,7 +4977,10 @@ const EVENT_CARDS_DATA = {
                     "無法逃脫持續停滯一回\n(停三回合後仍失敗自動逃脫，速度 -1 點)"
                 ]
             ],
-            "footer": "沒想到自己也有今天......"
+            "footer": "沒想到自己也有今天......",
+            "footerFx": "{slow}沒想到......[p:380][nudge]{s}{ghost}自己也有今天......{/ghost}{/s}{/slow}",
+            "footerVoice": "inner",
+            "footerSpeed": 52
         },
         "en": {
             "title": "Dream Home",
@@ -4767,7 +4996,10 @@ const EVENT_CARDS_DATA = {
                     "Unable to escape, you skip 1 turn.\n(If you still fail after 3 turns, automatically escape with Speed -1.)"
                 ]
             ],
-            "footer": "Never thought this would happen to me..."
+            "footer": "Never thought this would happen to me...",
+            "footerFx": "{slow}Never thought...[p:360] [nudge]{s}{ghost}this would happen to me...{/ghost}{/s}{/slow}",
+            "footerVoice": "inner",
+            "footerSpeed": 37
         }
     },
     "42": {
@@ -4793,7 +5025,10 @@ const EVENT_CARDS_DATA = {
                     "你不停嘔吐\n將全屬性下降 1 點"
                 ]
             ],
-            "footer": "明明就很香阿"
+            "footer": "明明就很香阿",
+            "footerFx": "[nudge]明明就很{w}{b}香{/b}{/w}阿~",
+            "footerVoice": "tease",
+            "footerSpeed": 40
         },
         "en": {
             "title": "Citrus Essence",
@@ -4817,7 +5052,10 @@ const EVENT_CARDS_DATA = {
                     "You can't stop vomiting.\nReduce all stats by 1."
                 ]
             ],
-            "footer": "It smells pretty nice, though."
+            "footer": "It smells pretty nice, though.",
+            "footerFx": "[nudge]It smells {w}{b}pretty nice,{/b}{/w}[p:240] though~",
+            "footerVoice": "tease",
+            "footerSpeed": 29
         }
     },
     "43": {
@@ -4839,7 +5077,10 @@ const EVENT_CARDS_DATA = {
                     "你得到一次完美的體驗\n力量 -2 點"
                 ]
             ],
-            "footer": "品味真好啊~朋友"
+            "footer": "品味真好啊~朋友",
+            "footerFx": "{w}品味真好啊~{/w}[p:400][shake]{big}{b}朋友{/b}{/big}",
+            "footerVoice": "tease",
+            "footerSpeed": 44
         },
         "en": {
             "title": "Biological Instinct",
@@ -4859,7 +5100,10 @@ const EVENT_CARDS_DATA = {
                     "You have a wonderful experience.\nStrength -2"
                 ]
             ],
-            "footer": "Great taste there, buddy~"
+            "footer": "Great taste there, buddy~",
+            "footerFx": "{w}Great taste there,{/w}[p:380] [shake]{big}{b}buddy~{/b}{/big}",
+            "footerVoice": "tease",
+            "footerSpeed": 32
         }
     },
     "44": {
@@ -4877,7 +5121,10 @@ const EVENT_CARDS_DATA = {
                     "你什麼都沒搶到\n還被其他昆蟲弄傷\n速度 -1"
                 ]
             ],
-            "footer": "哪個瘋子餵蟲子吃東西......"
+            "footer": "哪個瘋子餵蟲子吃東西......",
+            "footerFx": "[shake]哪個{v}{b}瘋子{/b}{/v}餵蟲子吃東西......",
+            "footerVoice": "inner",
+            "footerSpeed": 38
         },
         "en": {
             "title": "Breadcrumbs!",
@@ -4893,7 +5140,10 @@ const EVENT_CARDS_DATA = {
                     "You get nothing and are battered by the other bugs.\nSpeed -1"
                 ]
             ],
-            "footer": "What maniac is out here feeding bugs..."
+            "footer": "What maniac is out here feeding bugs...",
+            "footerFx": "[shake]What {v}{b}maniac{/b}{/v} is out here feeding bugs...",
+            "footerVoice": "inner",
+            "footerSpeed": 27
         }
     },
     "45": {
@@ -4915,7 +5165,10 @@ const EVENT_CARDS_DATA = {
                     "沙土壓得你身體全身無力\n力量 -2 點"
                 ]
             ],
-            "footer": "這陣風起碼 14 級!"
+            "footer": "這陣風起碼 14 級!",
+            "footerFx": "這陣風起碼 [slam]{big}{v}{b}14 級!!{/b}{/v}{/big}",
+            "footerVoice": "urgent",
+            "footerSpeed": 34
         },
         "en": {
             "title": "Morakot",
@@ -4935,7 +5188,10 @@ const EVENT_CARDS_DATA = {
                     "The dirt and sand crush the strength right out of you.\nStrength -2"
                 ]
             ],
-            "footer": "This wind must be at least Force 14!"
+            "footer": "This wind must be at least Force 14!",
+            "footerFx": "This wind must be at least [slam]{big}{v}{b}FORCE 14!!{/b}{/v}{/big}",
+            "footerVoice": "urgent",
+            "footerSpeed": 24
         }
     },
     "46": {
@@ -4953,7 +5209,10 @@ const EVENT_CARDS_DATA = {
                     "觸碰的瞬間，黃金開始向你的身體蔓延，並逐漸將你化作雕像的一部份，你險些割肉躲過一劫\n(該項目 -3 點)"
                 ]
             ],
-            "footer": "你有多愛你自己?"
+            "footer": "你有多愛你自己?",
+            "footerFx": "{slow}你有多愛......[p:540][shake]{big}{s}{ghost}{b}你自己?{/b}{/ghost}{/s}{/big}{/slow}",
+            "footerVoice": "ominous",
+            "footerSpeed": 60
         },
         "en": {
             "title": "Offering of Love",
@@ -4969,7 +5228,10 @@ const EVENT_CARDS_DATA = {
                     "Gold creeps across your body, turning you into part of the statue. You barely escape by slicing off a piece of your flesh.\n(-3 to that stat)"
                 ]
             ],
-            "footer": "How much do you love yourself?"
+            "footer": "How much do you love yourself?",
+            "footerFx": "{slow}How much do you love...[p:520] [shake]{big}{s}{ghost}{b}yourself?{/b}{/ghost}{/s}{/big}{/slow}",
+            "footerVoice": "ominous",
+            "footerSpeed": 43
         }
     },
     "47": {
@@ -4977,13 +5239,19 @@ const EVENT_CARDS_DATA = {
             "title": "夢幻的第五人",
             "story": "你碰上了一隻蒼蠅\n對方也盯了你好一會兒後率先開口\n\n「要去騎士大會?」\n\n你點了點頭\n\n「太好了! 那我們是同屆了!」\n\n「別緊張，雖然我也是預選者但我沒有要去參賽，我喜歡現在這樣」\n\n『為什麼?』你忍不住問\n\n「無知便是福! 拿著! 這個送你」",
             "check": "獲得莓果 +1 任一數值",
-            "footer": "說完，蒼蠅隨即朝天空飛去"
+            "footer": "說完，蒼蠅隨即朝天空飛去",
+            "footerFx": "說完，[p:280][sway]{w}蒼蠅隨即朝天空飛去{/w}",
+            "footerVoice": "gentle",
+            "footerSpeed": 42
         },
         "en": {
             "title": "The Phantom Fifth",
             "story": "You run into a fly. After staring at you for a good while, it speaks first:\n\"Heading to the Knight's Tournament?\"\n\nYou nod.\n\n\"Awesome! Same cohort! Don't stress—I qualified too, but I'm not competing. I like things as they are.\"\n\n\"Why?\" you can't help asking.\n\n\"Ignorance is bliss! Here, take this!\"",
             "check": "Gain a Berry: +1 to any stat of your choice.",
-            "footer": "With that, the fly takes off into the sky."
+            "footer": "With that, the fly takes off into the sky.",
+            "footerFx": "With that,[p:260] [sway]{w}the fly takes off into the sky.{/w}",
+            "footerVoice": "gentle",
+            "footerSpeed": 30
         }
     },
     "48": {
@@ -5320,28 +5588,190 @@ function ensureAudioContext() {
     }
 }
 
-function playInscryptionBlip(isEnglish = false) {
+/* 行動裝置音效解鎖：首次觸碰畫面即喚醒 AudioContext，確保後續獨立語音百分百發聲 */
+(function bindAudioUnlockOnce() {
+    const unlock = () => {
+        ensureAudioContext();
+        window.removeEventListener("pointerdown", unlock, true);
+        window.removeEventListener("touchstart", unlock, true);
+        window.removeEventListener("keydown", unlock, true);
+    };
+    window.addEventListener("pointerdown", unlock, true);
+    window.addEventListener("touchstart", unlock, true);
+    window.addEventListener("keydown", unlock, true);
+})();
+
+/* 6 種截然不同的 Inscryption 風格對話合成音色（音高、波形、濾波、滑音皆明顯區分，僅供事件卡最後一段使用） */
+const FOOTER_VOICE_PROFILES = {
+    // 1. 神明／深淵壓迫：極低沉鋸齒＋超低頻三角下潛（Leshy 壓迫感）
+    ominous: {
+        filter: { type: "lowpass", freq: 380, Q: 3.8 },
+        voices: [
+            { freq: 86,  endFreq: 60,  type: "sawtooth", duration: 0.095, gain: 0.28, delay: 0 },
+            { freq: 56,  endFreq: 44,  type: "triangle", duration: 0.105, gain: 0.24, delay: 0.004 }
+        ]
+    },
+    // 2. 看戲吐槽／怪笑：高挑欠揍上揚方波（復古嘲諷感）
+    tease: {
+        filter: { type: "bandpass", freq: 1450, Q: 1.8 },
+        voices: [
+            { freq: 560, endFreq: 760, type: "square",   duration: 0.052, gain: 0.22, delay: 0 },
+            { freq: 840, endFreq: 980, type: "triangle", duration: 0.045, gain: 0.11, delay: 0.012 }
+        ]
+    },
+    // 3. 危機咆哮／急促警告：尖銳雙重失諧鋸齒波急墜
+    urgent: {
+        filter: { type: "bandpass", freq: 1100, Q: 1.4 },
+        voices: [
+            { freq: 510, endFreq: 310, type: "sawtooth", duration: 0.058, gain: 0.24, delay: 0 },
+            { freq: 538, endFreq: 328, type: "square",   duration: 0.052, gain: 0.14, delay: 0.005 }
+        ]
+    },
+    // 4. 神秘面具旁白『我』：中低頻中空木質共振
+    observer: {
+        filter: { type: "bandpass", freq: 540, Q: 3.2 },
+        voices: [
+            { freq: 195, endFreq: 165, type: "triangle", duration: 0.072, gain: 0.30, delay: 0 },
+            { freq: 390, endFreq: 332, type: "square",   duration: 0.055, gain: 0.11, delay: 0.006 }
+        ]
+    },
+    // 5. 主角內心獨白：溫吞悶實中低音
+    inner: {
+        filter: { type: "lowpass", freq: 780, Q: 1.0 },
+        voices: [
+            { freq: 295, endFreq: 258, type: "triangle", duration: 0.068, gain: 0.25, delay: 0 },
+            { freq: 148, endFreq: 132, type: "sine",     duration: 0.068, gain: 0.14, delay: 0 }
+        ]
+    },
+    // 6. 溫柔治癒／空靈：清亮風鈴正弦泛音
+    gentle: {
+        filter: { type: "lowpass", freq: 2600, Q: 0.7 },
+        voices: [
+            { freq: 620,  endFreq: 660,  type: "sine",     duration: 0.088, gain: 0.22, delay: 0 },
+            { freq: 1240, endFreq: 1320, type: "sine",     duration: 0.065, gain: 0.08, delay: 0.008 }
+        ]
+    }
+};
+
+function playFooterVoiceBlip(voiceKey = "observer") {
+    const ctx = ensureAudioContext();
+    if (!ctx) return;
+    const profile = FOOTER_VOICE_PROFILES[voiceKey] || FOOTER_VOICE_PROFILES.observer;
+    try {
+        const now = ctx.currentTime;
+        const jitter = 0.94 + Math.random() * 0.12;
+
+        let dest = ctx.destination;
+        if (profile.filter) {
+            const flt = ctx.createBiquadFilter();
+            flt.type = profile.filter.type;
+            flt.frequency.setValueAtTime(profile.filter.freq * jitter, now);
+            flt.Q.setValueAtTime(profile.filter.Q || 1, now);
+            flt.connect(ctx.destination);
+            dest = flt;
+        }
+
+        const voiceList = profile.voices || [profile];
+        voiceList.forEach((v) => {
+            const startTime = now + (v.delay || 0);
+            const osc = ctx.createOscillator();
+            const gainNode = ctx.createGain();
+            const peakGain = Math.min(0.42, Math.max(0.001, v.gain));
+
+            osc.type = v.type;
+            osc.frequency.setValueAtTime(v.freq * jitter, startTime);
+            osc.frequency.exponentialRampToValueAtTime(Math.max(32, v.endFreq * jitter), startTime + v.duration);
+
+            gainNode.gain.setValueAtTime(0.001, startTime);
+            gainNode.gain.linearRampToValueAtTime(peakGain, startTime + 0.006);
+            gainNode.gain.exponentialRampToValueAtTime(0.001, startTime + v.duration);
+
+            osc.connect(gainNode);
+            gainNode.connect(dest);
+            osc.start(startTime);
+            osc.stop(startTime + v.duration + 0.01);
+        });
+    } catch (e) {}
+}
+
+/* 卡片實體震動同步重擊／叩擊／微風擬音 */
+function playCardImpactSound(intensity = "shake") {
     const ctx = ensureAudioContext();
     if (!ctx) return;
     try {
         const now = ctx.currentTime;
+
+        if (intensity === "sway") {
+            const dur = 0.24;
+            const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * dur), ctx.sampleRate);
+            const data = buf.getChannelData(0);
+            let prev = 0;
+            for (let i = 0; i < data.length; i++) {
+                prev = prev + 0.18 * ((Math.random() * 2 - 1) - prev);
+                data[i] = prev * 2;
+            }
+            const src = ctx.createBufferSource();
+            src.buffer = buf;
+            const bp = ctx.createBiquadFilter();
+            bp.type = "bandpass";
+            bp.frequency.setValueAtTime(380, now);
+            bp.frequency.exponentialRampToValueAtTime(920, now + dur);
+            bp.Q.setValueAtTime(1.5, now);
+            const g = ctx.createGain();
+            g.gain.setValueAtTime(0.001, now);
+            g.gain.linearRampToValueAtTime(0.16, now + 0.07);
+            g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+            src.connect(bp);
+            bp.connect(g);
+            g.connect(ctx.destination);
+            src.start(now);
+            src.stop(now + dur);
+            return;
+        }
+
+        const isSlam = intensity === "slam";
+        const isNudge = intensity === "nudge";
+
+        // 1. 低頻桌板重擊（Bass Thump）
         const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        const baseFreq = isEnglish ? 175 : 210;
-        const freq = baseFreq + (Math.random() * 42 - 21);
+        const g = ctx.createGain();
+        osc.type = "sine";
+        const startHz = isSlam ? 120 : (isNudge ? 185 : 105);
+        const endHz   = isSlam ? 30  : (isNudge ? 75  : 38);
+        const dur     = isSlam ? 0.22 : (isNudge ? 0.08 : 0.15);
+        const peak    = isSlam ? 0.50 : (isNudge ? 0.24 : 0.36);
 
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(freq, now);
-        osc.frequency.exponentialRampToValueAtTime(Math.max(80, freq * 0.84), now + 0.038);
+        osc.frequency.setValueAtTime(startHz, now);
+        osc.frequency.exponentialRampToValueAtTime(endHz, now + dur);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(peak, now + 0.006);
+        g.gain.exponentialRampToValueAtTime(0.001, now + dur);
 
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(0.08, now + 0.005);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
-
-        osc.connect(gain);
-        gain.connect(ctx.destination);
+        osc.connect(g);
+        g.connect(ctx.destination);
         osc.start(now);
-        osc.stop(now + 0.042);
+        osc.stop(now + dur + 0.01);
+
+        // 2. 重擊／劇震附加木桌脆響雜訊
+        if (!isNudge) {
+            const nDur = isSlam ? 0.09 : 0.06;
+            const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * nDur), ctx.sampleRate);
+            const data = buf.getChannelData(0);
+            for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1);
+            const nSrc = ctx.createBufferSource();
+            nSrc.buffer = buf;
+            const lp = ctx.createBiquadFilter();
+            lp.type = "lowpass";
+            lp.frequency.setValueAtTime(isSlam ? 650 : 480, now);
+            const ng = ctx.createGain();
+            ng.gain.setValueAtTime(isSlam ? 0.28 : 0.18, now);
+            ng.gain.exponentialRampToValueAtTime(0.001, now + nDur);
+            nSrc.connect(lp);
+            lp.connect(ng);
+            ng.connect(ctx.destination);
+            nSrc.start(now);
+            nSrc.stop(now + nDur);
+        }
     } catch (e) {}
 }
 
@@ -5418,171 +5848,170 @@ function playCardSound(type = "pick") {
 }
 
 /* =================================
-5-2. Inscryption 逐字蓋印與克制偶發微顫引擎
-     - 一般文字逐字蓋印落地後完全靜止清晰
-     - 標題／引文／結語附極低頻率的錯覺微顫
-     - 標點符號附自然停頓節奏，重現 Leshy 對話語氣
+5-2. 兩階段演出引擎：
+     - 階段一（主體文字）：乾淨無特效逐字呈現，點擊牌面可「立即顯示主體全文」
+     - 階段二（事件卡最後一段）：完全獨立運作的 Inscryption 對話實體！
+       點擊牌面【不會】讓最後一段馬上出現、也【無法】跳過或加速，
+       只會在玩家跳過主體文字後稍微提早開始自己慢慢開口說話（伴隨卡片震動、停頓、多音色與文字特效）
 ================================= */
+let footerEntityTimer = null;
+let cardShakeTimer = null;
+let cardFlashTimer = null;
+
 function stopCardTypewriter() {
     if (cardTypingTimer) {
         clearTimeout(cardTypingTimer);
         cardTypingTimer = null;
     }
     cardTypingSkipFn = null;
+    stopFooterEntity();
 }
 
-function createInscryptionCharSpan(ch, eerie = false, settled = false) {
-    const span = document.createElement("span");
-    span.className = "tw-ch" + (eerie ? " is-eerie" : "") + (settled ? " is-settled" : "");
-    span.textContent = ch;
-    if (eerie) {
-        // 每 3.6 ~ 6.8 秒才偶爾輕顫一次，且各字錯開時間，絕不整行狂抖
-        const dur = (3.6 + Math.random() * 3.2).toFixed(2);
-        const delay = (0.4 + Math.random() * 4.5).toFixed(2);
-        span.style.setProperty("--t-dur", `${dur}s`);
-        span.style.setProperty("--t-delay", `${delay}s`);
+function stopFooterEntity() {
+    if (footerEntityTimer) {
+        clearTimeout(footerEntityTimer);
+        footerEntityTimer = null;
     }
-    return span;
+    if (cardShakeTimer) {
+        clearTimeout(cardShakeTimer);
+        cardShakeTimer = null;
+    }
+    if (cardFlashTimer) {
+        clearTimeout(cardFlashTimer);
+        cardFlashTimer = null;
+    }
+    if (cardFlipper) {
+        cardFlipper.classList.remove("is-card-slam", "is-card-shake", "is-card-nudge", "is-card-sway");
+    }
+    if (frontFace) {
+        frontFace.classList.remove("is-impact-flash");
+    }
 }
 
-function tokenizeForTypewriter(text) {
-    const str = String(text || "");
-    const steps = [];
-    // 1) 換行 2) 空白 3) 英文單字連同前後標點成組防孤兒標點 4) 中文開頭引號＋字＋結尾標點成組防行首標點 5) 單一字元
-    const regex = /(\n)|([ \t]+)|(["'‘“(]*[A-Za-z0-9'’+\-–—]+[.,!?;:"'’”~…)]*)|([「『（(]?[^\s\n「『（(，。！？、；：」』）)][，。！？、；：」』）)]+)|(.)/g;
-    let match;
+function triggerCardShake(intensity = "shake") {
+    if (!cardFlipper || !cardFlipper.isConnected) return;
+    if (cardShakeTimer) {
+        clearTimeout(cardShakeTimer);
+        cardShakeTimer = null;
+    }
 
-    while ((match = regex.exec(str)) !== null) {
-        if (match[1]) {
-            steps.push({ kind: "br" });
-        } else if (match[2]) {
-            steps.push({ kind: "space", ch: match[2] });
-        } else if (match[3] || match[4]) {
-            const cluster = match[3] || match[4];
-            for (let i = 0; i < cluster.length; i++) {
-                steps.push({ kind: i === 0 ? "word-start" : "word-cont", ch: cluster[i] });
-            }
-        } else if (match[5]) {
-            steps.push({ kind: "char", ch: match[5] });
+    const classMap = {
+        slam:  { cls: "is-card-slam",  dur: 540, vib: [45, 25, 65], flash: true },
+        shake: { cls: "is-card-shake", dur: 450, vib: [32, 22, 36], flash: true },
+        nudge: { cls: "is-card-nudge", dur: 320, vib: 20,           flash: false },
+        sway:  { cls: "is-card-sway",  dur: 680, vib: null,         flash: false }
+    };
+    const cfg = classMap[intensity] || classMap.shake;
+
+    playCardImpactSound(intensity);
+
+    // Android 裝置（如 Samsung S25 Ultra）同步微震動觸覺回饋
+    try {
+        if (cfg.vib && typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+            navigator.vibrate(cfg.vib);
         }
+    } catch (e) {}
+
+    cardFlipper.classList.remove("is-card-slam", "is-card-shake", "is-card-nudge", "is-card-sway");
+    void cardFlipper.offsetWidth;
+    cardFlipper.classList.add(cfg.cls);
+
+    if (cfg.flash && frontFace) {
+        if (cardFlashTimer) clearTimeout(cardFlashTimer);
+        frontFace.classList.remove("is-impact-flash");
+        void frontFace.offsetWidth;
+        frontFace.classList.add("is-impact-flash");
+        cardFlashTimer = setTimeout(() => {
+            if (frontFace) frontFace.classList.remove("is-impact-flash");
+            cardFlashTimer = null;
+        }, 360);
     }
-    return steps;
+
+    cardShakeTimer = setTimeout(() => {
+        if (cardFlipper) {
+            cardFlipper.classList.remove("is-card-slam", "is-card-shake", "is-card-nudge", "is-card-sway");
+        }
+        cardShakeTimer = null;
+    }, cfg.dur);
 }
 
-function getPunctuationPauseMs(ch, baseSpeed) {
-    if (!ch) return 0;
-    if (/[。！？.!?]/.test(ch)) return Math.round(baseSpeed * 4.2);
-    if (/[，、；：,:;]/.test(ch)) return Math.round(baseSpeed * 2.2);
-    if (ch === "…" || ch === "—") return Math.round(baseSpeed * 3.0);
-    return 0;
-}
-
-function runTypewriterSequence(tasks, onAllDone) {
-    stopCardTypewriter();
+/* 階段一：卡片主體乾淨無特效逐字呈現（點擊牌面立即顯示主體全文，完全不影響階段二） */
+function runPlainBodyTypewriter(tasks, onBodyFinished) {
+    if (cardTypingTimer) {
+        clearTimeout(cardTypingTimer);
+        cardTypingTimer = null;
+    }
+    cardTypingSkipFn = null;
 
     const prepared = tasks.filter((item) => item.el && item.text).map((task) => ({
         el: task.el,
-        speed: task.speed || 26,
-        isEn: Boolean(task.isEn),
-        eerie: Boolean(task.eerie),
-        steps: tokenizeForTypewriter(task.text),
-        idx: 0,
-        currentWordEl: null
+        speed: task.speed || 15,
+        chars: Array.from(String(task.text)),
+        idx: 0
     }));
 
     prepared.forEach((p) => {
         p.el.innerHTML = "";
     });
 
+    if (prepared.length === 0) {
+        if (typeof onBodyFinished === "function") onBodyFinished(false);
+        return;
+    }
+
     const cursor = document.createElement("span");
-    cursor.className = "tw-cursor";
-    cursor.textContent = "▋";
+    cursor.className = "body-cursor";
+    cursor.textContent = "▌";
 
     let taskIdx = 0;
-    let blipCounter = 0;
 
-    function appendStep(taskObj, step, withCursor, settled = false) {
-        const container = taskObj.el;
-        if (!container) return;
-
-        if (withCursor && cursor.parentNode !== container) {
-            container.appendChild(cursor);
+    function appendChar(el, ch, withCursor) {
+        if (!el || !el.isConnected) return;
+        if (withCursor && cursor.parentNode !== el) {
+            el.appendChild(cursor);
         }
         const refNode = withCursor ? cursor : null;
-
-        if (step.kind === "br") {
-            taskObj.currentWordEl = null;
-            container.insertBefore(document.createElement("br"), refNode);
-        } else if (step.kind === "space") {
-            taskObj.currentWordEl = null;
-            container.insertBefore(document.createTextNode(step.ch), refNode);
-        } else if (step.kind === "word-start") {
-            const wordSpan = document.createElement("span");
-            wordSpan.className = "j-word";
-            wordSpan.appendChild(createInscryptionCharSpan(step.ch, taskObj.eerie, settled));
-            container.insertBefore(wordSpan, refNode);
-            taskObj.currentWordEl = wordSpan;
-        } else if (step.kind === "word-cont") {
-            if (!taskObj.currentWordEl) {
-                const wordSpan = document.createElement("span");
-                wordSpan.className = "j-word";
-                container.insertBefore(wordSpan, refNode);
-                taskObj.currentWordEl = wordSpan;
-            }
-            taskObj.currentWordEl.appendChild(createInscryptionCharSpan(step.ch, taskObj.eerie, settled));
+        if (ch === "\n") {
+            el.insertBefore(document.createElement("br"), refNode);
         } else {
-            taskObj.currentWordEl = null;
-            container.insertBefore(createInscryptionCharSpan(step.ch, taskObj.eerie, settled), refNode);
+            el.insertBefore(document.createTextNode(ch), refNode);
         }
     }
 
-    function finishAllInstantly() {
-        stopCardTypewriter();
+    function skipMainBodyInstantly() {
+        if (cardTypingTimer) {
+            clearTimeout(cardTypingTimer);
+            cardTypingTimer = null;
+        }
+        cardTypingSkipFn = null;
         if (cursor.parentNode) cursor.remove();
 
         for (let tI = taskIdx; tI < prepared.length; tI++) {
             const item = prepared[tI];
             if (!item.el || !item.el.isConnected) continue;
-            while (item.idx < item.steps.length) {
-                appendStep(item, item.steps[item.idx], false, true);
-                item.idx++;
+            while (item.idx < item.chars.length) {
+                appendChar(item.el, item.chars[item.idx++], false);
             }
         }
-        if (typeof onAllDone === "function") onAllDone();
+        if (typeof onBodyFinished === "function") onBodyFinished(true);
     }
 
-    cardTypingSkipFn = finishAllInstantly;
+    cardTypingSkipFn = skipMainBodyInstantly;
 
     function tick() {
         while (taskIdx < prepared.length) {
-            const current = prepared[taskIdx];
-            if (!current.el || !current.el.isConnected) {
-                stopCardTypewriter();
+            const cur = prepared[taskIdx];
+            if (!cur.el || !cur.el.isConnected) {
+                if (cardTypingTimer) clearTimeout(cardTypingTimer);
+                cardTypingTimer = null;
+                cardTypingSkipFn = null;
                 return;
             }
-            if (current.idx < current.steps.length) {
-                const step = current.steps[current.idx];
-                current.idx++;
-                appendStep(current, step, true, false);
-
-                if (step.ch && !/[，。！？、…；：「」『』()\[\]（）\s.,!?;:\-╔═✦╗╚╝]/.test(step.ch)) {
-                    blipCounter++;
-                    if (blipCounter % 2 === 1) {
-                        playInscryptionBlip(current.isEn);
-                    }
-                }
-
-                const scrollBox = current.el.closest(".page-scroll");
-                if (scrollBox) {
-                    const nearBottom = scrollBox.scrollHeight - scrollBox.scrollTop - scrollBox.clientHeight < 64;
-                    if (nearBottom) scrollBox.scrollTop = scrollBox.scrollHeight;
-                }
-
-                const pauseExtra = step.kind === "br"
-                    ? Math.round(current.speed * 2.5)
-                    : getPunctuationPauseMs(step.ch, current.speed);
-
-                cardTypingTimer = setTimeout(tick, current.speed + pauseExtra);
+            if (cur.idx < cur.chars.length) {
+                const ch = cur.chars[cur.idx++];
+                appendChar(cur.el, ch, true);
+                const pause = ch === "\n" ? cur.speed * 2 : 0;
+                cardTypingTimer = setTimeout(tick, cur.speed + pause);
                 return;
             } else {
                 taskIdx++;
@@ -5590,11 +6019,206 @@ function runTypewriterSequence(tasks, onAllDone) {
         }
 
         if (cursor.parentNode) cursor.remove();
-        stopCardTypewriter();
-        if (typeof onAllDone === "function") onAllDone();
+        cardTypingTimer = null;
+        cardTypingSkipFn = null;
+        if (typeof onBodyFinished === "function") onBodyFinished(false);
     }
 
     tick();
+}
+
+/* 階段二：獨立自主的 Inscryption 結語對話實體（完全不受玩家點擊干擾） */
+function parseFooterFxMarkup(markup) {
+    const str = String(markup || "");
+    const items = [];
+    const active = { s: false, v: false, w: false, b: false, big: false, ghost: false, slow: false, fast: false };
+    const tagRegex = /(\[p:(\d+)\]|\[slam\]|\[shake\]|\[nudge\]|\[sway\]|\{(\/?)(s|v|w|b|big|ghost|slow|fast)\})/g;
+
+    let lastIdx = 0;
+    let m;
+
+    const pushPlainChunk = (chunk) => {
+        if (!chunk) return;
+        const wordRegex = /(\n)|([ \t]+)|(["'‘“(]*[A-Za-z0-9'’+\-–—]+[.,!?;:"'’”~…)]*)|([「『（(]?[^\s\n「『（(，。！？、；：」』）)][，。！？、；：」』）)]+)|(.)/g;
+        let wm;
+        while ((wm = wordRegex.exec(chunk)) !== null) {
+            const flags = { ...active };
+            if (wm[1]) {
+                items.push({ kind: "br", flags });
+            } else if (wm[2]) {
+                items.push({ kind: "space", ch: wm[2], flags });
+            } else if (wm[3] || wm[4]) {
+                const cluster = wm[3] || wm[4];
+                for (let i = 0; i < cluster.length; i++) {
+                    items.push({ kind: i === 0 ? "word-start" : "word-cont", ch: cluster[i], flags });
+                }
+            } else if (wm[5]) {
+                items.push({ kind: "char", ch: wm[5], flags });
+            }
+        }
+    };
+
+    while ((m = tagRegex.exec(str)) !== null) {
+        if (m.index > lastIdx) {
+            pushPlainChunk(str.slice(lastIdx, m.index));
+        }
+        const full = m[1];
+        if (full.startsWith("[p:")) {
+            items.push({ kind: "pause", ms: parseInt(m[2], 10) || 280 });
+        } else if (full === "[slam]") {
+            items.push({ kind: "shake", intensity: "slam" });
+        } else if (full === "[shake]") {
+            items.push({ kind: "shake", intensity: "shake" });
+        } else if (full === "[nudge]") {
+            items.push({ kind: "shake", intensity: "nudge" });
+        } else if (full === "[sway]") {
+            items.push({ kind: "shake", intensity: "sway" });
+        } else if (m[4]) {
+            const closing = m[3] === "/";
+            active[m[4]] = !closing;
+        }
+        lastIdx = tagRegex.lastIndex;
+    }
+
+    if (lastIdx < str.length) {
+        pushPlainChunk(str.slice(lastIdx));
+    }
+
+    return items;
+}
+
+function createFooterFxSpan(ch, flags, charIndex) {
+    const span = document.createElement("span");
+    const classes = ["fx-ch", "fx-pop-in"];
+    if (flags.s) classes.push("fx-shake");
+    if (flags.v) classes.push("fx-violent");
+    if (flags.w) classes.push("fx-wave");
+    if (flags.b) classes.push("fx-accent");
+    if (flags.big) classes.push("fx-big");
+    if (flags.ghost) classes.push("fx-ghost");
+    span.className = classes.join(" ");
+    span.textContent = ch;
+
+    if (flags.s || flags.v || flags.ghost) {
+        const delay = (-((charIndex * 0.11) % 0.7)).toFixed(2);
+        span.style.setProperty("--fx-delay", `${delay}s`);
+    } else if (flags.w) {
+        const delay = (-((charIndex * 0.12) % 1.2)).toFixed(2);
+        span.style.setProperty("--fx-delay", `${delay}s`);
+    }
+    return span;
+}
+
+function getFooterPunctuationPauseMs(ch, stepSpeed) {
+    if (!ch) return 0;
+    if (/[。！？.!?]/.test(ch)) return Math.round(stepSpeed * 4.8);
+    if (/[，、；：,:;]/.test(ch)) return Math.round(stepSpeed * 2.5);
+    if (ch === "…" || ch === "—") return Math.round(stepSpeed * 3.2);
+    return 0;
+}
+
+function startAutonomousFooterEntity({ el, markup, voice = "observer", baseSpeed = 44, initialDelayMs = 460 }) {
+    stopFooterEntity();
+    if (!el || !el.isConnected) return;
+
+    const steps = parseFooterFxMarkup(markup);
+    el.innerHTML = "";
+    el.classList.remove("is-entity-awake", "is-fx-done");
+
+    const cursor = document.createElement("span");
+    cursor.className = "tw-cursor";
+    cursor.textContent = "▋";
+
+    let idx = 0;
+    let charIndex = 0;
+    let currentWordEl = null;
+
+    function appendItem(step) {
+        if (!el || !el.isConnected) return;
+        const refNode = cursor.parentNode === el ? cursor : null;
+
+        if (step.kind === "br") {
+            currentWordEl = null;
+            el.insertBefore(document.createElement("br"), refNode);
+        } else if (step.kind === "space") {
+            currentWordEl = null;
+            el.insertBefore(document.createTextNode(step.ch), refNode);
+        } else if (step.kind === "word-start") {
+            const wordSpan = document.createElement("span");
+            wordSpan.className = "j-word";
+            wordSpan.appendChild(createFooterFxSpan(step.ch, step.flags, charIndex++));
+            el.insertBefore(wordSpan, refNode);
+            currentWordEl = wordSpan;
+        } else if (step.kind === "word-cont") {
+            if (!currentWordEl) {
+                const wordSpan = document.createElement("span");
+                wordSpan.className = "j-word";
+                el.insertBefore(wordSpan, refNode);
+                currentWordEl = wordSpan;
+            }
+            currentWordEl.appendChild(createFooterFxSpan(step.ch, step.flags, charIndex++));
+        } else if (step.kind === "char") {
+            currentWordEl = null;
+            el.insertBefore(createFooterFxSpan(step.ch, step.flags, charIndex++), refNode);
+        }
+    }
+
+    function tick() {
+        if (!el || !el.isConnected) {
+            stopFooterEntity();
+            return;
+        }
+
+        if (!el.classList.contains("is-entity-awake")) {
+            el.classList.add("is-entity-awake");
+            el.appendChild(cursor);
+        }
+
+        while (idx < steps.length) {
+            const st = steps[idx++];
+
+            if (st.kind === "shake") {
+                triggerCardShake(st.intensity);
+                continue;
+            }
+
+            if (st.kind === "pause") {
+                footerEntityTimer = setTimeout(tick, st.ms);
+                return;
+            }
+
+            appendItem(st);
+
+            const flags = st.flags || {};
+            let stepSpeed = baseSpeed;
+            if (flags.slow) stepSpeed = Math.round(baseSpeed * 1.9);
+            else if (flags.fast) stepSpeed = Math.max(18, Math.round(baseSpeed * 0.6));
+
+            if (st.ch && !/[，。！？、…；：「」『』()\[\]（）\s.,!?;:\-╔═✦╗╚╝~]/.test(st.ch)) {
+                playFooterVoiceBlip(voice);
+            }
+
+            const scrollBox = el.closest(".page-scroll");
+            if (scrollBox) {
+                const nearBottom = scrollBox.scrollHeight - scrollBox.scrollTop - scrollBox.clientHeight < 90;
+                if (nearBottom) scrollBox.scrollTop = scrollBox.scrollHeight;
+            }
+
+            const extra = st.kind === "br"
+                ? Math.round(stepSpeed * 3.0)
+                : getFooterPunctuationPauseMs(st.ch, stepSpeed);
+
+            footerEntityTimer = setTimeout(tick, stepSpeed + extra);
+            return;
+        }
+
+        if (cursor.parentNode) cursor.remove();
+        footerEntityTimer = null;
+        el.classList.add("is-fx-done");
+    }
+
+    // 獨立倒數後自主現身開始說話，不受玩家點擊牌面影響
+    footerEntityTimer = setTimeout(tick, initialDelayMs);
 }
 
 /* =================================
@@ -6700,6 +7324,8 @@ function renderTranslatorFace(immediateVisible, deferTyping = false) {
             card.rows && card.rows.some((r) => String(r[0] || "").length > 3)
         );
 
+        const hasFooterFx = Boolean(isEvent && card.footer && !card.footerPlain && card.footerFx);
+
         const rowsHTML = (card.rows && card.rows.length)
             ? `
                 <div class="ev-rows ${hasWideKey ? "wide-key" : ""}">
@@ -6730,7 +7356,7 @@ function renderTranslatorFace(immediateVisible, deferTyping = false) {
                                     ${card.note ? `<div class="ev-note" id="tw-ev-note"></div>` : ""}
                                 </div>
                             ` : ""}
-                            ${card.footer ? `<div class="ev-footer ${card.footerCentered ? "is-centered" : ""}" id="tw-ev-footer"></div>` : ""}
+                            ${card.footer ? `<div class="ev-footer ${card.footerCentered ? "is-centered" : ""} ${hasFooterFx ? "has-fx" : ""}" id="tw-ev-footer"></div>` : ""}
                         </div>
                     </div>
                     <div class="card-skip-hint" id="card-skip-hint">${escapeHtml(t("skipTypingHint"))}</div>
@@ -6756,6 +7382,8 @@ function renderTranslatorFace(immediateVisible, deferTyping = false) {
         const stageEl = frontFace.querySelector("#card-sheet-stage");
         if (stageEl) {
             stageEl.addEventListener("click", () => {
+                ensureAudioContext();
+                // 僅能跳過主體文字；最後一段話獨立運作，完全不受玩家點擊影響
                 if (typeof cardTypingSkipFn === "function") {
                     cardTypingSkipFn();
                 }
@@ -6886,43 +7514,64 @@ function renderTranslatorFace(immediateVisible, deferTyping = false) {
     }
 }
 
-/* 依序逐字蓋印打出：標題／引文／結語附極克制的偶發微顫，情節與數值落地後 100% 靜止清晰 */
+/* 階段一：主體文字無特效快顯（點擊牌面立即顯示全文）；
+   階段二：完成主體後（或玩家點擊跳過主體後稍早一點），最後一段獨立開始說話（不受玩家點擊影響） */
 function startDrawnCardTypewriter() {
     if (currentView !== "translator" || drawnCardNumber === null) return;
 
     const isEn = currentLanguage === "en";
+    const isEvent = translatorType === "event";
     const card = getTranslationCard(translatorType, drawnCardNumber, currentLanguage);
     const skipHintEl = frontFace.querySelector("#card-skip-hint");
+    const hasFooterFx = Boolean(isEvent && card.footer && !card.footerPlain && card.footerFx);
 
-    const titleSpeed = isEn ? 28 : 38;
-    const bodySpeed = isEn ? 18 : 24;
-    const tasks = [];
+    const bodySpeed = isEn ? 10 : 15;
+    const bodyTasks = [];
 
-    const pushTask = (selector, text, speed, eerie = false) => {
+    const pushBody = (selector, text, speed = bodySpeed) => {
         if (!text) return;
         const el = frontFace.querySelector(selector);
-        if (el) tasks.push({ el, text, speed, isEn, eerie });
+        if (el) bodyTasks.push({ el, text, speed });
     };
 
-    pushTask("#tw-ev-title", card.title, titleSpeed, true);
-    pushTask("#tw-ev-subtitle", card.subtitle, bodySpeed, false);
-    pushTask("#tw-ev-story", card.story, bodySpeed, false);
-    pushTask("#tw-ev-quote", card.quote, titleSpeed, true);
-    pushTask("#tw-ev-check", card.check, bodySpeed, false);
+    pushBody("#tw-ev-title", card.title, isEn ? 14 : 20);
+    pushBody("#tw-ev-subtitle", card.subtitle, bodySpeed);
+    pushBody("#tw-ev-story", card.story, bodySpeed);
+    pushBody("#tw-ev-quote", card.quote, bodySpeed);
+    pushBody("#tw-ev-check", card.check, bodySpeed);
 
     if (Array.isArray(card.rows)) {
         card.rows.forEach((row, idx) => {
-            pushTask(`#tw-row-k-${idx}`, row[0], bodySpeed, false);
-            pushTask(`#tw-row-v-${idx}`, row[1], bodySpeed, false);
+            pushBody(`#tw-row-k-${idx}`, row[0], bodySpeed);
+            pushBody(`#tw-row-v-${idx}`, row[1], bodySpeed);
         });
     }
 
-    pushTask("#tw-ev-note", card.note, bodySpeed, false);
-    pushTask("#tw-ev-footer", card.footer, bodySpeed, true);
+    pushBody("#tw-ev-note", card.note, bodySpeed);
 
-    runTypewriterSequence(tasks, () => {
+    // 拜師卡與純規則結語（#03、#37）屬於一般主體，點擊牌面一起立即顯示
+    if (card.footer && !hasFooterFx) {
+        pushBody("#tw-ev-footer", card.footer, bodySpeed);
+    }
+
+    runPlainBodyTypewriter(bodyTasks, (wasSkippedByPlayer) => {
         if (skipHintEl && skipHintEl.isConnected) {
             skipHintEl.style.display = "none";
+        }
+
+        // 階段二：事件卡最後一段話獨立啟動！
+        // 玩家若點擊跳過了主體，它只會稍微提早開始（420ms 後），絕不會瞬間顯示，且播放期間不受任何點擊干擾
+        if (hasFooterFx) {
+            const footerEl = frontFace.querySelector("#tw-ev-footer");
+            if (footerEl && footerEl.isConnected) {
+                startAutonomousFooterEntity({
+                    el: footerEl,
+                    markup: card.footerFx,
+                    voice: card.footerVoice || "observer",
+                    baseSpeed: card.footerSpeed || 44,
+                    initialDelayMs: wasSkippedByPlayer ? 420 : 520
+                });
+            }
         }
     });
 }
