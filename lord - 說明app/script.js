@@ -3282,7 +3282,7 @@ const CARD_CODEX = [
         category: "tile",
         zhName: "龍捲風板塊",
         enName: "Tornado Tile",
-        zhDesc: "【定位方式】開場使用 4 顆自訂骰投擲兩次決定 X 與 Y 座標（總和 0–8）。僅當骰出 8 時須重骰；骰出 0、或落於中央擂台與四角落出生點時皆不需重骰（唯有中央擂台上有玩家正宣告「挑戰」時例外）。\n【踏入效果】若玩家踏上龍捲風板塊，必須以自己的角度計算 X、Y 軸並投擲四顆骰子，將自己的位置吹到別處去，並且進行速度檢定（點數低於 2 則扣 1 滴血）。",
+        zhDesc: "【定位方式】開場使用 4 顆自訂骰投擲兩次決定 X 與 Y 座標（總和 0–8）。僅當骰出 8 時須重骰；骰出 0、或落於中央擂台與四角落出生點時皆不需重骰（唯有中央擂台上有玩家正宣告「挑戰」時例外）。\n【踏入效果】若玩家踏上龍捲風板塊，必須以自己的角度計算 X、Y 軸並投擲兩顆骰子，將自己的位置吹到別處去，並且進行速度檢定（點數低於 2 則扣 1 滴血）。",
         enDesc: "[Setup] Positioned at setup by rolling 4 custom dice twice for X and Y coordinates (sum 0–8). Reroll only if the sum is 8. Do not reroll on 0, corner Starting Points, or the Central Arena (unless a player is currently on the Arena having declared a Challenge).\n[Step-On Effect] If a player steps onto the Tornado tile, they must calculate the X and Y axes from their own perspective and roll 2 dice to be blown to another space, then make a Speed check (if you roll less than 2, lose 1 HP)."
     },
     {
@@ -3351,7 +3351,7 @@ const EVENT_CARDS_DATA = {
     "1": {
         "zh": {
             "title": "蛻變之雨",
-            "story": "眼前突然竄起一團詭異顏色的烏雲\n並且開始降下了極度耀眼的雨水",
+            "story": "眼前突然竄起一團詭異顏色的烏雲並且開始降下了極度耀眼的雨水",
             "check": "請擲精神、速度、力量的骰子\n每個類別都必須投擲出 3+",
             "rows": [
                 [
@@ -3370,30 +3370,30 @@ const EVENT_CARDS_DATA = {
             "footer": "你也可以選擇離開，不接受雨露恩惠"
         },
         "en": {
-            "title": "Rain of\nMetamorphosis",
-            "story": "An eerie, oddly colored storm\ncloud suddenly surges before\nyou,\npouring down blindingly radiant\nrain.",
-            "check": "Roll dice for Spirit, Speed, and\nStrength.\nYou must roll 3+ in each category:",
+            "title": "Rain of Metamorphosis",
+            "story": "An eerie, oddly colored storm cloud suddenly surges before you, pouring down blindingly radiant rain.",
+            "check": "Roll dice for Spirit, Speed, and Strength. You must roll 3+ in each category:",
             "rows": [
                 [
                     "All passed",
-                    "+1 to any two stats\nof your choice"
+                    "+1 to any two stats of your choice"
                 ],
                 [
                     "Partially passed",
-                    "+1 to any one stat\nof your choice"
+                    "+1 to any one stat of your choice"
                 ],
                 [
                     "All failed",
-                    "-1 to any one stat of\nyour choice"
+                    "-1 to any one stat of your choice"
                 ]
             ],
-            "footer": "You may also choose to leave and\nrefuse the rain's blessing."
+            "footer": "You may also choose to leave and refuse the rain's blessing."
         }
     },
     "2": {
         "zh": {
             "title": "空殼",
-            "story": "空間的正中央，遺留著一具疑似巨\n蟲蛻皮後的空殼\n它散發著耀眼的銀光，彷彿在呼喚\n你上前，將空殼上堅硬的前爪卸下\n，化為武裝自己的利器",
+            "story": "空間的正中央，遺留著一具疑似巨蟲蛻皮後的空殼。\n\n它散發著耀眼的銀光，彷彿在呼喚你上前，將空殼上堅硬的前爪卸下，化為武裝自己的利器。",
             "check": "請進行力量檢定",
             "rows": [
                 [
@@ -3409,7 +3409,7 @@ const EVENT_CARDS_DATA = {
         },
         "en": {
             "title": "Empty Shell",
-            "story": "In the center of the space lies the\nmolted shell of what appears to\nbe a giant insect.\n\nIt shimmers with brilliant silver\nlight, as if beckoning you to pry\noff its hardened foreclaws and\narm yourself.",
+            "story": "In the center of the space lies the molted shell of what appears to be a giant insect.\n\nIt shimmers with brilliant silver light, as if beckoning you to pry off its hardened foreclaws and arm yourself.",
             "check": "Make a Strength check:",
             "rows": [
                 [
@@ -3418,7 +3418,7 @@ const EVENT_CARDS_DATA = {
                 ],
                 [
                     "0–3",
-                    "You accidentally strain\nyourself!\nStrength -2"
+                    "You accidentally strain yourself!\nStrength -2"
                 ]
             ],
             "footer": "You cannot resist the temptation."
@@ -3427,7 +3427,7 @@ const EVENT_CARDS_DATA = {
     "3": {
         "zh": {
             "title": "蜘蛛網",
-            "story": "你一如往常地向前邁進，卻突然感\n覺自己被黏住了，此時你才發現正\n上方有一隻黑寡婦蜘蛛慢慢逼近",
+            "story": "你一如往常地向前邁進，卻突然感覺自己被黏住了，此時你才發現正上方有一隻黑寡婦蜘蛛慢慢逼近",
             "check": "請立刻進行力量檢定",
             "rows": [
                 [
@@ -3436,18 +3436,18 @@ const EVENT_CARDS_DATA = {
                 ],
                 [
                     "1-2",
-                    "你被黏住了，但你用氣勢嚇阻\n蜘蛛攻擊你，將此卡片保留直\n到掙脫為止"
+                    "你被黏住了，但你用氣勢嚇阻蜘蛛攻擊你，將此卡片保留直到掙脫為止"
                 ],
                 [
                     "0",
                     "你選擇斷尾求生，力量 -2"
                 ]
             ],
-            "footer": "檢定失敗者，在第三次檢定失敗後\n下回合開始自動逃脫"
+            "footer": "檢定失敗者，在第三次檢定失敗後下回合開始自動逃脫"
         },
         "en": {
             "title": "Spider Web",
-            "story": "You march forward as usual, only\nto suddenly feel yourself stuck\nfast.\nLooking up, you spot a black\nwidow spider slowly closing in\nfrom above.",
+            "story": "You march forward as usual, only to suddenly feel yourself stuck fast. Looking up, you spot a black widow spider slowly closing in from above.",
             "check": "Immediately make a Strength check:",
             "rows": [
                 [
@@ -3456,20 +3456,20 @@ const EVENT_CARDS_DATA = {
                 ],
                 [
                     "1–2",
-                    "You remain stuck, but your\nfierce aura deters the\nspider. Keep this card until\nyou break free."
+                    "You remain stuck, but your fierce aura deters the spider. Keep this card until you break free."
                 ],
                 [
                     "0",
-                    "You sever your tail to\nsurvive.\nStrength -2"
+                    "You sever your tail to survive.\nStrength -2"
                 ]
             ],
-            "footer": "If you fail, you automatically\nescape at the start of your turn\nafter your 3rd failed check."
+            "footer": "If you fail, you automatically escape at the start of your turn after your 3rd failed check."
         }
     },
     "4": {
         "zh": {
             "title": "雨滴",
-            "story": "樹冠上的葉片再也承受不住露水重\n量，一顆比你身體還要巨大的水珠\n正從高空直直朝你砸落",
+            "story": "樹冠上的葉片再也承受不住露水重量，一顆比你身體還要巨大的水珠正從高空直直朝你砸落",
             "check": "請立刻進行速度檢定",
             "rows": [
                 [
@@ -3489,29 +3489,29 @@ const EVENT_CARDS_DATA = {
         },
         "en": {
             "title": "Raindrop",
-            "story": "A leaf high in the canopy can no\nlonger bear the weight of the\ndew.\nA water droplet larger than your\nbody plummets straight toward\nyou.",
+            "story": "A leaf high in the canopy can no longer bear the weight of the dew. A water droplet larger than your body plummets straight toward you.",
             "check": "Immediately make a Speed check:",
             "rows": [
                 [
                     "4+",
-                    "You nimbly slide along the\nground to dodge it.\nSpeed +1"
+                    "You nimbly slide along the ground to dodge it.\nSpeed +1"
                 ],
                 [
                     "3",
-                    "You get soaked by the\nsplash, but you're\nunharmed."
+                    "You get soaked by the splash, but you're unharmed."
                 ],
                 [
                     "0–2",
-                    "The giant droplet slams\ndirectly into you.\nSpeed -1"
+                    "The giant droplet slams directly into you.\nSpeed -1"
                 ]
             ],
-            "footer": "You cannot avoid this sudden\naccident."
+            "footer": "You cannot avoid this sudden accident."
         }
     },
     "5": {
         "zh": {
             "title": "快看! 天上!",
-            "story": "一道巨大的黑影瞬間遮蔽了樹冠的\n陽光，一隻飢餓的森林食蟲鳥正張\n開尖喙朝你俯衝而來！",
+            "story": "一道巨大的黑影瞬間遮蔽了樹冠的陽光，一隻飢餓的森林食蟲鳥正張開尖喙朝你俯衝而來！",
             "check": "請立刻進行速度檢定",
             "rows": [
                 [
@@ -3527,12 +3527,12 @@ const EVENT_CARDS_DATA = {
         },
         "en": {
             "title": "Look Up!",
-            "story": "A massive shadow blots out the\nsunlight through the canopy.\nA hungry insectivorous forest\nbird dives straight at you with its\nsharp beak wide open!",
+            "story": "A massive shadow blots out the sunlight through the canopy. A hungry insectivorous forest bird dives straight at you with its sharp beak wide open!",
             "check": "Immediately make a Speed check:",
             "rows": [
                 [
                     "3+",
-                    "You dash into a crevice\nbetween tree roots in a blur.\nSpeed +1"
+                    "You dash into a crevice between tree roots in a blur.\nSpeed +1"
                 ],
                 [
                     "0–2",
@@ -3545,7 +3545,7 @@ const EVENT_CARDS_DATA = {
     "6": {
         "zh": {
             "title": "螢光菌毯",
-            "story": "陰暗的樹洞內長滿了會隨呼吸節奏\n閃爍藍光的菌絲，盯久了讓人分不\n清上下與方向",
+            "story": "陰暗的樹洞內長滿了會隨呼吸節奏閃爍藍光的菌絲，盯久了讓人分不清上下與方向",
             "check": "請進行精神檢定",
             "rows": [
                 [
@@ -3561,25 +3561,25 @@ const EVENT_CARDS_DATA = {
         },
         "en": {
             "title": "Luminous Mycelium",
-            "story": "The dark tree hollow is carpeted\nin mycelium pulsing with blue\nlight to the rhythm of breath.\nStaring too long makes you lose\nall sense of direction.",
+            "story": "The dark tree hollow is carpeted in mycelium pulsing with blue light to the rhythm of breath. Staring too long makes you lose all sense of direction.",
             "check": "Make a Spirit check:",
             "rows": [
                 [
                     "4+",
-                    "You keep a clear head amid\nthe faint glow.\nSpirit +1"
+                    "You keep a clear head amid the faint glow.\nSpirit +1"
                 ],
                 [
                     "0–3",
-                    "The mycelium leaves you\ndazed and disoriented.\nSpirit -2"
+                    "The mycelium leaves you dazed and disoriented.\nSpirit -2"
                 ]
             ],
-            "footer": "You must pass through this tree\nhollow."
+            "footer": "You must pass through this tree hollow."
         }
     },
     "7": {
         "zh": {
             "title": "水窪倒影",
-            "story": "雨後的樹根旁積了一攤黑水，當你\n探頭望去，水中的倒影竟慢了半拍\n才動，並對你露出詭異的微笑",
+            "story": "雨後的樹根旁積了一攤黑水，當你探頭望去，水中的倒影竟慢了半拍才動，並對你露出詭異的微笑",
             "check": "請立刻進行精神檢定",
             "rows": [
                 [
@@ -3599,29 +3599,29 @@ const EVENT_CARDS_DATA = {
         },
         "en": {
             "title": "Puddle Reflection",
-            "story": "Black rainwater pools beside the\ntree roots.\nAs you peer in, your reflection\nmoves a beat too late—and\nflashes you an eerie smile.",
+            "story": "Black rainwater pools beside the tree roots. As you peer in, your reflection moves a beat too late—and flashes you an eerie smile.",
             "check": "Immediately make a Spirit check:",
             "rows": [
                 [
                     "3+",
-                    "You calmly see through the\noptical illusion.\nSpirit +1"
+                    "You calmly see through the optical illusion.\nSpirit +1"
                 ],
                 [
                     "1–2",
-                    "You quickly look away and\npretend nothing happened."
+                    "You quickly look away and pretend nothing happened."
                 ],
                 [
                     "0",
-                    "In panic, you plunge into the\nmud and choke on water!\nHealth -1"
+                    "In panic, you plunge into the mud and choke on water!\nHealth -1"
                 ]
             ],
-            "footer": "That smile sends a chill down\nyour spine."
+            "footer": "That smile sends a chill down your spine."
         }
     },
     "8": {
         "zh": {
             "title": "琥珀樹液",
-            "story": "樹皮裂縫中滲出一滴濃稠發亮的金\n色樹液，散發著甜美卻帶點微酸的\n奇異氣味，你的身體本能地渴望吞\n下它",
+            "story": "樹皮裂縫中滲出一滴濃稠發亮的金色樹液，散發著甜美卻帶點微酸的奇異氣味，你的身體本能地渴望吞下它",
             "check": "請進行血量檢定",
             "rows": [
                 [
@@ -3641,7 +3641,7 @@ const EVENT_CARDS_DATA = {
         },
         "en": {
             "title": "Amber Sap",
-            "story": "A thick, glowing drop of golden\nsap oozes from a crack in the\nbark, giving off a strange sweet-\nand-sour scent.\nYour body instinctively craves to\nswallow it.",
+            "story": "A thick, glowing drop of golden sap oozes from a crack in the bark, giving off a strange sweet-and-sour scent. Your body instinctively craves to swallow it.",
             "check": "Make a Health check:",
             "rows": [
                 [
@@ -3650,20 +3650,20 @@ const EVENT_CARDS_DATA = {
                 ],
                 [
                     "2–3",
-                    "It's far too bitter—you spit it\nout."
+                    "It's far too bitter—you spit it out."
                 ],
                 [
                     "0–1",
-                    "Your body can't handle the\nviolent fermentation!\nHealth -1"
+                    "Your body can't handle the violent fermentation!\nHealth -1"
                 ]
             ],
-            "footer": "You cannot resist this sweet\naroma."
+            "footer": "You cannot resist this sweet aroma."
         }
     },
     "9": {
         "zh": {
             "title": "毒刺荊棘叢",
-            "story": "你回神過來才發現自己被帶刺的紫\n黑色藤蔓封死，尖刺上掛著微小的\n毒液露珠，你必須用身體硬生生擠\n過去",
+            "story": "你回神過來才發現自己被帶刺的紫黑色藤蔓封死，尖刺上掛著微小的毒液露珠，你必須用身體硬生生擠過去",
             "check": "請進行血量檢定",
             "rows": [
                 [
@@ -3683,35 +3683,35 @@ const EVENT_CARDS_DATA = {
         },
         "en": {
             "title": "Venomous Briar",
-            "story": "You snap out of your daze to find\nyourself walled in by thorny,\npurplish-black vines beaded with\ntiny drops of venom.\nYou have no choice but to\nsqueeze right through.",
+            "story": "You snap out of your daze to find yourself walled in by thorny, purplish-black vines beaded with tiny drops of venom. You have no choice but to squeeze right through.",
             "check": "Make a Health check:",
             "rows": [
                 [
                     "3+",
-                    "You force your way through\nwith your tough shell.\nHealth +1"
+                    "You force your way through with your tough shell.\nHealth +1"
                 ],
                 [
                     "1–2",
-                    "A few white scratches mar\nyour shell, but you're fine."
+                    "A few white scratches mar your shell, but you're fine."
                 ],
                 [
                     "0",
-                    "The thorns pierce the gaps\nin your carapace.\nHealth -1"
+                    "The thorns pierce the gaps in your carapace.\nHealth -1"
                 ]
             ],
-            "footer": "Thorns block every way—you can\nonly push through."
+            "footer": "Thorns block every way—you can only push through."
         }
     },
     "10": {
         "zh": {
             "title": "皇家花蜜",
-            "story": "幾隻友善的蜜蜂經過你的上空，並\n自豪的炫耀自家蜂蜜，甚至贈送你\n剛採收完的蜂蜜",
+            "story": "幾隻友善的蜜蜂經過你的上空，並自豪的炫耀自家蜂蜜，甚至贈送你剛採收完的蜂蜜",
             "check": "直接獲得力量 +1 點",
             "footer": "這是一份來自森林的饋贈"
         },
         "en": {
             "title": "Royal Nectar",
-            "story": "A few friendly bees pass\noverhead, proudly showing off\ntheir honey—and even gifting\nyou some freshly harvested\nnectar.",
+            "story": "A few friendly bees pass overhead, proudly showing off their honey—and even gifting you some freshly harvested nectar.",
             "check": "Immediately gain Strength +1.",
             "footer": "A gift from the forest."
         }
@@ -3719,13 +3719,13 @@ const EVENT_CARDS_DATA = {
     "11": {
         "zh": {
             "title": "月光露珠",
-            "story": "一束月光穿透層層樹葉，精準照在\n葉尖一滴晶瑩剔透的露珠上\n凝視著微光，你紛亂的思緒頓時變\n得無比澄澈",
+            "story": "一束月光穿透層層樹葉，精準照在葉尖一滴晶瑩剔透的露珠上。\n\n凝視著微光，你紛亂的思緒頓時變得無比澄澈。",
             "check": "直接獲得精神 +1 點",
             "footer": "內心恢復了平靜"
         },
         "en": {
             "title": "Moonlight Dewdrop",
-            "story": "A beam of moonlight pierces the\ncanopy, illuminating a single\ncrystal-clear dewdrop on the tip\nof a leaf.\n\nGazing into the soft glow, your\ntangled thoughts suddenly turn\nclear.",
+            "story": "A beam of moonlight pierces the canopy, illuminating a single crystal-clear dewdrop on the tip of a leaf.\n\nGazing into the soft glow, your tangled thoughts suddenly turn clear.",
             "check": "Immediately gain Spirit +1.",
             "footer": "Peace returns to your mind."
         }
@@ -3733,13 +3733,13 @@ const EVENT_CARDS_DATA = {
     "12": {
         "zh": {
             "title": "微風",
-            "story": "一道溫暖的上升氣流沿著樹幹盤旋\n而上，輕輕托起你的身軀\n順著風勢學會了更省力的滑行節奏",
+            "story": "一道溫暖的上升氣流沿著樹幹盤旋而上，輕輕托起你的身軀。\n\n順著風勢，你學會了更省力的滑行節奏。",
             "check": "直接獲得速度 +1 點",
             "footer": "乘風而行，步履如飛"
         },
         "en": {
             "title": "Gentle Breeze",
-            "story": "A warm updraft spirals up the\ntree trunk, lifting your body\ngently into the air.\n\nRiding the wind, you master a\nmore effortless gliding rhythm.",
+            "story": "A warm updraft spirals up the tree trunk, lifting your body gently into the air.\n\nRiding the wind, you master a more effortless gliding rhythm.",
             "check": "Immediately gain Speed +1.",
             "footer": "Ride the wind, swift as flight."
         }
@@ -3767,20 +3767,20 @@ const EVENT_CARDS_DATA = {
         },
         "en": {
             "title": "Berry?",
-            "story": "A plump red berry lies in the\ngrass,\nyet it has no scent at all.\nYou have no way of knowing\nwhether it's poisonous.",
-            "check": "Keep this card. When used, make a\nHealth check:",
+            "story": "A plump red berry lies in the grass, yet it has no scent at all. You have no way of knowing whether it's poisonous.",
+            "check": "Keep this card. When used, make a Health check:",
             "rows": [
                 [
                     "6+",
-                    "The juicy pulp nourishes\nyou.\nHealth +1"
+                    "The juicy pulp nourishes you.\nHealth +1"
                 ],
                 [
                     "3–5",
-                    "Aside from a sour taste,\nnothing happens."
+                    "Aside from a sour taste, nothing happens."
                 ],
                 [
                     "0–2",
-                    "You ate a mildly toxic wild\nberry.\nHealth -1"
+                    "You ate a mildly toxic wild berry.\nHealth -1"
                 ]
             ],
             "footer": "Might as well carry it for now."
@@ -3789,7 +3789,7 @@ const EVENT_CARDS_DATA = {
     "14": {
         "zh": {
             "title": "鼠餅",
-            "story": "一股濃烈的香氣吸引你來到這，但\n卻是被車輪壓扁的老鼠的屍骸，礙\n於身為人的理性，與昆蟲的野性，\n你在此刻掙扎著",
+            "story": "一股濃烈的香氣吸引你來到這，但卻是被車輪壓扁的老鼠的屍骸，礙於身為人的理性，與昆蟲的野性，你在此刻掙扎著",
             "check": "請進行精神檢定",
             "rows": [
                 [
@@ -3809,20 +3809,20 @@ const EVENT_CARDS_DATA = {
         },
         "en": {
             "title": "Road Pizza",
-            "story": "A rich, overpowering aroma\ndraws you here—only for you to\nfind the flattened carcass of a\nroadkill rat.\nCaught between human\nrationality and insect instincts,\nyou struggle with yourself.",
+            "story": "A rich, overpowering aroma draws you here—only for you to find the flattened carcass of a roadkill rat. Caught between human rationality and insect instincts, you struggle with yourself.",
             "check": "Make a Spirit check:",
             "rows": [
                 [
                     "3+",
-                    "You accept your nature as\nan insect.\nHealth +1"
+                    "You accept your nature as an insect.\nHealth +1"
                 ],
                 [
                     "2",
-                    "You steady yourself and\nslowly walk away."
+                    "You steady yourself and slowly walk away."
                 ],
                 [
                     "0–1",
-                    "You take a bite and\nimmediately feel sick.\nSpirit -2"
+                    "You take a bite and immediately feel sick.\nSpirit -2"
                 ]
             ],
             "footer": "Mmm, smells so good."
@@ -3831,7 +3831,7 @@ const EVENT_CARDS_DATA = {
     "15": {
         "zh": {
             "title": "黑心殺蟲劑",
-            "story": "一個小孩拿著殺蟲劑追著你噴，你\n被嚇得到處亂竄",
+            "story": "一個小孩拿著殺蟲劑追著你噴，你被嚇得到處亂竄",
             "check": "請進行速度檢定",
             "rows": [
                 [
@@ -3851,48 +3851,48 @@ const EVENT_CARDS_DATA = {
         },
         "en": {
             "title": "Shady Bug Spray",
-            "story": "A kid chases you around with a\ncan of bug spray, sending you\nscurrying in terror.",
+            "story": "A kid chases you around with a can of bug spray, sending you scurrying in terror.",
             "check": "Make a Speed check:",
             "rows": [
                 [
                     "2+",
-                    "You bolt away and hide in\nthe shadows."
+                    "You bolt away and hide in the shadows."
                 ],
                 [
                     "1",
-                    "You get sprayed, yet\nnothing happens."
+                    "You get sprayed, yet nothing happens."
                 ],
                 [
                     "0",
-                    "Did your stamina just\nimprove?\nHealth +1"
+                    "Did your stamina just improve?\nHealth +1"
                 ]
             ],
-            "footer": "Wait, there are actually\nmanufacturers like this?"
+            "footer": "Wait, there are actually manufacturers like this?"
         }
     },
     "16": {
         "zh": {
             "title": "蠶絲醫生",
-            "story": "你遇上一個被額外呵護在籠子裡的\n蠶寶寶，你上前跟他開始聊天，他\n似乎很樂意幫你治療傷口",
+            "story": "你遇上一個被額外呵護在籠子裡的蠶寶寶，你上前跟他開始聊天，他似乎很樂意幫你治療傷口",
             "check": "如果血量低於初始值則 +1 點",
             "footer": "但願你找回自己的記憶"
         },
         "en": {
             "title": "Doctor Silkworm",
-            "story": "You come across a pampered\nsilkworm kept inside a cage.\nYou strike up a chat, and it\nseems more than happy to tend\nto your wounds.",
-            "check": "If your Health is below its starting\nvalue, gain Health +1.",
+            "story": "You come across a pampered silkworm kept inside a cage. You strike up a chat, and it seems more than happy to tend to your wounds.",
+            "check": "If your Health is below its starting value, gain Health +1.",
             "footer": "May you recover your memories."
         }
     },
     "17": {
         "zh": {
             "title": "咕咕咕",
-            "story": "你好像聽見雞的聲音\n所以你繃緊神經，讓自己處於備戰\n狀態，並慢慢地移動到轉角處偷看",
+            "story": "你好像聽見雞的聲音\n所以你繃緊神經，讓自己處於備戰狀態，並慢慢地移動到轉角處偷看",
             "check": "請進行精神檢定",
             "rows": [
                 [
                     "4+",
-                    "雖然什麼都沒有，但你感覺\n自己變強了\n血量 +1 點"
+                    "雖然什麼都沒有，但你感覺自己變強了\n血量 +1 點"
                 ],
                 [
                     "0-3",
@@ -3903,16 +3903,16 @@ const EVENT_CARDS_DATA = {
         },
         "en": {
             "title": "Cluck Cluck Cluck",
-            "story": "You think you hear a chicken.\nTensing every nerve, you get\nready for a fight and slowly creep\nto the corner to peek around.",
+            "story": "You think you hear a chicken. Tensing every nerve, you get ready for a fight and slowly creep to the corner to peek around.",
             "check": "Make a Spirit check:",
             "rows": [
                 [
                     "4+",
-                    "Nothing is there, yet you\nfeel stronger.\nHealth +1"
+                    "Nothing is there, yet you feel stronger.\nHealth +1"
                 ],
                 [
                     "0–3",
-                    "Oh no, it's a chicken!\nTake 2 dice of Spirit\ndamage\n(if you roll less than 2, Spirit\n-1)"
+                    "Oh no, it's a chicken!\nTake 2 dice of Spirit damage (if you roll less than 2, Spirit -1)"
                 ]
             ],
             "footer": "Are you a masochist?"
@@ -3921,7 +3921,7 @@ const EVENT_CARDS_DATA = {
     "18": {
         "zh": {
             "title": "咖啡因中毒",
-            "story": "你靠近一團咖啡渣，並因為這熟\n悉的味道而忍不住咬了一口",
+            "story": "你靠近一團咖啡渣，並因為這熟悉的味道而忍不住咬了一口",
             "check": "請進行精神檢定",
             "rows": [
                 [
@@ -3941,7 +3941,7 @@ const EVENT_CARDS_DATA = {
         },
         "en": {
             "title": "Caffeine Overdose",
-            "story": "You approach a pile of coffee\ngrounds and, drawn by the\nfamiliar scent, can't help taking a\nbite.",
+            "story": "You approach a pile of coffee grounds and, drawn by the familiar scent, can't help taking a bite.",
             "check": "Make a Spirit check:",
             "rows": [
                 [
@@ -3954,7 +3954,7 @@ const EVENT_CARDS_DATA = {
                 ],
                 [
                     "0–1",
-                    "You're way too wired!\nTake 1 die of Spirit damage\n(if you roll 0, Spirit -1)"
+                    "You're way too wired!\nTake 1 die of Spirit damage (if you roll 0, Spirit -1)"
                 ]
             ],
             "footer": "Time to get buzzed!"
@@ -3963,7 +3963,7 @@ const EVENT_CARDS_DATA = {
     "19": {
         "zh": {
             "title": "偽蠍",
-            "story": "你感覺自己的背癢癢的，轉頭一看\n有個長得像蠍子的東西停在身上",
+            "story": "你感覺自己的背癢癢的，轉頭一看有個長得像蠍子的東西停在身上",
             "check": "請進行力量檢定",
             "rows": [
                 [
@@ -3972,23 +3972,23 @@ const EVENT_CARDS_DATA = {
                 ],
                 [
                     "0-1",
-                    "你沒有把牠甩出去，對方趕\n緊解釋自己的來歷，所幸你\n有靜下心來聽\n血量 +1 點"
+                    "你沒有把牠甩出去，對方趕緊解釋自己的來歷，所幸你有靜下心來聽\n血量 +1 點"
                 ]
             ],
             "footer": "我對你有好處喔"
         },
         "en": {
             "title": "Pseudoscorpion",
-            "story": "Your back starts to itch.\nYou glance behind you and spot\na tiny scorpion-like creature\nperched on your body.",
+            "story": "Your back starts to itch. You glance behind you and spot a tiny scorpion-like creature perched on your body.",
             "check": "Make a Strength check:",
             "rows": [
                 [
                     "2+",
-                    "Startled, you fling it off.\nTake 1 die of Spirit damage\n(if you roll 0, Spirit -1)"
+                    "Startled, you fling it off.\nTake 1 die of Spirit damage (if you roll 0, Spirit -1)"
                 ],
                 [
                     "0–1",
-                    "You don't throw it off. It\nhurries to explain who it is,\nand luckily you calm down\nenough to listen.\nHealth +1"
+                    "You don't throw it off. It hurries to explain who it is, and luckily you calm down enough to listen.\nHealth +1"
                 ]
             ],
             "footer": "Hey, I'm good for you!"
@@ -3997,7 +3997,7 @@ const EVENT_CARDS_DATA = {
     "20": {
         "zh": {
             "title": "遠古巨獸遺骸",
-            "story": "樹根深處半埋著一具上古甲蟲的巨\n大頭角，角縫裡卡著一顆散發微光\n的結晶，需要極大的力氣才能將其\n撬出",
+            "story": "樹根深處半埋著一具上古甲蟲的巨大頭角，角縫裡卡著一顆散發微光的結晶，需要極大的力氣才能將其撬出",
             "check": "請進行力量檢定",
             "rows": [
                 [
@@ -4016,30 +4016,30 @@ const EVENT_CARDS_DATA = {
             "footer": "你可以選擇撬開或直接離開"
         },
         "en": {
-            "title": "Ancient Behemoth\nRemains",
-            "story": "Half-buried deep among the tree\nroots is the colossal horn of an\nancient beetle.\nWedged in its crevice is a faintly\nglowing crystal that will take\nimmense strength to pry loose.",
+            "title": "Ancient Behemoth Remains",
+            "story": "Half-buried deep among the tree roots is the colossal horn of an ancient beetle. Wedged in its crevice is a faintly glowing crystal that will take immense strength to pry loose.",
             "check": "Make a Strength check:",
             "rows": [
                 [
                     "4+",
-                    "You pry out the crystal and\nabsorb its energy.\n+1 to any stat of your\nchoice"
+                    "You pry out the crystal and absorb its energy.\n+1 to any stat of your choice"
                 ],
                 [
                     "1–3",
-                    "The horn doesn't budge.\nNothing happens."
+                    "The horn doesn't budge. Nothing happens."
                 ],
                 [
                     "0",
-                    "You push too hard and pull\na forelimb!\nStrength -1"
+                    "You push too hard and pull a forelimb!\nStrength -1"
                 ]
             ],
-            "footer": "You may choose to pry it open or\nwalk away."
+            "footer": "You may choose to pry it open or walk away."
         }
     },
     "21": {
         "zh": {
             "title": "趨光性",
-            "story": "有一道光出現在你眼前，所有蟲子\n都往那奔去，你的心中也為之顫抖\n，想嘗試追逐那道光",
+            "story": "有一道光出現在你眼前，所有蟲子都往那奔去，你的心中也為之顫抖，想嘗試追逐那道光",
             "check": "請進行精神檢定",
             "rows": [
                 [
@@ -4059,38 +4059,38 @@ const EVENT_CARDS_DATA = {
         },
         "en": {
             "title": "Phototaxis",
-            "story": "A bright light appears ahead.\nEvery bug rushes toward it, and\nyour own heart trembles with the\nurge to chase the glow.",
+            "story": "A bright light appears ahead. Every bug rushes toward it, and your own heart trembles with the urge to chase the glow.",
             "check": "Make a Spirit check:",
             "rows": [
                 [
                     "4+",
-                    "You suddenly remember\nthat's probably a lightbulb.\nSpirit +1"
+                    "You suddenly remember that's probably a lightbulb.\nSpirit +1"
                 ],
                 [
                     "1–3",
-                    "You slam on the brakes just\nin front of the light."
+                    "You slam on the brakes just in front of the light."
                 ],
                 [
                     "0",
-                    "You crash headfirst into the\nlightbulb.\nSpirit -1"
+                    "You crash headfirst into the lightbulb.\nSpirit -1"
                 ]
             ],
-            "footer": "Never underestimate an LED\nbulb."
+            "footer": "Never underestimate an LED bulb."
         }
     },
     "22": {
         "zh": {
             "title": "遺願",
-            "story": "一隻無頭蟑螂到處亂竄，並且撞上\n你，似乎急著去哪裡的樣子，要不\n要幫對方一把",
+            "story": "一隻無頭蟑螂到處亂竄，並且撞上你，似乎急著去哪裡的樣子，要不要幫對方一把",
             "check": "請進行精神檢定",
             "rows": [
                 [
                     "4+",
-                    "你成功指出了牠回家的路，\n轉頭發現對方留下一顆果實\n任選一項屬性 +1 點"
+                    "你成功指出了牠回家的路，轉頭發現對方留下一顆果實\n任選一項屬性 +1 點"
                 ],
                 [
                     "1-3",
-                    "心有餘而力不足，牠仍然找\n不到路"
+                    "心有餘而力不足，牠仍然找不到路"
                 ],
                 [
                     "0",
@@ -4101,20 +4101,20 @@ const EVENT_CARDS_DATA = {
         },
         "en": {
             "title": "Dying Wish",
-            "story": "A headless cockroach scurries\nwildly and bumps into you,\nseemingly desperate to get\nsomewhere.\nWill you lend a hand?",
+            "story": "A headless cockroach scurries wildly and bumps into you, seemingly desperate to get somewhere. Will you lend a hand?",
             "check": "Make a Spirit check:",
             "rows": [
                 [
                     "4+",
-                    "You guide it home, and find\nit left behind a piece of fruit.\n+1 to any stat of your\nchoice"
+                    "You guide it home, and find it left behind a piece of fruit.\n+1 to any stat of your choice"
                 ],
                 [
                     "1–3",
-                    "You try your best, but it still\ncan't find its way."
+                    "You try your best, but it still can't find its way."
                 ],
                 [
                     "0",
-                    "A human stomps on it right\nbefore your eyes!\nSpirit -1"
+                    "A human stomps on it right before your eyes!\nSpirit -1"
                 ]
             ],
             "footer": "You may choose to leave."
@@ -4123,12 +4123,12 @@ const EVENT_CARDS_DATA = {
     "23": {
         "zh": {
             "title": "啵",
-            "story": "你聽見土裡發出「啵、啵」的聲音\n出於天性，你伸手將土壤撥開，挖\n開表土的瞬間，發酵菌球像小型地\n雷一樣猛烈爆開",
+            "story": "你聽見土裡發出「啵、啵」的聲音。\n\n出於天性，你伸手將土壤撥開，挖開表土的瞬間，發酵菌球像小型地雷一樣猛烈爆開。",
             "check": "請進行速度檢定",
             "rows": [
                 [
                     "4+",
-                    "你成功躲開，並獲得了稀有的\n礦物質鹽晶\n任選一項屬性 +1 點"
+                    "你成功躲開，並獲得了稀有的礦物質鹽晶\n任選一項屬性 +1 點"
                 ],
                 [
                     "1-3",
@@ -4143,16 +4143,16 @@ const EVENT_CARDS_DATA = {
         },
         "en": {
             "title": "Pop",
-            "story": "You hear soft \"pop, pop\" sounds\ncoming from the dirt.\nActing on instinct, you brush the\nsoil aside—and fermented fungal\nbulbs detonate like tiny\nlandmines.",
+            "story": "You hear soft \"pop, pop\" sounds coming from the dirt. Acting on instinct, you brush the soil aside—and fermented fungal bulbs detonate like tiny landmines.",
             "check": "Make a Speed check:",
             "rows": [
                 [
                     "4+",
-                    "You dodge in time and\nrecover rare mineral salt\ncrystals.\n+1 to any stat of your\nchoice"
+                    "You dodge in time and recover rare mineral salt crystals.\n+1 to any stat of your choice"
                 ],
                 [
                     "1–3",
-                    "You get splattered, though\nthe damage is minor."
+                    "You get splattered, though the damage is minor."
                 ],
                 [
                     "0",
@@ -4165,46 +4165,46 @@ const EVENT_CARDS_DATA = {
     "24": {
         "zh": {
             "title": "咦?",
-            "story": "當你回頭轉向剛才經過的路時，\n卻什麼都沒有看到，只有一團迷霧",
-            "check": "請右手邊的玩家將你的板塊移至\n任一空格的位置上，且周圍盡量\n不要有探索過的道路，如果都有\n路便接在其他空格即可",
+            "story": "當你回頭轉向剛才經過的路時，卻什麼都沒有看到，只有一團迷霧",
+            "check": "請右手邊的玩家將你的板塊移至任一空格的位置上，且周圍盡量不要有探索過的道路，如果都有路便接在其他空格即可",
             "footer": "我在哪裡?"
         },
         "en": {
             "title": "Huh?",
-            "story": "When you turn back toward the\npath you just took, nothing is\nthere—only a bank of mist.",
-            "check": "The player to your right moves your\ntile to any empty space on the board,\navoiding adjacent explored paths\nwhenever possible.\n(If all spaces have paths, connect it\nto any other empty space.)",
+            "story": "When you turn back toward the path you just took, nothing is there—only a bank of mist.",
+            "check": "The player to your right moves your tile to any empty space on the board, avoiding adjacent explored paths whenever possible.\n(If all spaces have paths, connect it to any other empty space.)",
             "footer": "Where am I?"
         }
     },
     "25": {
         "zh": {
             "title": "萬中選一",
-            "story": "踏入這個地方的瞬間，你感覺自己\n被不明的引力吸了上去，並且墜落\n在中央擂台上",
+            "story": "踏入這個地方的瞬間，你感覺自己被不明的引力吸了上去，並且墜落在中央擂台上",
             "check": "請進行速度檢定",
             "rows": [
                 [
                     "6+",
-                    "你做了一個英雄降落的動作\n在舞台中央站穩腳跟\n(保留此卡，下次在這裡挑戰攻守\n時，額外多一顆骰子，僅用一回)"
+                    "你做了一個英雄降落的動作，在舞台中央站穩腳跟\n(保留此卡，下次在這裡挑戰攻守時，額外多一顆骰子，僅用一回)"
                 ],
                 [
                     "0-5",
-                    "你沒有穩定降落，並跌在中\n間，此時你聽見一個聲音"
+                    "你沒有穩定降落，並跌在中間，此時你聽見一個聲音"
                 ]
             ],
             "footer": "選錯了?"
         },
         "en": {
             "title": "The Chosen One",
-            "story": "The moment you step into this\nplace, an unseen gravity yanks\nyou upward and drops you\nstraight into the Central Arena.",
+            "story": "The moment you step into this place, an unseen gravity yanks you upward and drops you straight into the Central Arena.",
             "check": "Make a Speed check:",
             "rows": [
                 [
                     "6+",
-                    "You pull off a superhero\nlanding at center stage.\n(Keep this card: the next\ntime you attack or defend\nhere, roll 1 extra die. Single\nuse.)"
+                    "You pull off a superhero landing at center stage.\n(Keep this card: the next time you attack or defend here, roll 1 extra die. Single use.)"
                 ],
                 [
                     "0–5",
-                    "You fail to stick the landing\nand sprawl in the middle—\njust as a voice echoes out."
+                    "You fail to stick the landing and sprawl in the middle—just as a voice echoes out."
                 ]
             ],
             "footer": "Wrong choice?"
@@ -4218,53 +4218,53 @@ const EVENT_CARDS_DATA = {
             "rows": [
                 [
                     "※",
-                    "你可以窺視頂層四張事件卡\n牌，依任一順序放回去，不\n能跟其他人透露未來結果"
+                    "你可以窺視頂層四張事件卡牌，依任一順序放回去，不能跟其他人透露未來結果"
                 ],
                 [
                     "※",
-                    "投擲四顆骰子，並記錄結果\n未來任何投擲機會，都能用\n此結果，但不得超過該投擲\n結果的最大值"
+                    "投擲四顆骰子，並記錄結果。未來任何投擲機會，都能用此結果，但不得超過該投擲結果的最大值"
                 ]
             ],
             "footer": "這就是克里姆王的力量嗎?"
         },
         "en": {
             "title": "Magnetic Sense",
-            "story": "A sudden chill runs down your\nspine.\nFlashes of the future flood your\nvision.",
+            "story": "A sudden chill runs down your spine. Flashes of the future flood your vision.",
             "check": "Choose one of the following effects:",
             "rows": [
                 [
                     "※",
-                    "Peek at the top 4 Event Cards and\nplace them back in any order. You\nmay not reveal what you saw to\nother players."
+                    "Peek at the top 4 Event Cards and place them back in any order. You may not reveal what you saw to other players."
                 ],
                 [
                     "※",
-                    "Roll 4 dice and record the result.\nYou may substitute this result for\nany future roll, provided it does\nnot exceed that roll's maximum\nvalue."
+                    "Roll 4 dice and record the result. You may substitute this result for any future roll, provided it does not exceed that roll's maximum value."
                 ]
             ],
-            "footer": "Is this the power of King\nCrimson?"
+            "footer": "Is this the power of King Crimson?"
         }
     },
     "27": {
         "zh": {
             "title": "過街老鼠",
-            "story": "一竄黑影衝過來迎面撞在你身上\n但卻什麼都沒發生，然而你卻感\n覺渾身不自在",
+            "story": "一竄黑影衝過來迎面撞在你身上，但卻什麼都沒發生，然而你卻感覺渾身不自在。",
             "check": "這張卡將會跟隨你一回合",
             "rows": [
                 [
                     "※",
-                    "當你進入新的房間時，不得\n抽事件卡"
+                    "當你進入新的房間時，不得抽事件卡"
                 ]
             ],
             "footer": "嘻嘻嘻......代罪羔羊"
         },
         "en": {
             "title": "Street Rat",
-            "story": "A dark blur darts straight into\nyou, yet nothing happens.\nStill, an uneasy feeling lingers all\nover you.",
+            "story": "A dark blur darts straight into you, yet nothing happens. Still, an uneasy feeling lingers all over you.",
             "check": "This card stays with you for 1 turn.",
             "rows": [
                 [
                     "※",
-                    "When you enter a new room, do\nnot draw an Event Card."
+                    "When you enter a new room, do not draw an Event Card."
                 ]
             ],
             "footer": "Hehehe... what a scapegoat."
@@ -4273,24 +4273,24 @@ const EVENT_CARDS_DATA = {
     "28": {
         "zh": {
             "title": "空間寶石",
-            "story": "一顆閃耀著藍色光芒的石頭\n在草叢中吸引你的注意力，你想要\n知道那是什麼，於是觸碰了它，然\n後來到新的一塊地",
-            "check": "準備藍石指事物\n以中心板塊為基準，一顆石頭放在\n現在這個板塊上，另外一顆則放在\n完全對角線的板塊上\n\n以後玩家踏上該板塊時，可以選擇\n停留一回合，並傳送過去",
+            "story": "一顆閃耀著藍色光芒的石頭\n在草叢中吸引你的注意力，你想要知道那是什麼，於是觸碰了它，然後來到新的一塊地",
+            "check": "準備藍石指示物，以中心板塊為基準，一顆石頭放在現在這個板塊上，另外一顆則放在完全對角線的板塊上。\n\n以後玩家踏上該板塊時，可以選擇停留一回合，並傳送過去。",
             "rows": [
                 [
                     "※",
-                    "若無板塊則直接放置新的一塊\n(第一位踏上該板塊的玩家觸發事件\n傳送者本人除外)"
+                    "若無板塊則直接放置新的一塊\n(第一位踏上該板塊的玩家觸發事件，傳送者本人除外)"
                 ]
             ],
             "footer": "薩諾斯?"
         },
         "en": {
             "title": "Space Stone",
-            "story": "A stone glowing with blue light\ncatches your eye in the grass.\nCurious, you touch it—and find\nyourself somewhere completely\nnew.",
-            "check": "Prepare 2 Blue Stone tokens.\nUsing the Center Tile as reference,\nplace one token on your current tile and\nthe other on the tile directly opposite\ndiagonally.\n\nFrom now on, any player who steps\nonto either tile may choose to stay for 1\nturn and teleport to the other.",
+            "story": "A stone glowing with blue light catches your eye in the grass. Curious, you touch it—and find yourself somewhere completely new.",
+            "check": "Prepare 2 Blue Stone tokens. Using the Center Tile as reference, place one token on your current tile and the other on the tile directly opposite diagonally.\n\nFrom now on, any player who steps onto either tile may choose to stay for 1 turn and teleport to the other.",
             "rows": [
                 [
                     "※",
-                    "If no tile exists there yet, place a new\ntile immediately. (The first player to\nstep onto that tile triggers its event,\nexcept the teleporter.)"
+                    "If no tile exists there yet, place a new tile immediately. (The first player to step onto that tile triggers its event, except the teleporter.)"
                 ]
             ],
             "footer": "Thanos?"
@@ -4299,24 +4299,24 @@ const EVENT_CARDS_DATA = {
     "29": {
         "zh": {
             "title": "求生本能",
-            "story": "你感知到獵食者在這裡盯上了你\n因此你決定裝死",
+            "story": "你感知到獵食者在這裡盯上了你，因此你決定裝死。",
             "check": "請裝死一回合，躲避掠食者",
             "rows": [
                 [
                     "※",
-                    "若玩家因事件卡並以傳送方式\n站上此板塊，則必須進行\n一顆骰子的血量傷害\n(投擲到 0 扣一點)"
+                    "若玩家因事件卡並以傳送方式站上此板塊，則必須進行一顆骰子的血量傷害\n(投擲到 0 扣一點)"
                 ]
             ],
             "footer": "兵不厭詐，這是戰爭"
         },
         "en": {
             "title": "Survival Instinct",
-            "story": "You sense a predator locking\nonto you here,\nso you decide to play dead.",
-            "check": "Play dead for 1 turn to evade the\npredator.",
+            "story": "You sense a predator locking onto you here, so you decide to play dead.",
+            "check": "Play dead for 1 turn to evade the predator.",
             "rows": [
                 [
                     "※",
-                    "If a player lands on this tile via\nteleportation from an Event Card,\nthey must take 1 die of Health\ndamage\n(if you roll 0, Health -1)."
+                    "If a player lands on this tile via teleportation from an Event Card, they must take 1 die of Health damage (if you roll 0, Health -1)."
                 ]
             ],
             "footer": "All's fair in war."
@@ -4325,7 +4325,7 @@ const EVENT_CARDS_DATA = {
     "30": {
         "zh": {
             "title": "轟隆隆",
-            "story": "眾多蚊蟲朝著你飛奔過來\n定睛一看，居然是環保局的消毒員\n走到這裡，一陣陣白煙逐漸瀰漫開\n來，朝這裡逼近",
+            "story": "眾多蚊蟲朝著你飛奔過來\n定睛一看，居然是環保局的消毒員走到這裡，一陣陣白煙逐漸瀰漫開來，朝這裡逼近",
             "check": "請立刻投擲 4 顆骰子",
             "rows": [
                 [
@@ -4337,12 +4337,12 @@ const EVENT_CARDS_DATA = {
         },
         "en": {
             "title": "Rumble",
-            "story": "Swarms of bugs flee right past\nyou.\nLooking closer, you see a city\npest-control worker approaching\nas billowing clouds of white\nsmoke roll steadily toward you.",
+            "story": "Swarms of bugs flee right past you. Looking closer, you see a city pest-control worker approaching as billowing clouds of white smoke roll steadily toward you.",
             "check": "Immediately roll 4 dice.",
             "rows": [
                 [
                     "※",
-                    "If all dice show 0, that player dies\non the spot."
+                    "If all dice show 0, that player dies on the spot."
                 ]
             ],
             "footer": "Stop staring and run!"
@@ -4357,23 +4357,23 @@ const EVENT_CARDS_DATA = {
             "rows": [
                 [
                     "※",
-                    "若你已經沒有點數可以減去，\n則將此卡放回牌堆中"
+                    "若你已經沒有點數可以減去，則將此卡放回牌堆中"
                 ]
             ],
             "footer": "留言之後\n你用力砸碎鏡子吸引對方注意力"
         },
         "en": {
             "title": "Intact Mirror",
-            "story": "An intact mirror reflects a\ndifferent version of yourself.\nRealizing it is you from another\ntimeline, you decide to lend a\nhand.\nYou write on the glass:",
+            "story": "An intact mirror reflects a different version of yourself. Realizing it is you from another timeline, you decide to lend a hand. You write on the glass:",
             "quote": "\"This is for you.\"",
-            "check": "Choose one of your stats and reduce\nit by 1.",
+            "check": "Choose one of your stats and reduce it by 1.",
             "rows": [
                 [
                     "※",
-                    "If you have no points left to\nreduce, return this card to the\ndeck."
+                    "If you have no points left to reduce, return this card to the deck."
                 ]
             ],
-            "footer": "After leaving the message, you\nsmash the mirror to get their\nattention."
+            "footer": "After leaving the message, you smash the mirror to get their attention."
         }
     },
     "32": {
@@ -4385,29 +4385,29 @@ const EVENT_CARDS_DATA = {
             "rows": [
                 [
                     "※",
-                    "若你已經沒有點數可以加成，\n則將此卡放回牌堆中"
+                    "若你已經沒有點數可以加成，則將此卡放回牌堆中"
                 ]
             ],
             "footer": "提升能力後\n你將鏡子慢慢拼回去以表感謝"
         },
         "en": {
             "title": "Shattered Mirror",
-            "story": "Crack! A mirror catches your\nattention.\nIts fractured glass reflects a\ndifferent version of yourself—you\nfrom another timeline.\nThey leave a message in the\nglass:",
+            "story": "Crack! A mirror catches your attention. Its fractured glass reflects a different version of yourself—you from another timeline. They leave a message in the glass:",
             "quote": "\".uoy rof si sihT\"",
-            "check": "Choose one of your stats and\nincrease it by 1.",
+            "check": "Choose one of your stats and increase it by 1.",
             "rows": [
                 [
                     "※",
-                    "If you have no stats left to\nincrease, return this card to the\ndeck."
+                    "If you have no stats left to increase, return this card to the deck."
                 ]
             ],
-            "footer": "After gaining the boost, you\nslowly piece the mirror back\ntogether in gratitude."
+            "footer": "After gaining the boost, you slowly piece the mirror back together in gratitude."
         }
     },
     "33": {
         "zh": {
             "title": "野孩子",
-            "story": "你看見一個人類男孩一個人在樹下\n用力踩踏右腳，當你慢慢靠近才驚\n覺他正在玩弄昆蟲的性命\n\n此時男孩轉頭看見了你",
+            "story": "你看見一個人類男孩一個人在樹下用力踩踏右腳，當你慢慢靠近才驚覺他正在玩弄昆蟲的性命\n\n此時男孩轉頭看見了你",
             "check": "※ 條件：你必須拜師一次\n(若沒有，則必須扣 1 點血量)\n\n※ 若有：進行速度檢定",
             "rows": [
                 [
@@ -4426,8 +4426,8 @@ const EVENT_CARDS_DATA = {
         },
         "en": {
             "title": "Wild Child",
-            "story": "You see a human boy standing\nalone beneath a tree, stomping his\nright foot hard.\nDrawing closer, you realize in horror\nhe is tormenting insects for fun.\n\nJust then, the boy turns and spots\nyou.",
-            "check": "※ Requirement: You must have trained\nunder a Master at least once\n(otherwise, Health -1).\n\n※ If met, make a Speed check:",
+            "story": "You see a human boy standing alone beneath a tree, stomping his right foot hard. Drawing closer, you realize in horror he is tormenting insects for fun.\n\nJust then, the boy turns and spots you.",
+            "check": "※ Requirement: You must have trained under a Master at least once (otherwise, Health -1).\n\n※ If met, make a Speed check:",
             "rows": [
                 [
                     "3+",
@@ -4435,11 +4435,11 @@ const EVENT_CARDS_DATA = {
                 ],
                 [
                     "1–2",
-                    "You trip and injure your legs.\nTake 1 die of Speed damage\n(roll 0: Speed -1)."
+                    "You trip and injure your legs.\nTake 1 die of Speed damage (roll 0: Speed -1)."
                 ],
                 [
                     "0",
-                    "You fail to escape. Take 1 die\nof Health damage (roll 0:\nHealth -1)."
+                    "You fail to escape. Take 1 die of Health damage (roll 0:\nHealth -1)."
                 ]
             ]
         }
@@ -4447,7 +4447,7 @@ const EVENT_CARDS_DATA = {
     "34": {
         "zh": {
             "title": "不祥之卵",
-            "story": "一顆畸形怪卵無聲的出現在你眼前\n它滲出腥紅幽光，使你背脊竄起寒\n意，因為你非常清楚\n\n這絕不是世間的產物......",
+            "story": "一顆畸形怪卵無聲的出現在你眼前，它滲出腥紅幽光，使你背脊竄起寒意，因為你非常清楚\n\n這絕不是世間的產物......",
             "check": "※ 條件：你必須拜師一次才能動\n(否則直接丟棄此卡)\n\n※ 若有：進行力量檢定",
             "rows": [
                 [
@@ -4456,23 +4456,23 @@ const EVENT_CARDS_DATA = {
                 ],
                 [
                     "0-4",
-                    "你無法破壞，為了世間安全\n你通知師傅前來處理\n(原地停留兩回合)"
+                    "你無法破壞，為了世間安全你通知師傅前來處理\n(原地停留兩回合)"
                 ]
             ],
             "footer": "太危險......實在太危險了......"
         },
         "en": {
             "title": "Ominous Egg",
-            "story": "A grotesque, misshapen egg silently\nappears before you.\nIt seeps a crimson glow that sends\nchills down your spine—you know\nfor certain:\n\nThis thing does not belong in this\nworld...",
-            "check": "※ Requirement: You must have trained\nunder a Master at least once to act\n(otherwise, discard this card).\n\n※ If met, make a Strength check:",
+            "story": "A grotesque, misshapen egg silently appears before you. It seeps a crimson glow that sends chills down your spine—you know for certain:\n\nThis thing does not belong in this world...",
+            "check": "※ Requirement: You must have trained under a Master at least once to act (otherwise, discard this card).\n\n※ If met, make a Strength check:",
             "rows": [
                 [
                     "5+",
-                    "You destroy it with your\nmartial arts.\n+2 to any stat of your choice"
+                    "You destroy it with your martial arts.\n+2 to any stat of your choice"
                 ],
                 [
                     "0–4",
-                    "You cannot destroy it. You\nsummon your Master to\nhandle it (remain in place for 2\nturns)."
+                    "You cannot destroy it. You summon your Master to handle it (remain in place for 2 turns)."
                 ]
             ],
             "footer": "Too dangerous... far too dangerous..."
@@ -4482,7 +4482,7 @@ const EVENT_CARDS_DATA = {
         "zh": {
             "title": "蟻王",
             "story": "強大且窒息的威壓無聲的輾過你\n寒芒的銀甲蟲王發現你並緩緩逼近\n你全身不由自主地戰慄起來\n是敬畏? 是恐懼? 抑或是純粹屈服?",
-            "check": "※ 條件：你必須拜師兩次才能動\n(否則會昏厥，只能用兩顆骰子檢定\n骰出 2+：-1 精神，骰出 0-1：-2 精神)\n\n※ 若有：進行精神檢定",
+            "check": "※ 條件：你必須拜師兩次才能動\n(否則會昏厥，只能用兩顆骰子檢定，骰出 2+：-1 精神，骰出 0-1：-2 精神)\n\n※ 若有：進行精神檢定",
             "rows": [
                 [
                     "4+",
@@ -4490,11 +4490,11 @@ const EVENT_CARDS_DATA = {
                 ],
                 [
                     "1-3",
-                    "王站到面前時，你忍不住跪下\n他笑了，精神 +1 點"
+                    "王站到面前時，你忍不住跪下，他笑了\n精神 +1 點"
                 ],
                 [
                     "0",
-                    "王還沒走上前，你就嚇出尿來\n對方見狀，便默默離去"
+                    "王還沒走上前，你就嚇出尿來，對方見狀，便默默離去"
                 ]
             ],
             "footer": "╔══✦══╗\n跪拜吧\n╚══✦══╝",
@@ -4502,20 +4502,20 @@ const EVENT_CARDS_DATA = {
         },
         "en": {
             "title": "Ant King",
-            "story": "A suffocating wave of pressure\nsilently crushes down on you.\nThe gleaming silver-armored Insect\nKing spots you and slowly\napproaches.\nIs it awe, terror, or sheer\nsubmission?",
-            "check": "※ Requirement: Train under a Master\ntwice to act (otherwise, faint and roll\n2 dice: 2+ = Spirit -1; 0–1 = Spirit\n-2).\n\n※ If met, make a Spirit check:",
+            "story": "A suffocating wave of pressure silently crushes down on you. The gleaming silver-armored Insect King spots you and slowly approaches. Is it awe, terror, or sheer submission?",
+            "check": "※ Requirement: Train under a Master twice to act (otherwise, faint and roll 2 dice: 2+ = Spirit -1; 0–1 = Spirit -2).\n\n※ If met, make a Spirit check:",
             "rows": [
                 [
                     "4+",
-                    "You face him head-on. The\nKing rewards your courage:\n+1 to any two stats."
+                    "You face him head-on. The King rewards your courage:\n+1 to any two stats."
                 ],
                 [
                     "1–3",
-                    "You drop to your knees. He\nlaughs.\nSpirit +1"
+                    "You drop to your knees. He laughs.\nSpirit +1"
                 ],
                 [
                     "0",
-                    "You wet yourself in terror. He\nsilently walks away."
+                    "You wet yourself in terror. He silently walks away."
                 ]
             ],
             "footer": "\"Kneel.\"",
@@ -4538,30 +4538,30 @@ const EVENT_CARDS_DATA = {
                     "你怕到無法行動，停滯一回"
                 ]
             ],
-            "footer": "夜空中，銀白色的螞蟻現身天際\n化作一抹銀光掠過長夜\n黎明隨牠而至重獲光明"
+            "footer": "夜空中，銀白色的螞蟻現身天際化作一抹銀光掠過長夜黎明隨牠而至重獲光明"
         },
         "en": {
             "title": "Sudden Night",
-            "subtitle": "If \"Ominous Egg\" has been\nresolved, discard this card.",
-            "story": "The bright day plunges\ninstantaneously into endless night.\nThat \"thing\" has finally been born.\nThe full moon is no moon—\nsomething is staring down at us.",
-            "check": "※ Every player loses 2 Health and must\nmake a Spirit check:",
+            "subtitle": "If \"Ominous Egg\" has been resolved, discard this card.",
+            "story": "The bright day plunges instantaneously into endless night. That \"thing\" has finally been born. The full moon is no moon—something is staring down at us.",
+            "check": "※ Every player loses 2 Health and must make a Spirit check:",
             "rows": [
                 [
                     "4+",
-                    "You shrug off its oppressive\naura.\nSpirit +1"
+                    "You shrug off its oppressive aura.\nSpirit +1"
                 ],
                 [
                     "0–3",
-                    "Paralyzed with fear, you skip\n1 turn."
+                    "Paralyzed with fear, you skip 1 turn."
                 ]
             ],
-            "footer": "High above, a silver-white ant\nstreaks across the darkness as a\nflash of silver light. Dawn returns in\nits wake."
+            "footer": "High above, a silver-white ant streaks across the darkness as a flash of silver light. Dawn returns in its wake."
         }
     },
     "37": {
         "zh": {
             "title": "元素史萊姆",
-            "story": "一隻史萊姆作勢要對你發動攻擊\n它身上有紅、藍、綠、紫，四色循環",
+            "story": "一隻史萊姆作勢要對你發動攻擊，它身上有紅、藍、綠、紫，四色循環。",
             "check": "請進行力量檢定",
             "rows": [
                 [
@@ -4590,31 +4590,31 @@ const EVENT_CARDS_DATA = {
         },
         "en": {
             "title": "Elemental Slime",
-            "story": "A slime prepares to strike, its body\ncycling through four colors: red,\nblue, green, and purple.",
+            "story": "A slime prepares to strike, its body cycling through four colors: red, blue, green, and purple.",
             "check": "Make a Strength check:",
             "rows": [
                 [
                     "4+",
-                    "You drive it off and enjoy a\nhearty meal.\nHealth +1"
+                    "You drive it off and enjoy a hearty meal.\nHealth +1"
                 ],
                 [
                     "3",
-                    "Red Form: Take 1 die of\nHealth damage."
+                    "Red Form: Take 1 die of Health damage."
                 ],
                 [
                     "2",
-                    "Blue Form: Take 1 die of\nPhysical damage."
+                    "Blue Form: Take 1 die of Physical damage."
                 ],
                 [
                     "1",
-                    "Green Form: Take 1 die of\nSpeed damage."
+                    "Green Form: Take 1 die of Speed damage."
                 ],
                 [
                     "0",
-                    "Purple Form: Take 1 die of\nSpirit damage."
+                    "Purple Form: Take 1 die of Spirit damage."
                 ]
             ],
-            "footer": "(If you roll 0, lose 1 point in that\nstat.)",
+            "footer": "(If you roll 0, lose 1 point in that stat.)",
             "footerCentered": true
         }
     },
@@ -4641,29 +4641,29 @@ const EVENT_CARDS_DATA = {
         },
         "en": {
             "title": "The Voice",
-            "story": "A voice suddenly cries out from\nbeneath your feet:\n\"I'm down here!\"\n\"Help! I'm suffocating!\"",
+            "story": "A voice suddenly cries out from beneath your feet:\n\"I'm down here!\"\n\"Help! I'm suffocating!\"",
             "check": "Make a Strength check:",
             "rows": [
                 [
                     "4+",
-                    "You rescue a ladybug, and\nit gifts you a piece of fruit.\nHealth +1"
+                    "You rescue a ladybug, and it gifts you a piece of fruit.\nHealth +1"
                 ],
                 [
                     "2–3",
-                    "Only a dead ladybug lies\nbefore you.\nTake 1 die of Spirit damage\n(must roll 2, otherwise Spirit\n-1)"
+                    "Only a dead ladybug lies before you.\nTake 1 die of Spirit damage (must roll 2, otherwise Spirit -1)"
                 ],
                 [
                     "0–1",
-                    "Nothing is there... and you\nsnag on a wire.\nSpirit -1, Health -1"
+                    "Nothing is there... and you snag on a wire.\nSpirit -1, Health -1"
                 ]
             ],
-            "footer": "You wouldn't leave someone to\ndie, would you?"
+            "footer": "You wouldn't leave someone to die, would you?"
         }
     },
     "39": {
         "zh": {
             "title": "親愛的孩子",
-            "story": "在這片區域有一股難以言喻的味道\n以及眾多孩子的嬉笑聲\n然而你卻什麼都沒看到\n直到你瞧見一隻貓的屍體以及成千\n上百隻蛆在上面蠕動你才明白\n\n「「「你好!」」」寶寶們喊到",
+            "story": "在這片區域有一股難以言喻的味道，以及眾多孩子的嬉笑聲，然而你卻什麼都沒看到，直到你瞧見一隻貓的屍體以及成千上百隻蛆在上面蠕動你才明白\n\n「「「你好!」」」寶寶們喊到",
             "check": "請進行精神檢定",
             "rows": [
                 [
@@ -4679,19 +4679,19 @@ const EVENT_CARDS_DATA = {
         },
         "en": {
             "title": "Dear Children",
-            "story": "An indescribable stench fills the\narea, accompanied by the giggles\nof countless children—yet you\nsee no one.\nNot until you spot a cat's carcass\nwrithing with hundreds of\nmaggots do you understand.\n\n\"\"\"Hello!\"\"\" the little ones cheer.",
+            "story": "An indescribable stench fills the area, accompanied by the giggles of countless children—yet you see no one. Not until you spot a cat's carcass writhing with hundreds of maggots do you understand.\n\n\"\"\"Hello!\"\"\" the little ones cheer.",
             "check": "Make a Spirit check:",
             "rows": [
                 [
                     "4+",
-                    "You hit it off with the kids\nand share the feast.\nHealth +1"
+                    "You hit it off with the kids and share the feast.\nHealth +1"
                 ],
                 [
                     "0–3",
-                    "The children gleefully\npounce on you.\nSpirit -2"
+                    "The children gleefully pounce on you.\nSpirit -2"
                 ]
             ],
-            "footer": "So many kids are hard to look\nafter~"
+            "footer": "So many kids are hard to look after~"
         }
     },
     "40": {
@@ -4717,20 +4717,20 @@ const EVENT_CARDS_DATA = {
         },
         "en": {
             "title": "Shotgun Wedding",
-            "story": "A female praying mantis suddenly\ngrabs hold of you.\n\"Darling~ You finally came back!\"\n\nPinning you tight, she rambles: \"You\nran off before the ceremony ended!\nDon't worry—I'll eat you right\nnow~~~~~~~~\"",
+            "story": "A female praying mantis suddenly grabs hold of you.\n\"Darling~ You finally came back!\"\n\nPinning you tight, she rambles: \"You ran off before the ceremony ended! Don't worry—I'll eat you right now~~~~~~~~\"",
             "check": "Immediately make a Strength check:",
             "rows": [
                 [
                     "4+",
-                    "You break free and knock her\nout.\nSpeed +1"
+                    "You break free and knock her out.\nSpeed +1"
                 ],
                 [
                     "2–3",
-                    "You yank your leg loose and\nflee.\nSpeed -1"
+                    "You yank your leg loose and flee.\nSpeed -1"
                 ],
                 [
                     "0–1",
-                    "Severely fractured, you\nscream \"I'm not a mantis!\" to\nbreak away.\nSpeed -1, Health -1"
+                    "Severely fractured, you scream \"I'm not a mantis!\" to break away.\nSpeed -1, Health -1"
                 ]
             ],
             "footer": "Crazy woman..."
@@ -4748,14 +4748,14 @@ const EVENT_CARDS_DATA = {
                 ],
                 [
                     "0-3",
-                    "無法逃脫持續停滯一回\n(停三回合後仍失敗自動逃脫\n速度 -1 點)"
+                    "無法逃脫持續停滯一回\n(停三回合後仍失敗自動逃脫，速度 -1 點)"
                 ]
             ],
             "footer": "沒想到自己也有今天......"
         },
         "en": {
             "title": "Dream Home",
-            "story": "You step inside a lovely house.\nThe temperature is cozy,\ncomfortable, and inviting for a\nnap.\n\nWait... why are there corpses\neverywhere?\nUh-oh... You're stuck!",
+            "story": "You step inside a lovely house. The temperature is cozy, comfortable, and inviting for a nap.\n\nWait... why are there corpses everywhere? Uh-oh... You're stuck!",
             "check": "Immediately make a Strength check:",
             "rows": [
                 [
@@ -4764,10 +4764,10 @@ const EVENT_CARDS_DATA = {
                 ],
                 [
                     "0–3",
-                    "Unable to escape, you skip\n1 turn.\n(If you still fail after 3 turns,\nautomatically escape with\nSpeed -1.)"
+                    "Unable to escape, you skip 1 turn.\n(If you still fail after 3 turns, automatically escape with Speed -1.)"
                 ]
             ],
-            "footer": "Never thought this would happen\nto me..."
+            "footer": "Never thought this would happen to me..."
         }
     },
     "42": {
@@ -4797,12 +4797,12 @@ const EVENT_CARDS_DATA = {
         },
         "en": {
             "title": "Citrus Essence",
-            "story": "The smell here is absolutely\nawful!\nIt reeks of death—some animal\nmust have died here.",
+            "story": "The smell here is absolutely awful! It reeks of death—some animal must have died here.",
             "check": "Make a Spirit check:",
             "rows": [
                 [
                     "3+",
-                    "Huh? Is that just fragrance\noil?\nSpirit +1"
+                    "Huh? Is that just fragrance oil?\nSpirit +1"
                 ],
                 [
                     "2",
@@ -4823,7 +4823,7 @@ const EVENT_CARDS_DATA = {
     "43": {
         "zh": {
             "title": "生物本能",
-            "story": "你眼前出現一隻跟你同種的異性昆\n蟲，身體提醒你對方的一舉一動都\n是如此的有魅力\n\n但是你是人類啊!?",
+            "story": "你眼前出現一隻跟你同種的異性昆蟲，身體提醒你對方的一舉一動都是如此的有魅力\n\n但是你是人類啊!?",
             "check": "請進行精神檢定",
             "rows": [
                 [
@@ -4843,20 +4843,20 @@ const EVENT_CARDS_DATA = {
         },
         "en": {
             "title": "Biological Instinct",
-            "story": "An insect of the opposite sex and\nyour exact species appears\nbefore you.\nYour body insists every single\nmove they make is irresistibly\ncharming.\n\nWait—aren't you human?!",
+            "story": "An insect of the opposite sex and your exact species appears before you. Your body insists every single move they make is irresistibly charming.\n\nWait—aren't you human?!",
             "check": "Make a Spirit check:",
             "rows": [
                 [
                     "4+",
-                    "You resist the temptation.\n+1 to any stat of your\nchoice"
+                    "You resist the temptation.\n+1 to any stat of your choice"
                 ],
                 [
                     "3",
-                    "You hold back the urge and\nhurry away."
+                    "You hold back the urge and hurry away."
                 ],
                 [
                     "0–2",
-                    "You have a wonderful\nexperience.\nStrength -2"
+                    "You have a wonderful experience.\nStrength -2"
                 ]
             ],
             "footer": "Great taste there, buddy~"
@@ -4865,7 +4865,7 @@ const EVENT_CARDS_DATA = {
     "44": {
         "zh": {
             "title": "麵包屑!",
-            "story": "周圍突然出現一堆麵包屑，所有昆\n蟲蜂擁而至跟你搶食!\n\n這可不能輸",
+            "story": "周圍突然出現一堆麵包屑，所有昆蟲蜂擁而至跟你搶食!\n\n這可不能輸",
             "check": "請立刻進行速度檢定",
             "rows": [
                 [
@@ -4881,25 +4881,25 @@ const EVENT_CARDS_DATA = {
         },
         "en": {
             "title": "Breadcrumbs!",
-            "story": "A pile of breadcrumbs suddenly\nappears around you, and insects\nswarm in from every direction to\nfight over them!\n\nYou can't afford to lose this.",
+            "story": "A pile of breadcrumbs suddenly appears around you, and insects swarm in from every direction to fight over them!\n\nYou can't afford to lose this.",
             "check": "Immediately make a Speed check:",
             "rows": [
                 [
                     "4+",
-                    "You grab the most crumbs\nand feast to your heart's\ncontent.\nHealth +1"
+                    "You grab the most crumbs and feast to your heart's content.\nHealth +1"
                 ],
                 [
                     "0–3",
-                    "You get nothing and are\nbattered by the other bugs.\nSpeed -1"
+                    "You get nothing and are battered by the other bugs.\nSpeed -1"
                 ]
             ],
-            "footer": "What maniac is out here feeding\nbugs..."
+            "footer": "What maniac is out here feeding bugs..."
         }
     },
     "45": {
         "zh": {
             "title": "莫拉克",
-            "story": "一陣強風把你吹到牆角，迎面而來\n的是碎土及樹葉，這股颶風不會停\n止，而你也無法抵抗它",
+            "story": "一陣強風把你吹到牆角，迎面而來的是碎土及樹葉，這股颶風不會停止，而你也無法抵抗它",
             "check": "請進行力量檢定",
             "rows": [
                 [
@@ -4919,29 +4919,29 @@ const EVENT_CARDS_DATA = {
         },
         "en": {
             "title": "Morakot",
-            "story": "A fierce gale slams you against a\ncorner, pelting you with dirt and\nleaves.\nThis hurricane won't stop, and\nyou can't fight it head-on.",
+            "story": "A fierce gale slams you against a corner, pelting you with dirt and leaves. This hurricane won't stop, and you can't fight it head-on.",
             "check": "Make a Strength check:",
             "rows": [
                 [
                     "4+",
-                    "You find a sturdy leaf to\nshield yourself.\nStrength +1"
+                    "You find a sturdy leaf to shield yourself.\nStrength +1"
                 ],
                 [
                     "3",
-                    "You're pinned down, but\nyou can barely breathe."
+                    "You're pinned down, but you can barely breathe."
                 ],
                 [
                     "0–2",
-                    "The dirt and sand crush the\nstrength right out of you.\nStrength -2"
+                    "The dirt and sand crush the strength right out of you.\nStrength -2"
                 ]
             ],
-            "footer": "This wind must be at least Force\n14!"
+            "footer": "This wind must be at least Force 14!"
         }
     },
     "46": {
         "zh": {
             "title": "獻愛",
-            "story": "在這個空間的正中央\n你看見兩隻全身都是黃金的昆蟲雕\n像緊緊相擁，你不知道他們保持這\n個姿勢多久了，想必這就是他們想\n要的吧......\n\n你能決定是否去觸碰",
+            "story": "在這個空間的正中央\n你看見兩隻全身都是黃金的昆蟲雕像緊緊相擁，你不知道他們保持這個姿勢多久了，想必這就是他們想要的吧......\n\n你能決定是否去觸碰",
             "check": "可以自行選擇任一項進行檢定",
             "rows": [
                 [
@@ -4950,23 +4950,23 @@ const EVENT_CARDS_DATA = {
                 ],
                 [
                     "0-4",
-                    "觸碰的瞬間，黃金開始向你的\n身體蔓延，並逐漸將你化作雕\n像的一部份，你險些割肉躲過\n一劫\n(該項目 -3 點)"
+                    "觸碰的瞬間，黃金開始向你的身體蔓延，並逐漸將你化作雕像的一部份，你險些割肉躲過一劫\n(該項目 -3 點)"
                 ]
             ],
             "footer": "你有多愛你自己?"
         },
         "en": {
             "title": "Offering of Love",
-            "story": "At the center of this space, two solid\ngold insect statues are locked in a\ntight embrace.\nYou don't know how long they've\nheld that pose—surely, this is what\nthey wished for...\n\nYou may choose whether to touch\nthem.",
+            "story": "At the center of this space, two solid gold insect statues are locked in a tight embrace. You don't know how long they've held that pose—surely, this is what they wished for...\n\nYou may choose whether to touch them.",
             "check": "Choose any stat to make a check:",
             "rows": [
                 [
                     "5+",
-                    "You earn their approval, and\npower surges through you.\nRaise that stat to its maximum\nvalue."
+                    "You earn their approval, and power surges through you.\nRaise that stat to its maximum value."
                 ],
                 [
                     "0–4",
-                    "Gold creeps across your\nbody, turning you into part of\nthe statue. You barely escape\nby slicing off a piece of your\nflesh.\n(-3 to that stat)"
+                    "Gold creeps across your body, turning you into part of the statue. You barely escape by slicing off a piece of your flesh.\n(-3 to that stat)"
                 ]
             ],
             "footer": "How much do you love yourself?"
@@ -4975,22 +4975,22 @@ const EVENT_CARDS_DATA = {
     "47": {
         "zh": {
             "title": "夢幻的第五人",
-            "story": "你碰上了一隻蒼蠅\n對方也盯了你好一會兒後率先開口\n\n「要去騎士大會?」\n\n你點了點頭\n\n「太好了! 那我們是同屆了!」\n\n「別緊張，雖然我也是預選者但我\n沒有要去參賽，我喜歡現在這樣」\n\n『為什麼?』你忍不住問\n\n「無知便是福! 拿著! 這個送你」",
+            "story": "你碰上了一隻蒼蠅\n對方也盯了你好一會兒後率先開口\n\n「要去騎士大會?」\n\n你點了點頭\n\n「太好了! 那我們是同屆了!」\n\n「別緊張，雖然我也是預選者但我沒有要去參賽，我喜歡現在這樣」\n\n『為什麼?』你忍不住問\n\n「無知便是福! 拿著! 這個送你」",
             "check": "獲得莓果 +1 任一數值",
             "footer": "說完，蒼蠅隨即朝天空飛去"
         },
         "en": {
             "title": "The Phantom Fifth",
-            "story": "You run into a fly. After staring at\nyou for a good while, it speaks first:\n\"Heading to the Knight's\nTournament?\"\n\nYou nod.\n\n\"Awesome! Same cohort! Don't\nstress—I qualified too, but I'm not\ncompeting. I like things as they are.\"\n\n\"Why?\" you can't help asking.\n\n\"Ignorance is bliss! Here, take this!\"",
-            "check": "Gain a Berry: +1 to any stat of your\nchoice.",
-            "footer": "With that, the fly takes off into the\nsky."
+            "story": "You run into a fly. After staring at you for a good while, it speaks first:\n\"Heading to the Knight's Tournament?\"\n\nYou nod.\n\n\"Awesome! Same cohort! Don't stress—I qualified too, but I'm not competing. I like things as they are.\"\n\n\"Why?\" you can't help asking.\n\n\"Ignorance is bliss! Here, take this!\"",
+            "check": "Gain a Berry: +1 to any stat of your choice.",
+            "footer": "With that, the fly takes off into the sky."
         }
     },
     "48": {
         "zh": {
             "title": "超音波",
-            "story": "突如其來的強烈聲波灌入你腦門\n你本能地知道，這是天敵靠近的\n訊號，必須跑!",
-            "check": "請在 龍捲風、腐土田地\n廢棄屋宅、木屋以及位\n於 城市 區的玩家進行檢定\n\n請進行精神檢定",
+            "story": "突如其來的強烈聲波灌入你腦門，你本能地知道，這是天敵靠近的訊號，必須跑!",
+            "check": "請在 龍捲風、腐土田地、廢棄屋宅、木屋以及位於 城市 區的玩家進行檢定\n\n請進行精神檢定",
             "rows": [
                 [
                     "4+",
@@ -4998,14 +4998,14 @@ const EVENT_CARDS_DATA = {
                 ],
                 [
                     "0-3",
-                    "你嚇得不惜弄傷自己\n也要衝回家\n速度 -2 點\n(※將角色移動回重生點)"
+                    "你嚇得不惜弄傷自己也要衝回家\n速度 -2 點\n(※將角色移動回重生點)"
                 ]
             ]
         },
         "en": {
             "title": "Ultrasonic Wave",
-            "story": "A piercing wave of sound blasts\nstraight into your skull.\nInstinct tells you a predator is\nclosing in—you have to run!",
-            "check": "Players in Tornado, Rotten Soil Field,\nAbandoned House, Wooden Cabin,\nor anywhere in the City Zone must\nmake a Spirit check:",
+            "story": "A piercing wave of sound blasts straight into your skull. Instinct tells you a predator is closing in—you have to run!",
+            "check": "Players in Tornado, Rotten Soil Field, Abandoned House, Wooden Cabin, or anywhere in the City Zone must make a Spirit check:",
             "rows": [
                 [
                     "4+",
@@ -5013,7 +5013,7 @@ const EVENT_CARDS_DATA = {
                 ],
                 [
                     "0–3",
-                    "Terrified, you bolt home\nregardless of hurting\nyourself.\nSpeed -2\n(※ Move back to the\nRespawn Point)"
+                    "Terrified, you bolt home regardless of hurting yourself.\nSpeed -2 (※ Move back to the Respawn Point)"
                 ]
             ]
         }
@@ -5021,8 +5021,8 @@ const EVENT_CARDS_DATA = {
     "49": {
         "zh": {
             "title": "女妖之嚎",
-            "story": "你看見一張人臉在樹上游移\n靠近時，牠馬上化成鬼面天蛾\n並且發出刺耳的尖叫聲，這個聲音\n分貝之大，傳遍整個黑暗森林",
-            "check": "請在 黑曜洞穴、夢幻湖\n大榕樹、枯木林以及位\n於 森林 區的玩家進行檢定\n\n請進行精神檢定",
+            "story": "你看見一張人臉在樹上游移\n靠近時，牠馬上化成鬼面天蛾\n並且發出刺耳的尖叫聲，這個聲音分貝之大，傳遍整個黑暗森林",
+            "check": "請在 黑曜洞穴、夢幻湖、大榕樹、枯木林以及位於 森林 區的玩家進行檢定\n\n請進行精神檢定",
             "rows": [
                 [
                     "5+",
@@ -5037,16 +5037,16 @@ const EVENT_CARDS_DATA = {
                     "你當場嚇得朝著龍捲風奔去\n擲一顆骰子的精神傷害"
                 ]
             ],
-            "note": "（擲到 0 該項 -1 點，下一回合進入\n龍捲風板塊的檢定）"
+            "note": "（擲到 0 該項 -1 點，下一回合進入龍捲風板塊的檢定）"
         },
         "en": {
             "title": "Banshee's Wail",
-            "story": "You spot a human face drifting\nalong a tree.\nAs you get closer, it transforms into\na death's-head hawkmoth and\nunleashes a piercing shriek across\nthe Dark Forest.",
-            "check": "Players in Obsidian Cave, Dream Lake,\nGreat Banyan Tree, Deadwood Grove,\nor the Forest Zone must make a Spirit\ncheck:",
+            "story": "You spot a human face drifting along a tree. As you get closer, it transforms into a death's-head hawkmoth and unleashes a piercing shriek across the Dark Forest.",
+            "check": "Players in Obsidian Cave, Dream Lake, Great Banyan Tree, Deadwood Grove, or the Forest Zone must make a Spirit check:",
             "rows": [
                 [
                     "5+",
-                    "You convince yourself it's just\na moth."
+                    "You convince yourself it's just a moth."
                 ],
                 [
                     "3–4",
@@ -5054,7 +5054,7 @@ const EVENT_CARDS_DATA = {
                 ],
                 [
                     "0–2",
-                    "You flee blindly toward the\nTornado.\nTake 1 die of Spirit damage.\n(Roll 0: -1 to that stat; next\nturn, resolve the Tornado tile\ncheck.)"
+                    "You flee blindly toward the Tornado.\nTake 1 die of Spirit damage.\n(Roll 0: -1 to that stat; next turn, resolve the Tornado tile check.)"
                 ]
             ]
         }
@@ -5062,8 +5062,8 @@ const EVENT_CARDS_DATA = {
     "50": {
         "zh": {
             "title": "尼克西的旋音",
-            "story": "一段優美的琴聲響起\n湍急的河面驟然變得死寂般平靜\n水草開始違背水流方向\n朝你的腳踝聚集",
-            "check": "請在 蘆葦湖畔、乾涸河床\n竹林幹道、落葉山丘以及位\n於 河流 區的玩家進行檢定\n\n請進行精神檢定",
+            "story": "一段優美的琴聲響起，湍急的河面驟然變得死寂般平靜，水草開始違背水流方向朝你的腳踝聚集。",
+            "check": "請在 蘆葦湖畔、乾涸河床、竹林幹道、落葉山丘以及位於 河流 區的玩家進行檢定\n\n請進行精神檢定",
             "rows": [
                 [
                     "5+",
@@ -5078,24 +5078,24 @@ const EVENT_CARDS_DATA = {
                     "水草將你拖入河內\n你在中央擂台醒來"
                 ]
             ],
-            "note": "擲一顆骰子檢定血量與速度傷害\n（分別擲一次 結果 0 該項 -1 點）"
+            "note": "擲一顆骰子檢定血量與速度傷害（分別擲一次 結果 0 該項 -1 點）"
         },
         "en": {
             "title": "Nixie's Melody",
-            "story": "A hauntingly beautiful harp melody\nrings out.\nThe rushing river turns dead still as\nwaterweeds stretch against the\ncurrent, coiling toward your ankles.",
-            "check": "Players in Reed Lakeside, Dry\nRiverbed, Bamboo Trail, Fallen Leaf\nHill, or the River Zone must make a\nSpirit check:",
+            "story": "A hauntingly beautiful harp melody rings out. The rushing river turns dead still as waterweeds stretch against the current, coiling toward your ankles.",
+            "check": "Players in Reed Lakeside, Dry Riverbed, Bamboo Trail, Fallen Leaf Hill, or the River Zone must make a Spirit check:",
             "rows": [
                 [
                     "5+",
-                    "You cover your ears to\nescape harm."
+                    "You cover your ears to escape harm."
                 ],
                 [
                     "3–4",
-                    "The music leaves you dazed\nas weeds tangle your legs.\nTake 1 die of Speed damage."
+                    "The music leaves you dazed as weeds tangle your legs.\nTake 1 die of Speed damage."
                 ],
                 [
                     "0–2",
-                    "Weeds drag you underwater;\nyou wake in the Central\nArena.\nRoll 1 die each for Health &\nSpeed damage (roll\nseparately; 0 = -1)."
+                    "Weeds drag you underwater; you wake in the Central Arena.\nRoll 1 die each for Health & Speed damage (roll separately; 0 = -1)."
                 ]
             ]
         }
@@ -5106,85 +5106,85 @@ const APPRENTICESHIP_CARDS_DATA = {
     "1": {
         "zh": {
             "title": "快螳螂",
-            "story": "一個小小的身影鑽進你腳下\n並順勢給你一個過肩摔\n\n『唉喲!』你哀號到\n\n「咦? 抱歉抱歉」對方開口\n「因為你的氣場獨特，我順勢就...」\n\n『你是誰?』你問到\n\n對方回答\n「我乃蓋世五俠之一，看在你潛力\n的份上作為道歉，來龍捲風找我」\n\n對方瞬間消失",
+            "story": "一個小小的身影鑽進你腳下\n並順勢給你一個過肩摔\n\n『唉喲!』你哀號到\n\n「咦? 抱歉抱歉」對方開口\n「因為你的氣場獨特，我順勢就...」\n\n『你是誰?』你問到\n\n對方回答\n「我乃蓋世五俠之一，看在你潛力的份上作為道歉，來龍捲風找我」\n\n對方瞬間消失",
             "footer": "※ 拜師：保留這張牌\n找到 龍捲風 板塊並停留一回合\n（不知為何，你不會被吹走）"
         },
         "en": {
             "title": "Swift Mantis",
-            "story": "A tiny figure darts under your feet\nand flips you right over its shoulder.\n\n\"Ow!\" you yelp.\n\n\"Oops, my bad!\" it says. \"Your aura\nfelt so unique, I just reacted...\"\n\n\"Who are you?\" you ask.\n\n\"One of the Furious Five. Since\nyou've got potential, consider this my\napology—come find me at Tornado.\"\n\nIn a flash, it's gone.",
-            "footer": "※ Apprenticeship: Keep this card.\nFind the Tornado tile and stay for 1\nround.\n(Somehow, you won't get blown away.)"
+            "story": "A tiny figure darts under your feet and flips you right over its shoulder.\n\n\"Ow!\" you yelp.\n\n\"Oops, my bad!\" it says. \"Your aura felt so unique, I just reacted...\"\n\n\"Who are you?\" you ask.\n\n\"One of the Furious Five. Since you've got potential, consider this my apology—come find me at Tornado.\"\n\nIn a flash, it's gone.",
+            "footer": "※ Apprenticeship: Keep this card.\nFind the Tornado tile and stay for 1 round.\n(Somehow, you won't get blown away.)"
         }
     },
     "2": {
         "zh": {
             "title": "浪客獨蜂",
-            "story": "嗡! 的一聲\n感覺有一沉重的巨物壓在你身上\n此時一個低沉的聲音說道\n\n「為何要朝我放出殺氣?」\n\n你連忙開口解釋\n『抱歉! 我不知道! 我不是有意的!』\n\n「嗯......」對方想了想後把你拉起來\n\n「或許我總算找到我的繼承者了，\n但要與不要都在你一念之間，決\n定了就來枯木之林找我」\n\n對方瞬間飛走",
+            "story": "嗡! 的一聲\n感覺有一沉重的巨物壓在你身上此時一個低沉的聲音說道\n\n「為何要朝我放出殺氣?」\n\n你連忙開口解釋\n『抱歉! 我不知道! 我不是有意的!』\n\n「嗯......」對方想了想後把你拉起來\n\n「或許我總算找到我的繼承者了，但要與不要都在你一念之間，決定了就來枯木之林找我」\n\n對方瞬間飛走",
             "footer": "※ 拜師：保留這張牌\n找到 枯木林 板塊並停留一回合"
         },
         "en": {
-            "title": "Wandering Solitary\nWasp",
-            "story": "Buzz! Something massive pins you\ndown, and a deep voice asks, \"Why\nwere you giving off killing intent at\nme?\"\n\n\"Sorry! I didn't know! I didn't mean\nto!\" you blurt out.\n\n\"Hmm...\" It thinks for a moment and\npulls you up. \"Maybe I've finally\nfound my successor. It's your call—if\nyou're in, come find me at\nDeadwood Forest.\"\n\nIt shoots off into the air.",
-            "footer": "※ Apprenticeship: Keep this card.\nFind the Deadwood Forest tile and\nstay for 1 round."
+            "title": "Wandering Solitary Wasp",
+            "story": "Buzz! Something massive pins you down, and a deep voice asks, \"Why were you giving off killing intent at me?\"\n\n\"Sorry! I didn't know! I didn't mean to!\" you blurt out.\n\n\"Hmm...\" It thinks for a moment and pulls you up. \"Maybe I've finally found my successor. It's your call—if you're in, come find me at Deadwood Forest.\"\n\nIt shoots off into the air.",
+            "footer": "※ Apprenticeship: Keep this card.\nFind the Deadwood Forest tile and stay for 1 round."
         }
     },
     "3": {
         "zh": {
             "title": "獨角大仙",
-            "story": "「你是人類?」\n一個聲音從樹上傳下來\n你抬頭一看，發現一隻獨角仙停在\n一片樹葉上......\n\n『是誰?』你開口問\n\n對方回答\n「一個能幫助你的人——\n若想要變強，就到木屋找我」\n\n對方張開雙翅翱向天空",
+            "story": "「你是人類?」\n一個聲音從樹上傳下來\n你抬頭一看，發現一隻獨角仙停在一片樹葉上......\n\n『是誰?』你開口問\n\n對方回答\n「一個能幫助你的人——若想要變強，就到木屋找我」\n\n對方張開雙翅翱向天空",
             "footer": "※ 拜師：保留這張牌\n找到 木屋 板塊並停留一回合"
         },
         "en": {
-            "title": "Great Rhinoceros\nBeetle",
-            "story": "\"You're human?\" a voice calls down\nfrom the tree.\n\nYou look up and spot a rhinoceros\nbeetle perched on a leaf.\n\n\"Who's there?\" you ask.\n\n\"Someone who can help you—if you\nwant to get stronger, come find me at\nWooden Cabin.\"\n\nIt spreads its wings and soars into\nthe sky.",
-            "footer": "※ Apprenticeship: Keep this card.\nFind the Wooden Cabin tile and\nstay for 1 round."
+            "title": "Great Rhinoceros Beetle",
+            "story": "\"You're human?\" a voice calls down from the tree.\n\nYou look up and spot a rhinoceros beetle perched on a leaf.\n\n\"Who's there?\" you ask.\n\n\"Someone who can help you—if you want to get stronger, come find me at Wooden Cabin.\"\n\nIt spreads its wings and soars into the sky.",
+            "footer": "※ Apprenticeship: Keep this card.\nFind the Wooden Cabin tile and stay for 1 round."
         }
     },
     "4": {
         "zh": {
             "title": "蚰蜒怪傑",
-            "story": "一踏入這塊板塊你便瞬間被綁住\n此時充滿戲謔的聲音問到\n\n「試著說服我不要吃了你」\n\n你冷靜的回應\n『弱肉強食，哪有說服的道理\n除非你打從一開始就不想殺我』\n\n「喔? 你不怕死?」\n\n『我怕人生只有遺憾』你冷冷地說\n\n「人生......」對方沉默後開口\n「你跟我到廢棄屋宅來」",
+            "story": "一踏入這塊板塊你便瞬間被綁住此時充滿戲謔的聲音問到\n\n「試著說服我不要吃了你」\n\n你冷靜的回應\n『弱肉強食，哪有說服的道理\n除非你打從一開始就不想殺我』\n\n「喔? 你不怕死?」\n\n『我怕人生只有遺憾』你冷冷地說\n\n「人生......」對方沉默後開口\n「你跟我到廢棄屋宅來」",
             "footer": "※ 拜師：保留這張牌\n找到 廢棄屋宅 板塊停留一回合"
         },
         "en": {
-            "title": "Eccentric House\nCentipede",
-            "story": "The second you step onto this tile,\nyou're tied up. A playful voice asks,\n\"Try convincing me not to eat you.\"\n\n\"Survival of the fittest—no point\ntalking, unless you never planned to\nkill me,\" you reply calmly.\n\n\"Oh? Not scared to die?\"\n\n\"I'm only scared of a life full of\nregrets.\"\n\n\"Life...\" After a pause, it says, \"Come\nwith me to Abandoned House.\"",
-            "footer": "※ Apprenticeship: Keep this card.\nFind the Abandoned House tile and\nstay for 1 round."
+            "title": "Eccentric House Centipede",
+            "story": "The second you step onto this tile, you're tied up. A playful voice asks, \"Try convincing me not to eat you.\"\n\n\"Survival of the fittest—no point talking, unless you never planned to kill me,\" you reply calmly.\n\n\"Oh? Not scared to die?\"\n\n\"I'm only scared of a life full of regrets.\"\n\n\"Life...\" After a pause, it says, \"Come with me to Abandoned House.\"",
+            "footer": "※ Apprenticeship: Keep this card.\nFind the Abandoned House tile and stay for 1 round."
         }
     },
     "5": {
         "zh": {
             "title": "竹節隱士",
-            "story": "你踏入空間的瞬間停在原地\n，有種不祥的預感，讓你不想往前\n\n「不錯」一個聲音響起「好判斷」\n\n突然眼前的樹枝動了起來\n化成一隻昆蟲\n\n「50年來\n你是第一個識破我偽裝的蟲子」\n\n你問到『你是怎麼做到的?』\n\n「哈哈哈」對方笑了\n「想知道的話就再找到我一次\n我在竹林幹道那等你」",
+            "story": "你踏入空間的瞬間停在原地，有種不祥的預感，讓你不想往前\n\n「不錯」一個聲音響起「好判斷」\n\n突然眼前的樹枝動了起來\n化成一隻昆蟲\n\n「50年來\n你是第一個識破我偽裝的蟲子」\n\n你問到『你是怎麼做到的?』\n\n「哈哈哈」對方笑了\n「想知道的話就再找到我一次\n我在竹林幹道那等你」",
             "footer": "※ 拜師：保留這張牌\n找到 竹林幹道 板塊停留一回合"
         },
         "en": {
             "title": "Stick-Bug Hermit",
-            "story": "You freeze the moment you enter—a\nbad feeling stops you from going\nforward.\n\n\"Not bad,\" a voice says. \"Good call.\"\nA twig right in front of you moves and\nturns into an insect. \"First bug in 50\nyears to see through my disguise.\"\n\n\"How'd you do that?\" you ask.\n\n\"Hahaha! Wanna know? Find me\nagain. I'll be waiting at Bamboo\nAvenue.\"",
-            "footer": "※ Apprenticeship: Keep this card.\nFind the Bamboo Avenue tile and\nstay for 1 round."
+            "story": "You freeze the moment you enter—a bad feeling stops you from going forward.\n\n\"Not bad,\" a voice says. \"Good call.\"\nA twig right in front of you moves and turns into an insect. \"First bug in 50 years to see through my disguise.\"\n\n\"How'd you do that?\" you ask.\n\n\"Hahaha! Wanna know? Find me again. I'll be waiting at Bamboo Avenue.\"",
+            "footer": "※ Apprenticeship: Keep this card.\nFind the Bamboo Avenue tile and stay for 1 round."
         }
     },
     "6": {
         "zh": {
             "title": "天牛劍客",
-            "story": "「小夥子請留步」\n你轉頭一看，一隻天牛帶著鋒利的\n雙刃靠近你，你因此警惕\n「請放心」牠說「我不想加害你」\n\n『有什麼事嗎?』你開口問\n\n「看你這樣子\n想必你要前往騎士大會?」\n\n你有些驚訝『你怎麼知道?』\n\n「因為我曾是人類」牠笑了\n「得空請來寒舍，我在落葉山丘」\n\n說完，對方便蹣跚離去",
+            "story": "「小夥子請留步」\n你轉頭一看，一隻天牛帶著鋒利的雙刃靠近你，你因此警惕\n「請放心」牠說「我不想加害你」\n\n『有什麼事嗎?』你開口問\n\n「看你這樣子\n想必你要前往騎士大會?」\n\n你有些驚訝『你怎麼知道?』\n\n「因為我曾是人類」牠笑了\n「得空請來寒舍，我在落葉山丘」\n\n說完，對方便蹣跚離去",
             "footer": "※ 拜師：保留這張牌\n找到 落葉山丘 板塊停留一回合"
         },
         "en": {
-            "title": "Longhorn\nSwordsman",
-            "story": "\"Hold on there, kid.\" You turn and see\na longhorn beetle carrying twin sharp\nblades, putting you on guard.\n\n\"Relax, I mean no harm. Heading to\nthe Knights' Tournament, aren't you?\"\n\n\"How'd you know?\" you ask,\nsurprised.\n\n\"Because I used to be human too,\" it\nsmiles. \"Drop by my place when\nyou're free—I'm at Autumnal Hills.\"\nWith that, it hobbles away.",
-            "footer": "※ Apprenticeship: Keep this card.\nFind the Autumnal Hills tile and\nstay for 1 round."
+            "title": "Longhorn Swordsman",
+            "story": "\"Hold on there, kid.\" You turn and see a longhorn beetle carrying twin sharp blades, putting you on guard.\n\n\"Relax, I mean no harm. Heading to the Knights' Tournament, aren't you?\"\n\n\"How'd you know?\" you ask, surprised.\n\n\"Because I used to be human too,\" it smiles. \"Drop by my place when you're free—I'm at Autumnal Hills.\"\nWith that, it hobbles away.",
+            "footer": "※ Apprenticeship: Keep this card.\nFind the Autumnal Hills tile and stay for 1 round."
         }
     },
     "7": {
         "zh": {
             "title": "魔蠍盟主",
-            "story": "你突然被一群蠍子包圍\n而你沒有放棄，準備迎戰\n\n「且慢!」一道聲音喝斥\n\n你精準的看向眾多蠍子中\n唯一一個閃爍著黑曜光芒的蠍子問\n『你是?』\n\n「我果然沒判斷錯，要是方才開戰\n怕是兩敗俱傷阿」魔蠍開口說\n\n『你們在修練?』\n\n「沒錯! 正準備要去黑曜洞穴\n英雄惜英雄，要不一同前往?」",
+            "story": "你突然被一群蠍子包圍\n而你沒有放棄，準備迎戰\n\n「且慢!」一道聲音喝斥\n\n你精準的看向眾多蠍子中\n唯一一個閃爍著黑曜光芒的蠍子問\n『你是?』\n\n「我果然沒判斷錯，要是方才開戰怕是兩敗俱傷阿」魔蠍開口說\n\n『你們在修練?』\n\n「沒錯! 正準備要去黑曜洞穴\n英雄惜英雄，要不一同前往?」",
             "footer": "※ 拜師：保留這張牌\n找到 黑曜洞穴 板塊停留一回合"
         },
         "en": {
-            "title": "Scorpion Alliance\nLeader",
-            "story": "A pack of scorpions surrounds you,\nbut you stand your ground ready to\nfight.\n\n\"Hold it!\" a voice barks. You lock\neyes with the only scorpion gleaming\nwith an obsidian sheen. \"Who are\nyou?\"\n\n\"Knew it—if we'd fought, we both\nwould've gotten wrecked.\"\n\n\"Are you guys training?\"\n\n\"Yep! Heading to Obsidian Cave.\nReal recognizes real—wanna tag\nalong?\"",
-            "footer": "※ Apprenticeship: Keep this card.\nFind the Obsidian Cave tile and\nstay for 1 round."
+            "title": "Scorpion Alliance Leader",
+            "story": "A pack of scorpions surrounds you, but you stand your ground ready to fight.\n\n\"Hold it!\" a voice barks. You lock eyes with the only scorpion gleaming with an obsidian sheen. \"Who are you?\"\n\n\"Knew it—if we'd fought, we both would've gotten wrecked.\"\n\n\"Are you guys training?\"\n\n\"Yep! Heading to Obsidian Cave. Real recognizes real—wanna tag along?\"",
+            "footer": "※ Apprenticeship: Keep this card.\nFind the Obsidian Cave tile and stay for 1 round."
         }
     },
     "8": {
@@ -5196,56 +5196,56 @@ const APPRENTICESHIP_CARDS_DATA = {
         },
         "en": {
             "title": "Water Strider Sage",
-            "story": "You spot a bug floating on the water\nand walk closer. Without even\nlooking, it says, \"Don't come closer...\nit's deep.\"\n\n\"Excuse me! Which way to the\nKnights' Tournament?\"\n\n\"Oh?\" It opens its eyes. \"You can't\nfool me—you're not qualified!\"\n\n\"Please! I have to turn back into a\nhuman!\"\n\nIt leaps away in a flash, leaving a leaf\non the water that reads: \"Menghuan\nLake\".",
-            "footer": "※ Apprenticeship: Keep this card.\nFind the Menghuan Lake tile and\nstay for 1 round."
+            "story": "You spot a bug floating on the water and walk closer. Without even looking, it says, \"Don't come closer... it's deep.\"\n\n\"Excuse me! Which way to the Knights' Tournament?\"\n\n\"Oh?\" It opens its eyes. \"You can't fool me—you're not qualified!\"\n\n\"Please! I have to turn back into a human!\"\n\nIt leaps away in a flash, leaving a leaf on the water that reads: \"Menghuan Lake\".",
+            "footer": "※ Apprenticeship: Keep this card.\nFind the Menghuan Lake tile and stay for 1 round."
         }
     },
     "9": {
         "zh": {
             "title": "藥師斑蝥",
-            "story": "你氣喘吁吁的走到這裡\n此時陰影處一隻斑蝥出現在你眼前\n並對你點了穴，強制讓你開口吃下\n一口藥，而你的體力瞬間迴轉\n\n『這是?』你開口\n\n「藥」對方回答\n「正想找實驗體，你就出現了」\n\n說完對方收起來正準備離去\n\n『能不能再多給我一點!\n我必須參加騎士大會!』\n\n「我不免費送人東西」牠頓了頓\n「這樣吧，幫我扛工具來乾涸河床」",
+            "story": "你氣喘吁吁的走到這裡\n此時陰影處一隻斑蝥出現在你眼前並對你點了穴，強制讓你開口吃下一口藥，而你的體力瞬間迴轉\n\n『這是?』你開口\n\n「藥」對方回答\n「正想找實驗體，你就出現了」\n\n說完對方收起來正準備離去\n\n『能不能再多給我一點!\n我必須參加騎士大會!』\n\n「我不免費送人東西」牠頓了頓\n「這樣吧，幫我扛工具來乾涸河床」",
             "footer": "※ 拜師：保留這張牌\n找到 乾涸河床 板塊停留一回合"
         },
         "en": {
-            "title": "Apothecary Blister\nBeetle",
-            "story": "You stumble in panting when a blister\nbeetle steps from the shadows, taps\nyour pressure point, and forces down\na sip of medicine. Your strength\nsnaps right back.\n\n\"What was that?\" \"Medicine. Needed\na test subject, and here you are.\"\n\n\"Got any more? I need to enter the\nKnights' Tournament!\"\n\n\"Nothing's free. Tell you what—help\nme haul my tools to Dry riverbed.\"",
-            "footer": "※ Apprenticeship: Keep this card.\nFind the Dry riverbed tile and stay\nfor 1 round."
+            "title": "Apothecary Blister Beetle",
+            "story": "You stumble in panting when a blister beetle steps from the shadows, taps your pressure point, and forces down a sip of medicine. Your strength snaps right back.\n\n\"What was that?\" \"Medicine. Needed a test subject, and here you are.\"\n\n\"Got any more? I need to enter the Knights' Tournament!\"\n\n\"Nothing's free. Tell you what—help me haul my tools to Dry riverbed.\"",
+            "footer": "※ Apprenticeship: Keep this card.\nFind the Dry riverbed tile and stay for 1 round."
         }
     },
     "10": {
         "zh": {
             "title": "葬甲仙翁",
-            "story": "到處都是動物屍體\n而你看見一隻埋葬蟲，孤身\n在這些陳屍中進行掘墓作業\n\n『為何要做這種事?』你問到\n\n他沒看你說「總得要有人做......」\n\n你點頭表示理解『我來幫你吧!』\n\n「好心人，你應該在趕時間吧?」\n\n『專注當下便是美德』你回到\n\n埋葬蟲放下手邊的工作，盯向你說\n「剛才有亡者託付我贈與你禮物\n，得空來腐土田地領取」",
+            "story": "到處都是動物屍體\n而你看見一隻埋葬蟲，孤身\n在這些陳屍中進行掘墓作業\n\n『為何要做這種事?』你問到\n\n他沒看你說「總得要有人做......」\n\n你點頭表示理解『我來幫你吧!』\n\n「好心人，你應該在趕時間吧?」\n\n『專注當下便是美德』你回到\n\n埋葬蟲放下手邊的工作，盯向你說\n「剛才有亡者託付我贈與你禮物，得空來腐土田地領取」",
             "footer": "※ 拜師：保留這張牌\n找到 腐土田地 板塊停留一回合"
         },
         "en": {
             "title": "Burying Beetle Elder",
-            "story": "Animal bodies lie everywhere, and a\nlone burying beetle is busy digging\ngraves. \"Why do this?\" you ask.\n\n\"Someone's gotta do it...\"\n\n\"Let me help!\" \"Aren't you in a rush,\nkind soul?\"\n\n\"Staying in the moment is a virtue,\"\nyou say.\n\nIt sets down its work and looks at\nyou. \"One of the departed left a gift\nfor you—come pick it up at Blighted\nfarmland.\"",
-            "footer": "※ Apprenticeship: Keep this card.\nFind the Blighted farmland tile and\nstay for 1 round."
+            "story": "Animal bodies lie everywhere, and a lone burying beetle is busy digging graves. \"Why do this?\" you ask.\n\n\"Someone's gotta do it...\"\n\n\"Let me help!\" \"Aren't you in a rush, kind soul?\"\n\n\"Staying in the moment is a virtue,\" you say.\n\nIt sets down its work and looks at you. \"One of the departed left a gift for you—come pick it up at Blighted farmland.\"",
+            "footer": "※ Apprenticeship: Keep this card.\nFind the Blighted farmland tile and stay for 1 round."
         }
     },
     "11": {
         "zh": {
             "title": "遊俠龍蝨",
-            "story": "你不小心落入水中\n正要溺死之際一隻龍蝨將你丟出\n湖面並吼道\n\n「不會游泳還來這!」\n\n雖然語氣狠毒，但字句中都是關心\n\n『對不起，但我必須學會過河』\n你誠懇地說道\n\n「你還有臉拜師學藝? 不意外阿~」\n\n不等你辯解他便說到\n「到蘆葦湖畔等我! 真倒楣!」",
+            "story": "你不小心落入水中\n正要溺死之際一隻龍蝨將你丟出湖面並吼道\n\n「不會游泳還來這!」\n\n雖然語氣狠毒，但字句中都是關心\n\n『對不起，但我必須學會過河』\n你誠懇地說道\n\n「你還有臉拜師學藝? 不意外阿~」\n\n不等你辯解他便說到\n「到蘆葦湖畔等我! 真倒楣!」",
             "footer": "※ 拜師：保留這張牌\n找到 蘆葦湖畔 板塊停留一回合"
         },
         "en": {
             "title": "Ranger Diving Beetle",
-            "story": "You slip into the water. Just as you're\nabout to drown, a diving beetle\ntosses you ashore and yells,\n\"Coming here when you can't even\nswim!\" Harsh words, yet full of\nconcern.\n\n\"Sorry, I really need to learn how to\ncross the river,\" you say sincerely.\n\n\"Got the nerve to ask for lessons?\nFigures~ Wait for me at Aloe\nLakeside! Just my luck!\"",
-            "footer": "※ Apprenticeship: Keep this card.\nFind the Aloe Lakeside tile and\nstay for 1 round."
+            "story": "You slip into the water. Just as you're about to drown, a diving beetle tosses you ashore and yells, \"Coming here when you can't even swim!\" Harsh words, yet full of concern.\n\n\"Sorry, I really need to learn how to cross the river,\" you say sincerely.\n\n\"Got the nerve to ask for lessons? Figures~ Wait for me at Aloe Lakeside! Just my luck!\"",
+            "footer": "※ Apprenticeship: Keep this card.\nFind the Aloe Lakeside tile and stay for 1 round."
         }
     },
     "12": {
         "zh": {
             "title": "孤蟬尊者",
-            "story": "你被陽光曬得頭暈目眩\n吱吱吱的蟬鳴讓你逐漸失了神\n下一秒\n你在一顆樹下醒來\n\n「抱歉啊，人類，這段經文帶有\n法力，不小心讓你聽見了」\n一隻蟬背對著你說著\n\n『經文? 等等! 你知道我是人類?』\n\n「想保持清醒，就試著聽懂吧」\n牠也沒等回應，自顧自地接下去\n「以後有事來大榕樹找......」\n\n話還沒說完，對方便憑空消失了......",
+            "story": "你被陽光曬得頭暈目眩，吱吱吱的蟬鳴讓你逐漸失了神。\n下一秒，你在一顆樹下醒來。\n\n「抱歉啊，人類，這段經文帶有法力，不小心讓你聽見了」\n一隻蟬背對著你說著\n\n『經文? 等等! 你知道我是人類?』\n\n「想保持清醒，就試著聽懂吧」\n牠也沒等回應，自顧自地接下去\n「以後有事來大榕樹找......」\n\n話還沒說完，對方便憑空消失了......",
             "footer": "※ 拜師：保留這張牌\n找到 大榕樹 板塊停留一回合"
         },
         "en": {
-            "title": "Lone Cicada\nVenerable",
-            "story": "The sun leaves you dizzy, and a\ncicada's chirp makes you zone out.\nNext second, you wake under a tree.\n\n\"Sorry, human—that chant carries\nmagic, didn't mean for you to hear it,\"\na cicada says with its back turned.\n\n\"Chant? Wait—you know I'm\nhuman?!\"\n\n\"Try to understand it if you want to\nstay sharp. Need me later, come to\nThe Great Banyan...\" Before\nfinishing, it vanishes into thin air.",
-            "footer": "※ Apprenticeship: Keep this card.\nFind The Great Banyan tile and\nstay for 1 round."
+            "title": "Lone Cicada Venerable",
+            "story": "The sun leaves you dizzy, and a cicada's chirp makes you zone out. Next second, you wake under a tree.\n\n\"Sorry, human—that chant carries magic, didn't mean for you to hear it,\" a cicada says with its back turned.\n\n\"Chant? Wait—you know I'm human?!\"\n\n\"Try to understand it if you want to stay sharp. Need me later, come to The Great Banyan...\" Before finishing, it vanishes into thin air.",
+            "footer": "※ Apprenticeship: Keep this card.\nFind the Great Banyan tile and stay for 1 round."
         }
     }
 };
@@ -5448,7 +5448,8 @@ function createInscryptionCharSpan(ch, eerie = false, settled = false) {
 function tokenizeForTypewriter(text) {
     const str = String(text || "");
     const steps = [];
-    const regex = /(\n)|([ \t]+)|([A-Za-z0-9'’+\-]{1,18})|(.)/g;
+    // 1) 換行 2) 空白 3) 英文單字連同前後標點成組防孤兒標點 4) 中文開頭引號＋字＋結尾標點成組防行首標點 5) 單一字元
+    const regex = /(\n)|([ \t]+)|(["'‘“(]*[A-Za-z0-9'’+\-–—]+[.,!?;:"'’”~…)]*)|([「『（(]?[^\s\n「『（(，。！？、；：」』）)][，。！？、；：」』）)]+)|(.)/g;
     let match;
 
     while ((match = regex.exec(str)) !== null) {
@@ -5456,13 +5457,13 @@ function tokenizeForTypewriter(text) {
             steps.push({ kind: "br" });
         } else if (match[2]) {
             steps.push({ kind: "space", ch: match[2] });
-        } else if (match[3]) {
-            const word = match[3];
-            for (let i = 0; i < word.length; i++) {
-                steps.push({ kind: i === 0 ? "word-start" : "word-cont", ch: word[i] });
+        } else if (match[3] || match[4]) {
+            const cluster = match[3] || match[4];
+            for (let i = 0; i < cluster.length; i++) {
+                steps.push({ kind: i === 0 ? "word-start" : "word-cont", ch: cluster[i] });
             }
-        } else if (match[4]) {
-            steps.push({ kind: "char", ch: match[4] });
+        } else if (match[5]) {
+            steps.push({ kind: "char", ch: match[5] });
         }
     }
     return steps;
