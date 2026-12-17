@@ -6172,6 +6172,24 @@ function getFooterPunctuationPauseMs(ch, stepSpeed) {
     return 0;
 }
 
+/* 偵測連續刪節號（... / ...... / ……）長度，避免每個點都被當成完整句號而過度停頓 */
+function getEllipsisRunLength(steps, stepIdx) {
+    const ch = steps[stepIdx] && steps[stepIdx].ch;
+    if (ch !== "." && ch !== "…") return 0;
+
+    let left = stepIdx;
+    while (left > 0 && (steps[left - 1].ch === "." || steps[left - 1].ch === "…")) {
+        left--;
+    }
+    let right = stepIdx;
+    while (right + 1 < steps.length && (steps[right + 1].ch === "." || steps[right + 1].ch === "…")) {
+        right++;
+    }
+    const runLen = right - left + 1;
+    if (ch === "." && runLen < 2) return 0; // 單獨一個英文句號維持正常句末停頓
+    return runLen;
+}
+
 function startAutonomousFooterEntity({ el, markup, voice = "observer", baseSpeed = 44, initialDelayMs = 460 }) {
     stopFooterEntity();
     if (!el || !el.isConnected) return;
@@ -6241,6 +6259,7 @@ function startAutonomousFooterEntity({ el, markup, voice = "observer", baseSpeed
         }
 
         while (idx < steps.length) {
+            const currentIdx = idx;
             const st = steps[idx++];
 
             if (st.kind === "shake") {
@@ -6287,11 +6306,22 @@ function startAutonomousFooterEntity({ el, markup, voice = "observer", baseSpeed
                 if (nearBottom) scrollBox.scrollTop = scrollBox.scrollHeight;
             }
 
-            const extra = st.kind === "br"
-                ? Math.round(stepSpeed * 3.0)
-                : getFooterPunctuationPauseMs(st.ch, stepSpeed);
+            const ellipsisLen = getEllipsisRunLength(steps, currentIdx);
+            let nextDelayMs;
+            if (ellipsisLen > 0) {
+                // 刪節號（... / ......）改為整體控時：一般約 1.0~1.4 秒，壓迫慢速上限約 2.0~2.4 秒（絕不超過 3 秒）
+                const capTotal = flags.slow
+                    ? Math.min(1900, Math.round(stepSpeed * 16))
+                    : Math.min(1150, Math.round(stepSpeed * 20));
+                nextDelayMs = Math.max(stepSpeed, Math.round(capTotal / ellipsisLen));
+            } else {
+                const extra = st.kind === "br"
+                    ? Math.round(stepSpeed * 3.0)
+                    : getFooterPunctuationPauseMs(st.ch, stepSpeed);
+                nextDelayMs = stepSpeed + extra;
+            }
 
-            footerEntityTimer = setTimeout(tick, stepSpeed + extra);
+            footerEntityTimer = setTimeout(tick, nextDelayMs);
             return;
         }
 
