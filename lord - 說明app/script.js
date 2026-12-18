@@ -5536,124 +5536,235 @@ function initAmbientDust() {
 }
 
 /* =================================
-5. Web Audio 紙質卡片擬音 ＋ Inscryption 逐字復古說話聲
+5. Web Audio 紙質卡片擬音 ＋ 行動裝置強制解鎖 ＋ 手機喇叭強化版對話音色
 ================================= */
-function ensureAudioContext() {
+let masterBus = null;
+let hasUserGesture = false;
+let iosSilentHtmlAudioPlayed = false;
+
+/* 取得統一母線（含壓縮防破音與手機喇叭音量補償） */
+function getAudioDestination(ctx) {
+    if (!ctx) return null;
+    if (masterBus && masterBus.context === ctx) return masterBus;
     try {
-        if (!audioCtx) {
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(1.35, ctx.currentTime);
+
+        if (typeof ctx.createDynamicsCompressor === "function") {
+            const comp = ctx.createDynamicsCompressor();
+            comp.threshold.setValueAtTime(-10, ctx.currentTime);
+            comp.knee.setValueAtTime(18, ctx.currentTime);
+            comp.ratio.setValueAtTime(6, ctx.currentTime);
+            comp.attack.setValueAtTime(0.003, ctx.currentTime);
+            comp.release.setValueAtTime(0.12, ctx.currentTime);
+            gain.connect(comp);
+            comp.connect(ctx.destination);
+        } else {
+            gain.connect(ctx.destination);
+        }
+        masterBus = gain;
+        return masterBus;
+    } catch (e) {
+        return ctx.destination;
+    }
+}
+
+/* 僅在真實使用者互動後才建立／喚醒 AudioContext，避免開頁自動建立而永久鎖死於 suspended */
+function ensureAudioContext(fromUserGesture = false) {
+    try {
+        if (fromUserGesture) {
+            hasUserGesture = true;
+            try {
+                // iOS 17+ Safari：切為 playback，避免手機側邊靜音開關把網頁音效全部靜音
+                if (navigator.audioSession && navigator.audioSession.type !== "playback") {
+                    navigator.audioSession.type = "playback";
+                }
+            } catch (e) {}
+        }
+
+        if (!hasUserGesture) return null;
+
+        if (!audioCtx || audioCtx.state === "closed") {
             const AudioCtx = window.AudioContext || window.webkitAudioContext;
             if (!AudioCtx) return null;
             audioCtx = new AudioCtx();
+            masterBus = null;
         }
-        if (audioCtx.state === "suspended") {
-            audioCtx.resume();
+
+        if (audioCtx.state !== "running") {
+            const p = audioCtx.resume();
+            if (p && typeof p.catch === "function") p.catch(() => {});
         }
+
         return audioCtx;
     } catch (e) {
         return null;
     }
 }
 
-/* 行動裝置音效解鎖：首次觸碰畫面即喚醒 AudioContext，確保後續獨立語音百分百發聲 */
-(function bindAudioUnlockOnce() {
+/* 行動裝置音效強制解鎖：
+   - 監聽手機瀏覽器真正認可的活化事件（click / touchend / pointerup / keydown）
+   - 不會只跑一次就自我移除；只要背景回來或處於非 running 狀態，下次點擊會立即重新喚醒
+   - 同步送出 1-sample 無聲緩衝＋極短無聲 WAV，解除 Android WebView／Samsung Internet／iOS Safari 靜音鎖 */
+(function bindMobileAudioUnlock() {
+    const SILENT_WAV_DATA_URI = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+
     const unlock = () => {
-        ensureAudioContext();
-        window.removeEventListener("pointerdown", unlock, true);
-        window.removeEventListener("touchstart", unlock, true);
-        window.removeEventListener("keydown", unlock, true);
+        const ctx = ensureAudioContext(true);
+        if (!ctx) return;
+
+        try {
+            if (ctx.state !== "running") {
+                const p = ctx.resume();
+                if (p && typeof p.catch === "function") p.catch(() => {});
+            }
+            // 送出 1-sample 無聲脈衝喚醒手機硬體音訊管線
+            const buf = ctx.createBuffer(1, 1, 22050);
+            const src = ctx.createBufferSource();
+            src.buffer = buf;
+            src.connect(getAudioDestination(ctx));
+            src.start(0);
+        } catch (e) {}
+
+        // iOS / 部分內建瀏覽器：播放一次極短無聲 HTMLAudio，讓系統切換至媒體播放通道
+        if (!iosSilentHtmlAudioPlayed) {
+            iosSilentHtmlAudioPlayed = true;
+            try {
+                const el = new Audio(SILENT_WAV_DATA_URI);
+                el.setAttribute("playsinline", "");
+                el.volume = 0.01;
+                const playPromise = el.play();
+                if (playPromise && typeof playPromise.catch === "function") {
+                    playPromise.catch(() => { iosSilentHtmlAudioPlayed = false; });
+                }
+            } catch (e) {
+                iosSilentHtmlAudioPlayed = false;
+            }
+        }
     };
-    window.addEventListener("pointerdown", unlock, true);
-    window.addEventListener("touchstart", unlock, true);
+
+    window.addEventListener("click", unlock, true);
+    window.addEventListener("touchend", unlock, true);
+    window.addEventListener("pointerup", unlock, true);
     window.addEventListener("keydown", unlock, true);
+
+    document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && audioCtx && audioCtx.state !== "running") {
+            const p = audioCtx.resume();
+            if (p && typeof p.catch === "function") p.catch(() => {});
+        }
+    });
 })();
 
-/* 卡片上半段一般主體文字的輕柔打字聲（保留原版溫暖三角波節奏，與最後一段 6 種角色音色形成對比） */
+/* 卡片上半段一般主體文字的輕柔打字聲（補齊手機喇叭可聽見的中頻泛音，清楚但不搶戲） */
 function playInscryptionBlip(isEnglish = false) {
     const ctx = ensureAudioContext();
-    if (!ctx) return;
+    if (!ctx || ctx.state !== "running") return;
     try {
+        const dest = getAudioDestination(ctx);
         const now = ctx.currentTime;
+        const baseFreq = isEnglish ? 235 : 275;
+        const freq = baseFreq + (Math.random() * 48 - 24);
+
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
-        const baseFreq = isEnglish ? 175 : 210;
-        const freq = baseFreq + (Math.random() * 42 - 21);
-
         osc.type = "triangle";
         osc.frequency.setValueAtTime(freq, now);
-        osc.frequency.exponentialRampToValueAtTime(Math.max(80, freq * 0.84), now + 0.038);
+        osc.frequency.exponentialRampToValueAtTime(Math.max(120, freq * 0.84), now + 0.04);
 
         gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(0.08, now + 0.005);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+        gain.gain.linearRampToValueAtTime(0.20, now + 0.005);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.042);
 
         osc.connect(gain);
-        gain.connect(ctx.destination);
+        gain.connect(dest);
         osc.start(now);
-        osc.stop(now + 0.042);
+        osc.stop(now + 0.046);
+
+        // 輕微中頻泛音，確保手機小喇叭清晰聽見「答答」打字感
+        const over = ctx.createOscillator();
+        const overGain = ctx.createGain();
+        over.type = "sine";
+        over.frequency.setValueAtTime(freq * 2.1, now);
+        overGain.gain.setValueAtTime(0.001, now);
+        overGain.gain.linearRampToValueAtTime(0.065, now + 0.004);
+        overGain.gain.exponentialRampToValueAtTime(0.001, now + 0.028);
+
+        over.connect(overGain);
+        overGain.connect(dest);
+        over.start(now);
+        over.stop(now + 0.032);
     } catch (e) {}
 }
 
-/* 6 種截然不同的 Inscryption 風格對話合成音色（僅供事件卡最後一段使用） */
+/* 6 種截然不同的 Inscryption 風格對話合成音色（專為手機喇叭調校中頻泛音，僅供事件卡最後一段使用） */
 const FOOTER_VOICE_PROFILES = {
+    // 1. 深淵壓迫：保留超低沉基音，並疊加 178Hz 顆粒鋸齒泛音讓手機喇叭也能聽出毛骨悚然的低沉感
     ominous: {
-        filter: { type: "lowpass", freq: 380, Q: 3.8 },
+        filter: { type: "lowpass", freq: 920, Q: 2.6 },
         voices: [
-            { freq: 86,  endFreq: 60,  type: "sawtooth", duration: 0.095, gain: 0.28, delay: 0 },
-            { freq: 56,  endFreq: 44,  type: "triangle", duration: 0.105, gain: 0.24, delay: 0.004 }
+            { freq: 92,  endFreq: 68,  type: "sawtooth", duration: 0.10,  gain: 0.28, delay: 0 },
+            { freq: 184, endFreq: 138, type: "sawtooth", duration: 0.095, gain: 0.24, delay: 0.003 }
         ]
     },
+    // 2. 看戲吐槽／怪笑：高挑欠揍上揚方波
     tease: {
-        filter: { type: "bandpass", freq: 1450, Q: 1.8 },
+        filter: { type: "bandpass", freq: 1550, Q: 1.6 },
         voices: [
-            { freq: 560, endFreq: 760, type: "square",   duration: 0.052, gain: 0.22, delay: 0 },
-            { freq: 840, endFreq: 980, type: "triangle", duration: 0.045, gain: 0.11, delay: 0.012 }
+            { freq: 580, endFreq: 780, type: "square",   duration: 0.055, gain: 0.24, delay: 0 },
+            { freq: 870, endFreq: 1020, type: "triangle", duration: 0.048, gain: 0.14, delay: 0.01 }
         ]
     },
+    // 3. 危機咆哮／急促警告：尖銳雙失諧急墜
     urgent: {
-        filter: { type: "bandpass", freq: 1100, Q: 1.4 },
+        filter: { type: "bandpass", freq: 1250, Q: 1.3 },
         voices: [
-            { freq: 510, endFreq: 310, type: "sawtooth", duration: 0.058, gain: 0.24, delay: 0 },
-            { freq: 538, endFreq: 328, type: "square",   duration: 0.052, gain: 0.14, delay: 0.005 }
+            { freq: 540, endFreq: 330, type: "sawtooth", duration: 0.06,  gain: 0.26, delay: 0 },
+            { freq: 572, endFreq: 350, type: "square",   duration: 0.054, gain: 0.16, delay: 0.005 }
         ]
     },
+    // 4. 神秘面具旁白『我』：中空木質共振
     observer: {
-        filter: { type: "bandpass", freq: 540, Q: 3.2 },
+        filter: { type: "bandpass", freq: 720, Q: 2.4 },
         voices: [
-            { freq: 195, endFreq: 165, type: "triangle", duration: 0.072, gain: 0.30, delay: 0 },
-            { freq: 390, endFreq: 332, type: "square",   duration: 0.055, gain: 0.11, delay: 0.006 }
+            { freq: 235, endFreq: 198, type: "triangle", duration: 0.075, gain: 0.30, delay: 0 },
+            { freq: 470, endFreq: 396, type: "square",   duration: 0.058, gain: 0.16, delay: 0.005 }
         ]
     },
+    // 5. 主角內心獨白：溫吞悶實中音
     inner: {
-        filter: { type: "lowpass", freq: 780, Q: 1.0 },
+        filter: { type: "lowpass", freq: 1150, Q: 1.1 },
         voices: [
-            { freq: 295, endFreq: 258, type: "triangle", duration: 0.068, gain: 0.25, delay: 0 },
-            { freq: 148, endFreq: 132, type: "sine",     duration: 0.068, gain: 0.14, delay: 0 }
+            { freq: 330, endFreq: 288, type: "triangle", duration: 0.07,  gain: 0.28, delay: 0 },
+            { freq: 660, endFreq: 580, type: "sine",     duration: 0.05,  gain: 0.10, delay: 0 }
         ]
     },
+    // 6. 溫柔治癒／空靈：清亮風鈴正弦泛音
     gentle: {
-        filter: { type: "lowpass", freq: 2600, Q: 0.7 },
+        filter: { type: "lowpass", freq: 2800, Q: 0.7 },
         voices: [
-            { freq: 620,  endFreq: 660,  type: "sine",     duration: 0.088, gain: 0.22, delay: 0 },
-            { freq: 1240, endFreq: 1320, type: "sine",     duration: 0.065, gain: 0.08, delay: 0.008 }
+            { freq: 660,  endFreq: 710,  type: "sine",     duration: 0.09,  gain: 0.25, delay: 0 },
+            { freq: 1320, endFreq: 1420, type: "sine",     duration: 0.068, gain: 0.11, delay: 0.008 }
         ]
     }
 };
 
 function playFooterVoiceBlip(voiceKey = "observer") {
     const ctx = ensureAudioContext();
-    if (!ctx) return;
+    if (!ctx || ctx.state !== "running") return;
     const profile = FOOTER_VOICE_PROFILES[voiceKey] || FOOTER_VOICE_PROFILES.observer;
     try {
+        const master = getAudioDestination(ctx);
         const now = ctx.currentTime;
         const jitter = 0.94 + Math.random() * 0.12;
 
-        let dest = ctx.destination;
+        let dest = master;
         if (profile.filter) {
             const flt = ctx.createBiquadFilter();
             flt.type = profile.filter.type;
             flt.frequency.setValueAtTime(profile.filter.freq * jitter, now);
             flt.Q.setValueAtTime(profile.filter.Q || 1, now);
-            flt.connect(ctx.destination);
+            flt.connect(master);
             dest = flt;
         }
 
@@ -5662,11 +5773,11 @@ function playFooterVoiceBlip(voiceKey = "observer") {
             const startTime = now + (v.delay || 0);
             const osc = ctx.createOscillator();
             const gainNode = ctx.createGain();
-            const peakGain = Math.min(0.42, Math.max(0.001, v.gain));
+            const peakGain = Math.min(0.45, Math.max(0.001, v.gain));
 
             osc.type = v.type;
             osc.frequency.setValueAtTime(v.freq * jitter, startTime);
-            osc.frequency.exponentialRampToValueAtTime(Math.max(32, v.endFreq * jitter), startTime + v.duration);
+            osc.frequency.exponentialRampToValueAtTime(Math.max(45, v.endFreq * jitter), startTime + v.duration);
 
             gainNode.gain.setValueAtTime(0.001, startTime);
             gainNode.gain.linearRampToValueAtTime(peakGain, startTime + 0.006);
@@ -5680,11 +5791,12 @@ function playFooterVoiceBlip(voiceKey = "observer") {
     } catch (e) {}
 }
 
-/* 卡片實體震動同步重擊／叩擊／微風擬音 */
+/* 卡片實體震動同步重擊／叩擊／微風擬音（加入中低頻木桌敲擊感，手機喇叭也能聽見） */
 function playCardImpactSound(intensity = "shake") {
     const ctx = ensureAudioContext();
-    if (!ctx) return;
+    if (!ctx || ctx.state !== "running") return;
     try {
+        const dest = getAudioDestination(ctx);
         const now = ctx.currentTime;
 
         if (intensity === "sway") {
@@ -5700,16 +5812,16 @@ function playCardImpactSound(intensity = "shake") {
             src.buffer = buf;
             const bp = ctx.createBiquadFilter();
             bp.type = "bandpass";
-            bp.frequency.setValueAtTime(380, now);
-            bp.frequency.exponentialRampToValueAtTime(920, now + dur);
-            bp.Q.setValueAtTime(1.5, now);
+            bp.frequency.setValueAtTime(480, now);
+            bp.frequency.exponentialRampToValueAtTime(1150, now + dur);
+            bp.Q.setValueAtTime(1.4, now);
             const g = ctx.createGain();
             g.gain.setValueAtTime(0.001, now);
-            g.gain.linearRampToValueAtTime(0.16, now + 0.07);
+            g.gain.linearRampToValueAtTime(0.22, now + 0.07);
             g.gain.exponentialRampToValueAtTime(0.001, now + dur);
             src.connect(bp);
             bp.connect(g);
-            g.connect(ctx.destination);
+            g.connect(dest);
             src.start(now);
             src.stop(now + dur);
             return;
@@ -5720,11 +5832,11 @@ function playCardImpactSound(intensity = "shake") {
 
         const osc = ctx.createOscillator();
         const g = ctx.createGain();
-        osc.type = "sine";
-        const startHz = isSlam ? 120 : (isNudge ? 185 : 105);
-        const endHz   = isSlam ? 30  : (isNudge ? 75  : 38);
-        const dur     = isSlam ? 0.22 : (isNudge ? 0.08 : 0.15);
-        const peak    = isSlam ? 0.50 : (isNudge ? 0.24 : 0.36);
+        osc.type = "triangle";
+        const startHz = isSlam ? 175 : (isNudge ? 240 : 155);
+        const endHz   = isSlam ? 52  : (isNudge ? 105 : 64);
+        const dur     = isSlam ? 0.22 : (isNudge ? 0.085 : 0.15);
+        const peak    = isSlam ? 0.52 : (isNudge ? 0.28 : 0.38);
 
         osc.frequency.setValueAtTime(startHz, now);
         osc.frequency.exponentialRampToValueAtTime(endHz, now + dur);
@@ -5733,12 +5845,12 @@ function playCardImpactSound(intensity = "shake") {
         g.gain.exponentialRampToValueAtTime(0.001, now + dur);
 
         osc.connect(g);
-        g.connect(ctx.destination);
+        g.connect(dest);
         osc.start(now);
         osc.stop(now + dur + 0.01);
 
         if (!isNudge) {
-            const nDur = isSlam ? 0.09 : 0.06;
+            const nDur = isSlam ? 0.095 : 0.065;
             const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * nDur), ctx.sampleRate);
             const data = buf.getChannelData(0);
             for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1);
@@ -5746,13 +5858,13 @@ function playCardImpactSound(intensity = "shake") {
             nSrc.buffer = buf;
             const lp = ctx.createBiquadFilter();
             lp.type = "lowpass";
-            lp.frequency.setValueAtTime(isSlam ? 650 : 480, now);
+            lp.frequency.setValueAtTime(isSlam ? 1150 : 880, now);
             const ng = ctx.createGain();
-            ng.gain.setValueAtTime(isSlam ? 0.28 : 0.18, now);
+            ng.gain.setValueAtTime(isSlam ? 0.34 : 0.22, now);
             ng.gain.exponentialRampToValueAtTime(0.001, now + nDur);
             nSrc.connect(lp);
             lp.connect(ng);
-            ng.connect(ctx.destination);
+            ng.connect(dest);
             nSrc.start(now);
             nSrc.stop(now + nDur);
         }
@@ -5761,9 +5873,10 @@ function playCardImpactSound(intensity = "shake") {
 
 function playCardSound(type = "pick") {
     const ctx = ensureAudioContext();
-    if (!ctx) return;
+    if (!ctx || ctx.state !== "running") return;
 
     try {
+        const dest = getAudioDestination(ctx);
         const now = ctx.currentTime;
         const jitter = 0.93 + Math.random() * 0.14;
 
@@ -5811,22 +5924,22 @@ function playCardSound(type = "pick") {
             src.connect(hp);
             hp.connect(lp);
             lp.connect(gain);
-            gain.connect(ctx.destination);
+            gain.connect(dest);
 
             src.start(startTime);
             src.stop(startTime + duration);
         };
 
         if (type === "pick") {
-            triggerPaperNoise({ delay: 0, duration: 0.036, hpFreq: 220, lpStart: 880, lpEnd: 520, peakGain: 0.15, attack: 0.005, smoothness: 0.26 });
-            triggerPaperNoise({ delay: 0.008, duration: 0.02, hpFreq: 550, lpStart: 1350, lpEnd: 820, peakGain: 0.07, attack: 0.004, smoothness: 0.35 });
+            triggerPaperNoise({ delay: 0, duration: 0.036, hpFreq: 220, lpStart: 880, lpEnd: 520, peakGain: 0.18, attack: 0.005, smoothness: 0.26 });
+            triggerPaperNoise({ delay: 0.008, duration: 0.02, hpFreq: 550, lpStart: 1350, lpEnd: 820, peakGain: 0.09, attack: 0.004, smoothness: 0.35 });
         } else if (type === "swipe") {
-            triggerPaperNoise({ delay: 0, duration: 0.078, hpFreq: 380, lpStart: 1220, lpEnd: 740, peakGain: 0.15, attack: 0.014, smoothness: 0.34 });
-            triggerPaperNoise({ delay: 0.072, duration: 0.026, hpFreq: 260, lpStart: 820, lpEnd: 380, peakGain: 0.22, attack: 0.004, smoothness: 0.24 });
-            triggerPaperNoise({ delay: 0.075, duration: 0.052, hpFreq: 70, lpStart: 300, lpEnd: 120, peakGain: 0.28, attack: 0.006, smoothness: 0.15 });
+            triggerPaperNoise({ delay: 0, duration: 0.078, hpFreq: 380, lpStart: 1220, lpEnd: 740, peakGain: 0.18, attack: 0.014, smoothness: 0.34 });
+            triggerPaperNoise({ delay: 0.072, duration: 0.026, hpFreq: 260, lpStart: 820, lpEnd: 380, peakGain: 0.26, attack: 0.004, smoothness: 0.24 });
+            triggerPaperNoise({ delay: 0.075, duration: 0.052, hpFreq: 70, lpStart: 300, lpEnd: 120, peakGain: 0.32, attack: 0.006, smoothness: 0.15 });
         } else {
-            triggerPaperNoise({ delay: 0, duration: 0.048, hpFreq: 70, lpStart: 280, lpEnd: 130, peakGain: 0.24, attack: 0.004, smoothness: 0.18 });
-            triggerPaperNoise({ delay: 0.01, duration: 0.028, hpFreq: 420, lpStart: 980, lpEnd: 560, peakGain: 0.065, attack: 0.005, smoothness: 0.3 });
+            triggerPaperNoise({ delay: 0, duration: 0.048, hpFreq: 70, lpStart: 280, lpEnd: 130, peakGain: 0.28, attack: 0.004, smoothness: 0.18 });
+            triggerPaperNoise({ delay: 0.01, duration: 0.028, hpFreq: 420, lpStart: 980, lpEnd: 560, peakGain: 0.08, attack: 0.005, smoothness: 0.3 });
         }
     } catch (e) {}
 }
@@ -7561,7 +7674,7 @@ function renderTranslatorFace(immediateVisible, deferTyping = false) {
         const stageEl = frontFace.querySelector("#card-sheet-stage");
         if (stageEl) {
             stageEl.addEventListener("click", () => {
-                ensureAudioContext();
+                ensureAudioContext(true);
                 // 嚴格僅快進階段一主體文字；一旦主體顯示完成，再怎麼多點牌面都完全不影響階段二最後一段話
                 if (typeof cardTypingSkipFn === "function") {
                     cardTypingSkipFn();
